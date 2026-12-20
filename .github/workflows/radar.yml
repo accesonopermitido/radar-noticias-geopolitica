@@ -13,7 +13,7 @@ permissions:
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30   # GDELT y Wikipedia piden pausas entre consultas: suele tardar 10–16 min
     steps:
       - uses: actions/checkout@v4
 

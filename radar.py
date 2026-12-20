@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import email.utils
+import gzip
 import html
 import json
 import re
@@ -52,7 +53,9 @@ def descargar(url: str, ua: str, timeout: int = TIMEOUT, reintentos: int = 2) ->
     for intento in range(reintentos + 1):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                datos = r.read()
+            # Algunos servidores (p. ej. Noticias ONU) envían gzip aunque no se pida
+            return gzip.decompress(datos) if datos[:2] == b"\x1f\x8b" else datos
         except urllib.error.HTTPError as e:
             if e.code != 429 or intento == reintentos:
                 raise
