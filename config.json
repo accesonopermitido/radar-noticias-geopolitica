@@ -1,122 +1,65 @@
 {
   "_claves": "Cada clave es una palabra completa (admite plural). Termínala en * para que valga cualquier palabra que empiece así: ucrania* encuentra ucraniano, ucranianas... Sin tildes y en minúsculas.",
   "_nota": "Edita este archivo para añadir o quitar fuentes y conflictos. Los valores base (impacto_hispano, mapa, durabilidad, seguridad_anuncios) van de 1 a 5 y los ajustas tú según tu criterio editorial.",
-
   "ventana_horas": 48,
   "user_agent": "radar-geopolitica/1.1 (herramienta personal de lectura RSS; python-urllib)",
-
   "_excluir": "Noticias que se descartan aunque nombren un país de un dossier: meteorología, catástrofes naturales y salud (sobre todo boletines de ReliefWeb).",
-  "excluir": ["enos", "el nino", "la nina", "inundacion*", "flood*", "lluvia*", "rainfall", "sequia*", "drought*", "huracan*", "hurricane*", "ciclon*", "cyclone*", "terremoto*", "earthquake*", "sismo*", "dengue", "colera", "cholera", "ola de frio", "cold wave", "incendios forestales", "wildfire*", "volcan*", "tormenta tropical", "tropical storm", "weekly situation update", "resumen de situacion semanal", "market and trade bulletin"],
+  "excluir": ["enos", "el nino", "la nina", "inundac*", "flood*", "lluvia*", "rainfall", "sequia*", "drought*", "huracan*", "hurricane*", "ciclon*", "cyclone*", "terremoto*", "earthquake*", "sismo*", "dengue", "colera", "cholera", "ola de frio", "cold wave", "incendios forestales", "wildfire*", "volcan*", "tormenta tropical", "tropical storm", "weekly situation update", "resumen de situacion semanal", "market and trade bulletin", "inondation*", "alluvion*", "hochwasser", "uberschwemmung*", "seisme*", "erdbeben*", "ouragan*", "uragano*", "furacao", "furacoes", "hurrikan*"],
 
   "feeds": [
-    {"nombre": "BBC World",              "url": "https://feeds.bbci.co.uk/news/world/rss.xml",                     "idioma": "en", "tipo": "prensa"},
-    {"nombre": "The Guardian World",     "url": "https://www.theguardian.com/world/rss",                          "idioma": "en", "tipo": "prensa"},
-    {"nombre": "Al Jazeera",             "url": "https://www.aljazeera.com/xml/rss/all.xml",                      "idioma": "en", "tipo": "prensa"},
-    {"nombre": "El País Internacional",  "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada", "idioma": "es", "tipo": "prensa"},
-    {"nombre": "France 24 Español",      "url": "https://www.france24.com/es/rss",                                "idioma": "es", "tipo": "prensa"},
-    {"nombre": "DW Español",             "url": "https://rss.dw.com/xml/rss-sp-all",                              "idioma": "es", "tipo": "prensa"},
+    {"nombre": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "idioma": "en", "tipo": "prensa"},
+    {"nombre": "The Guardian World", "url": "https://www.theguardian.com/world/rss", "idioma": "en", "tipo": "prensa"},
+    {"nombre": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "idioma": "en", "tipo": "prensa"},
+    {"nombre": "El País Internacional", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada", "idioma": "es", "tipo": "prensa"},
+    {"nombre": "France 24 Español", "url": "https://www.france24.com/es/rss", "idioma": "es", "tipo": "prensa"},
+    {"nombre": "DW Español", "url": "https://rss.dw.com/xml/rss-sp-all", "idioma": "es", "tipo": "prensa"},
     {"nombre": "Google News ES (conflictos)", "url": "https://news.google.com/rss/search?q=guerra+OR+conflicto+OR+sanciones+OR+tratado+when:2d&hl=es&gl=ES&ceid=ES:es", "idioma": "es", "tipo": "agregador"},
     {"nombre": "Google News MX (conflictos)", "url": "https://news.google.com/rss/search?q=guerra+OR+conflicto+OR+sanciones+OR+tratado+when:2d&hl=es-419&gl=MX&ceid=MX:es-419", "idioma": "es", "tipo": "agregador"},
     {"nombre": "Google News EN (Reuters/AP)", "url": "https://news.google.com/rss/search?q=(war+OR+conflict+OR+sanctions)+(Reuters+OR+AP)+when:2d&hl=en-US&gl=US&ceid=US:en", "idioma": "en", "tipo": "agregador"},
-    {"nombre": "Noticias ONU",           "url": "https://news.un.org/feed/subscribe/es/news/all/rss.xml",         "idioma": "es", "tipo": "oficial"},
-    {"nombre": "ReliefWeb",              "url": "https://reliefweb.int/updates/rss.xml",                          "idioma": "en", "tipo": "oficial"},
-    {"nombre": "Crisis Group",           "url": "https://www.crisisgroup.org/rss",                                "idioma": "en", "tipo": "think_tank"},
-    {"nombre": "Real Instituto Elcano",  "url": "https://www.realinstitutoelcano.org/feed/",                       "idioma": "es", "tipo": "think_tank"},
-    {"nombre": "War on the Rocks",       "url": "https://warontherocks.com/feed/",                                "idioma": "en", "tipo": "think_tank"},
-    {"nombre": "Foreign Policy",         "url": "https://foreignpolicy.com/feed/",                                "idioma": "en", "tipo": "think_tank"},
-    {"nombre": "InSight Crime",          "url": "https://insightcrime.org/es/feed/",                              "idioma": "es", "tipo": "think_tank"},
-    {"nombre": "El Orden Mundial",       "url": "https://elordenmundial.com/feed/",                               "idioma": "es", "tipo": "think_tank"}
+    {"nombre": "Noticias ONU", "url": "https://news.un.org/feed/subscribe/es/news/all/rss.xml", "idioma": "es", "tipo": "oficial"},
+    {"nombre": "ReliefWeb", "url": "https://reliefweb.int/updates/rss.xml", "idioma": "en", "tipo": "oficial"},
+    {"nombre": "Crisis Group", "url": "https://www.crisisgroup.org/rss", "idioma": "en", "tipo": "think_tank"},
+    {"nombre": "Real Instituto Elcano", "url": "https://www.realinstitutoelcano.org/feed/", "idioma": "es", "tipo": "think_tank"},
+    {"nombre": "War on the Rocks", "url": "https://warontherocks.com/feed/", "idioma": "en", "tipo": "think_tank"},
+    {"nombre": "Foreign Policy", "url": "https://foreignpolicy.com/feed/", "idioma": "en", "tipo": "think_tank"},
+    {"nombre": "InSight Crime", "url": "https://insightcrime.org/es/feed/", "idioma": "es", "tipo": "think_tank"},
+    {"nombre": "El Orden Mundial", "url": "https://elordenmundial.com/feed/", "idioma": "es", "tipo": "think_tank"}
   ],
 
   "conflictos": [
-    {"id": "ucrania-rusia", "nombre": "Ucrania – Rusia",
-     "claves": ["ucrania*", "ukrain*", "kiev", "kyiv", "zelenski", "zelensky", "donbas", "crimea", "kremlin", "putin", "jarkov", "kharkiv", "zaporiyia", "zaporizhzhia"],
-     "gdelt": "(Ukraine OR Kyiv OR Zelensky)", "wikipedia_es": ["Invasión_rusa_de_Ucrania"],
-     "impacto_hispano": 4, "mapa": 4, "durabilidad": 5, "seguridad_anuncios": 3},
-
-    {"id": "iran-golfo", "nombre": "Irán – Golfo – Ormuz",
-     "claves": ["iran*", "teheran", "tehran", "ormuz", "hormuz", "jamenei", "khamenei", "golfo persico", "persian gulf"],
-     "gdelt": "(Iran OR Hormuz OR Tehran)", "wikipedia_es": ["Irán", "Estrecho_de_Ormuz"],
-     "impacto_hispano": 4, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 3},
-
-    {"id": "israel-gaza-libano", "nombre": "Israel – Gaza – Líbano",
-     "claves": ["gaza", "israel*", "hamas", "hezbol*", "cisjordania", "west bank", "netanyahu", "libano", "lebanon", "palestin*"],
-     "gdelt": "(Gaza OR Israel OR Hamas OR Hezbollah)", "wikipedia_es": ["Franja_de_Gaza"],
-     "impacto_hispano": 4, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 2},
-
-    {"id": "mar-rojo", "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
-     "claves": ["mar rojo", "red sea", "huti*", "houthi*", "yemen*", "bab el", "suez", "aden"],
-     "gdelt": "(\"Red Sea\" OR Houthi OR Suez)", "wikipedia_es": ["Canal_de_Suez", "Bab_el-Mandeb"],
-     "impacto_hispano": 4, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 4},
-
-    {"id": "china-taiwan", "nombre": "China – Taiwán – Mar de China Meridional",
-     "claves": ["taiwan*", "taipei", "mar de china", "south china sea", "xi jinping", "pekin", "beijing", "filipinas", "philippine*", "estrecho de taiwan"],
-     "gdelt": "(Taiwan OR \"South China Sea\")", "wikipedia_es": ["Taiwán", "Estrecho_de_Taiwán"],
-     "impacto_hispano": 3, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 5},
-
-    {"id": "guerra-comercial", "nombre": "Guerra comercial – aranceles – tierras raras",
-     "claves": ["arancel*", "tariff*", "tierras raras", "rare earth*", "guerra comercial", "trade war", "export control*", "semiconductor*", "chips", "omc", "wto"],
-     "gdelt": "(tariffs OR \"trade war\" OR \"rare earths\")", "wikipedia_es": ["Tierras_raras"],
-     "impacto_hispano": 5, "mapa": 3, "durabilidad": 4, "seguridad_anuncios": 5},
-
-    {"id": "venezuela-caribe", "nombre": "Venezuela – Caribe – EE. UU.",
-     "claves": ["venezuel*", "caracas", "maduro", "caribe", "caribbean", "guyana", "esequibo", "essequibo", "cuba*", "la habana", "havana"],
-     "gdelt": "(Venezuela OR Maduro OR Caribbean)", "wikipedia_es": ["Venezuela", "Guayana_Esequiba"],
-     "impacto_hispano": 5, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 4},
-
-    {"id": "narco-latam", "nombre": "Narco y crimen organizado (LatAm)",
-     "claves": ["cartel*", "narco*", "sinaloa", "jalisco", "tren de aragua", "fentanilo", "fentanyl", "ecuador*", "haiti*", "pandilla*", "gang"],
-     "gdelt": "(cartel OR fentanyl OR narco)", "wikipedia_es": ["Cártel_de_Sinaloa"],
-     "impacto_hispano": 5, "mapa": 3, "durabilidad": 4, "seguridad_anuncios": 2},
-
-    {"id": "sudan", "nombre": "Sudán",
-     "claves": ["sudan*", "jartum", "khartoum", "darfur", "fuerzas de apoyo rapido", "rapid support forces", "rsf", "el fasher"],
-     "gdelt": "(Sudan OR Darfur)", "wikipedia_es": ["Guerra_civil_sudanesa_(2023-presente)"],
-     "impacto_hispano": 2, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 2},
-
-    {"id": "sahel", "nombre": "Sahel (Malí, Burkina Faso, Níger)",
-     "claves": ["sahel", "mali", "burkina", "niger", "niamey", "bamako", "wagner", "africa corps", "yihadis*", "jihadist*"],
-     "gdelt": "(Sahel OR Mali OR \"Burkina Faso\" OR Niger)", "wikipedia_es": ["Sahel"],
-     "impacto_hispano": 3, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 3},
-
-    {"id": "rdc-ruanda", "nombre": "RD Congo – Ruanda (M23)",
-     "claves": ["congo*", "rdc", "drc", "m23", "goma", "kivu", "ruanda", "rwanda*", "coltan"],
-     "gdelt": "(Congo OR M23 OR Rwanda)", "wikipedia_es": ["Movimiento_23_de_Marzo"],
-     "impacto_hispano": 2, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 3},
-
-    {"id": "corea", "nombre": "Península de Corea",
-     "claves": ["corea del norte", "north korea*", "pyongyang", "kim jong", "seul", "seoul"],
-     "gdelt": "(\"North Korea\" OR Pyongyang)", "wikipedia_es": ["Corea_del_Norte"],
-     "impacto_hispano": 2, "mapa": 4, "durabilidad": 5, "seguridad_anuncios": 4},
-
-    {"id": "india-pakistan", "nombre": "India – Pakistán – Cachemira",
-     "claves": ["india", "pakistan*", "cachemira", "kashmir*", "modi", "islamabad", "nueva delhi", "new delhi"],
-     "gdelt": "(Kashmir OR (India AND Pakistan))", "wikipedia_es": ["Conflicto_de_Cachemira"],
-     "impacto_hispano": 2, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 3},
-
-    {"id": "artico", "nombre": "Ártico – Groenlandia",
-     "claves": ["artico", "arctic", "groenlandia", "greenland*", "svalbard", "ruta del norte", "northern sea route"],
-     "gdelt": "(Arctic OR Greenland)", "wikipedia_es": ["Groenlandia", "Ruta_del_Mar_del_Norte"],
-     "impacto_hispano": 3, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 5},
-
-    {"id": "camboya-tailandia", "nombre": "Camboya – Tailandia",
-     "claves": ["camboya", "cambodia*", "tailandia", "thailand", "phnom penh", "bangkok"],
-     "gdelt": "(Cambodia AND Thailand)", "wikipedia_es": ["Conflicto_fronterizo_entre_Camboya_y_Tailandia"],
-     "impacto_hispano": 1, "mapa": 4, "durabilidad": 3, "seguridad_anuncios": 4},
-
-    {"id": "armenia-azerbaiyan", "nombre": "Cáucaso (Armenia – Azerbaiyán)",
-     "claves": ["armenia*", "azerbaiy*", "azerbaijan*", "nagorno", "karabaj", "karabakh", "zangezur", "corredor de trump"],
-     "gdelt": "(Armenia OR Azerbaijan)", "wikipedia_es": ["Armenia", "Azerbaiyán"],
-     "impacto_hispano": 1, "mapa": 5, "durabilidad": 4, "seguridad_anuncios": 4},
-
-    {"id": "siria", "nombre": "Siria",
-     "claves": ["siria*", "syria*", "damasco", "damascus", "alepo", "aleppo", "kurdo*", "kurd*"],
-     "gdelt": "(Syria OR Damascus)", "wikipedia_es": ["Siria"],
-     "impacto_hispano": 2, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 3}
+    {"id": "ucrania-rusia", "nombre": "Ucrania – Rusia", "claves": ["ucrania*", "ukrain*", "kiev", "kyiv", "donbas", "crimea", "kremlin", "putin", "jarkov", "kharkiv", "zaporiyia", "zaporizhzhia", "ucraina*", "selensk*", "zelensk*", "kiew", "krim*", "crimee", "kerch", "kertch", "zaporij*", "saporischschja"], "gdelt": "(Ukraine OR Kyiv OR Zelensky)", "wikipedia_es": ["Invasión_rusa_de_Ucrania"], "impacto_hispano": 4, "mapa": 4, "durabilidad": 5, "seguridad_anuncios": 3},
+    {"id": "iran-golfo", "nombre": "Irán – Golfo – Ormuz", "claves": ["iran*", "teheran", "tehran", "ormuz", "hormuz", "jamenei", "khamenei", "golfo persico", "persian gulf", "hormus", "chamenei"], "gdelt": "(Iran OR Hormuz OR Tehran)", "wikipedia_es": ["Irán", "Estrecho_de_Ormuz"], "impacto_hispano": 4, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 3},
+    {"id": "israel-gaza-libano", "nombre": "Israel – Gaza – Líbano", "claves": ["gaza", "israel*", "hamas", "hezbol*", "cisjordania", "west bank", "netanyahu", "libano", "lebanon", "palestin*", "hisbollah", "cisjordanie", "cisgiordania", "westjordanland", "netanjahu", "netanyahou", "liban", "libanon", "palastin*", "eisenkot", "tel aviv"], "gdelt": "(Gaza OR Israel OR Hamas OR Hezbollah)", "wikipedia_es": ["Franja_de_Gaza"], "impacto_hispano": 4, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 2},
+    {"id": "mar-rojo", "nombre": "Mar Rojo – Bab el-Mandeb – Suez", "claves": ["mar rojo", "red sea", "huti*", "houthi*", "yemen*", "bab el", "suez", "aden", "mer rouge", "mar rosso", "mar vermelho", "rotes meer", "roten meer", "huthi*", "jemen*", "iemen*"], "gdelt": "(\"Red Sea\" OR Houthi OR Suez)", "wikipedia_es": ["Canal_de_Suez", "Bab_el-Mandeb"], "impacto_hispano": 4, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 4},
+    {"id": "china-taiwan", "nombre": "China – Taiwán – Mar de China Meridional", "claves": ["taiwan*", "taipei", "mar de china", "south china sea", "xi jinping", "pekin", "beijing", "filipinas", "philippine*", "estrecho de taiwan", "mer de chine", "mar cinese", "mar da china", "sudchinesisch*", "pechino", "pequim", "peking"], "gdelt": "(Taiwan OR \"South China Sea\")", "wikipedia_es": ["Taiwán", "Estrecho_de_Taiwán"], "impacto_hispano": 3, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 5},
+    {"id": "guerra-comercial", "nombre": "Guerra comercial – aranceles – tierras raras", "claves": ["arancel*", "tariff*", "tierras raras", "rare earth*", "guerra comercial", "trade war", "export control*", "semiconductor*", "chips", "omc", "wto", "droits de douane", "dazi", "zoll*", "terres rares", "terre rare", "terras raras", "seltene erden", "guerre commerciale", "guerra commerciale", "handelskrieg*", "semi-conducteur*", "semiconduttor*", "halbleiter*"], "gdelt": "(tariffs OR \"trade war\" OR \"rare earths\")", "wikipedia_es": ["Tierras_raras"], "impacto_hispano": 5, "mapa": 3, "durabilidad": 4, "seguridad_anuncios": 5},
+    {"id": "cuba-eeuu", "nombre": "Cuba – EE. UU.", "claves": ["cuba*", "la habana", "havana", "la havane", "l'avana", "kuba*", "diaz-canel", "diaz canel", "guantanamo"], "gdelt": "(Cuba OR Havana)", "wikipedia_es": ["Cuba"], "impacto_hispano": 5, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 4},
+    {"id": "venezuela-caribe", "nombre": "Venezuela – Caribe – EE. UU.", "claves": ["venezuel*", "caracas", "maduro", "caribe", "caribbean", "guyana", "esequibo", "essequibo", "venezol*", "caraibes", "caraibi", "karibik"], "gdelt": "(Venezuela OR Maduro OR Caribbean)", "wikipedia_es": ["Venezuela", "Guayana_Esequiba"], "impacto_hispano": 5, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 4},
+    {"id": "narco-latam", "nombre": "Narco y crimen organizado (LatAm)", "claves": ["cartel*", "narco*", "sinaloa", "jalisco", "tren de aragua", "fentanilo", "fentanyl", "ecuador*", "haiti*", "pandilla*", "gang", "narcotrafic*", "narcotraffic*"], "gdelt": "(cartel OR fentanyl OR narco)", "wikipedia_es": ["Cártel_de_Sinaloa"], "impacto_hispano": 5, "mapa": 3, "durabilidad": 4, "seguridad_anuncios": 2},
+    {"id": "sudan", "nombre": "Sudán", "claves": ["sudan*", "jartum", "khartoum", "darfur", "fuerzas de apoyo rapido", "rapid support forces", "rsf", "el fasher", "soudan*", "sudao", "darfour", "forces de soutien rapide", "nyala"], "gdelt": "(Sudan OR Darfur)", "wikipedia_es": ["Guerra_civil_sudanesa_(2023-presente)"], "impacto_hispano": 2, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 2},
+    {"id": "sahel", "nombre": "Sahel (Malí, Burkina Faso, Níger)", "claves": ["sahel", "mali", "burkina", "niger", "niamey", "bamako", "wagner", "africa corps", "yihadis*", "jihadist*", "djihadis*", "dschihad*"], "gdelt": "(Sahel OR Mali OR \"Burkina Faso\" OR Niger)", "wikipedia_es": ["Sahel"], "impacto_hispano": 3, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 3},
+    {"id": "rdc-ruanda", "nombre": "RD Congo – Ruanda (M23)", "claves": ["congo*", "rdc", "drc", "m23", "goma", "kivu", "ruanda", "rwanda*", "coltan", "kongo*"], "gdelt": "(Congo OR M23 OR Rwanda)", "wikipedia_es": ["Movimiento_23_de_Marzo"], "impacto_hispano": 2, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 3},
+    {"id": "corea", "nombre": "Península de Corea", "claves": ["corea del norte", "north korea*", "pyongyang", "kim jong", "seul", "seoul", "coree du nord", "corea del nord", "coreia do norte", "nordkorea*", "pjongjang", "corea del sur", "south korea*", "coree du sud", "corea del sud", "coreia do sul", "sudkorea*"], "gdelt": "(\"North Korea\" OR Pyongyang)", "wikipedia_es": ["Corea_del_Norte"], "impacto_hispano": 2, "mapa": 4, "durabilidad": 5, "seguridad_anuncios": 4},
+    {"id": "india-pakistan", "nombre": "India – Pakistán – Cachemira", "claves": ["india", "pakistan*", "cachemira", "kashmir*", "modi", "islamabad", "nueva delhi", "new delhi", "inde", "indien", "cachemire", "kaschmir"], "gdelt": "(Kashmir OR (India AND Pakistan))", "wikipedia_es": ["Conflicto_de_Cachemira"], "impacto_hispano": 2, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 3},
+    {"id": "artico", "nombre": "Ártico – Groenlandia", "claves": ["artico", "arctic", "groenlandia", "greenland*", "svalbard", "ruta del norte", "northern sea route", "arctique", "arktis", "groenland", "gronland"], "gdelt": "(Arctic OR Greenland)", "wikipedia_es": ["Groenlandia", "Ruta_del_Mar_del_Norte"], "impacto_hispano": 3, "mapa": 5, "durabilidad": 5, "seguridad_anuncios": 5},
+    {"id": "camboya-tailandia", "nombre": "Camboya – Tailandia", "claves": ["camboya", "cambodia*", "tailandia", "thailand", "phnom penh", "bangkok", "cambodge", "cambogia", "camboja", "kambodscha", "thailande", "thailandia"], "gdelt": "(Cambodia AND Thailand)", "wikipedia_es": ["Conflicto_fronterizo_entre_Camboya_y_Tailandia"], "impacto_hispano": 1, "mapa": 4, "durabilidad": 3, "seguridad_anuncios": 4},
+    {"id": "armenia-azerbaiyan", "nombre": "Cáucaso (Armenia – Azerbaiyán)", "claves": ["nagorno", "karabaj", "karabakh", "zangezur", "corredor de trump", "armeni*", "azerbai*", "aserbaidschan", "karabach"], "gdelt": "(Armenia OR Azerbaijan)", "wikipedia_es": ["Armenia", "Azerbaiyán"], "impacto_hispano": 1, "mapa": 5, "durabilidad": 4, "seguridad_anuncios": 4},
+    {"id": "siria", "nombre": "Siria", "claves": ["siria*", "damasco", "damascus", "alepo", "aleppo", "kurdo*", "kurd*", "syri*", "alep", "curd*", "kurde"], "gdelt": "(Syria OR Damascus)", "wikipedia_es": ["Siria"], "impacto_hispano": 2, "mapa": 4, "durabilidad": 4, "seguridad_anuncios": 3}
   ],
 
-  "palabras_mapa": ["strait", "estrecho de", "frontera*", "ruta", "route", "corredor", "corridor", "frontera", "border", "oleoducto", "pipeline", "gasoducto", "puerto", "port", "canal", "isla", "island", "cable submarino", "undersea cable", "bloqueo", "blockade"],
-  "palabras_graficas": ["masacre", "massacre", "matanza", "decapit*", "behead*", "cadaver", "corpse", "tortur*", "rape", "violacion sexual", "ejecuciones", "executions", "fusilad*"],
+  "palabras_mapa": ["strait", "estrecho de", "frontera*", "ruta", "route", "corredor", "corridor", "frontera", "border", "oleoducto", "pipeline", "gasoducto", "puerto", "port", "canal", "isla", "island", "cable submarino", "undersea cable", "bloqueo", "blockade", "stretto", "estreito", "meerenge", "frontiere", "confine", "fronteira", "grenze", "blocus", "blocco", "bloqueio", "hafen"],
+  "palabras_graficas": ["masacre", "massacre", "matanza", "decapit*", "behead*", "cadaver", "corpse", "tortur*", "rape", "violacion sexual", "ejecuciones", "executions", "fusilad*", "strage", "massacro", "massaker", "decapita*", "enthaupt*", "hinrichtung*", "esecuzioni"],
+  "paises": ["afganistan|afghanistan", "albania", "alemania|germany", "angola", "arabia saudi|saudi", "argelia|algeria", "argentina", "australia", "bangladesh", "bielorrusia|belarus", "bolivia", "bosnia", "brasil|brazil", "canada", "chad", "chile", "colombia", "egipto|egypt", "emiratos|emirates|uae", "eritrea", "espana|spain", "estonia", "etiopia|ethiopia", "filipinas|philippines", "finlandia|finland", "francia|france", "georgia", "grecia|greece", "guatemala", "honduras", "hungria|hungary", "indonesia", "irak|iraq", "japon|japan", "jordania|jordan", "kazajistan|kazakhstan", "kenia|kenya", "kosovo", "letonia|latvia", "libia|libya", "lituania|lithuania", "marruecos|morocco", "mexico", "moldavia|moldova", "mozambique", "myanmar|birmania", "nicaragua", "nigeria", "noruega|norway", "panama", "paraguay", "peru", "polonia|poland", "qatar|catar", "reino unido|britain|uk ", "rumania|romania", "serbia", "somalia", "sudafrica|south africa", "suecia|sweden", "tunez|tunisia", "turquia|turkey|turkiye", "uruguay", "vietnam", "groenlandia|greenland"],
+  "_mercados": "Mercados a los que quieres llegar con el vídeo traducido. 'peso' = cuánto vale ese público para el canal (valor publicitario aproximado y prioridad tuya). Ajústalo a tu gusto: 1 = máximo.",
+  "mercados": [
+    {"id": "es", "nombre": "España", "peso": 0.6, "hl": "es", "gl": "ES", "ceid": "ES:es"},
+    {"id": "mx", "nombre": "México / LatAm", "peso": 0.6, "hl": "es-419", "gl": "MX", "ceid": "MX:es-419"},
+    {"id": "us", "nombre": "Estados Unidos", "peso": 1.0, "hl": "en-US", "gl": "US", "ceid": "US:en"},
+    {"id": "uk", "nombre": "Reino Unido", "peso": 0.9, "hl": "en-GB", "gl": "GB", "ceid": "GB:en"},
+    {"id": "fr", "nombre": "Francia", "peso": 0.7, "hl": "fr", "gl": "FR", "ceid": "FR:fr"},
+    {"id": "it", "nombre": "Italia", "peso": 0.6, "hl": "it", "gl": "IT", "ceid": "IT:it"},
+    {"id": "pt", "nombre": "Portugal", "peso": 0.4, "hl": "pt-PT", "gl": "PT", "ceid": "PT:pt-150"},
+    {"id": "de", "nombre": "Alemania", "peso": 0.8, "hl": "de", "gl": "DE", "ceid": "DE:de"}
+  ]
 
-  "paises": ["afganistan|afghanistan", "albania", "alemania|germany", "angola", "arabia saudi|saudi", "argelia|algeria", "argentina", "australia", "bangladesh", "bielorrusia|belarus", "bolivia", "bosnia", "brasil|brazil", "canada", "chad", "chile", "colombia", "egipto|egypt", "emiratos|emirates|uae", "eritrea", "espana|spain", "estonia", "etiopia|ethiopia", "filipinas|philippines", "finlandia|finland", "francia|france", "georgia", "grecia|greece", "guatemala", "honduras", "hungria|hungary", "indonesia", "irak|iraq", "japon|japan", "jordania|jordan", "kazajistan|kazakhstan", "kenia|kenya", "kosovo", "letonia|latvia", "libia|libya", "lituania|lithuania", "marruecos|morocco", "mexico", "moldavia|moldova", "mozambique", "myanmar|birmania", "nicaragua", "nigeria", "noruega|norway", "panama", "paraguay", "peru", "polonia|poland", "qatar|catar", "reino unido|britain|uk ", "rumania|romania", "serbia", "somalia", "sudafrica|south africa", "suecia|sweden", "tunez|tunisia", "turquia|turkey|turkiye", "uruguay", "vietnam", "groenlandia|greenland"]
 }
