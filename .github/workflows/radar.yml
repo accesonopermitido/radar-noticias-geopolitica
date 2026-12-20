@@ -1,0 +1,33 @@
+# Ejecuta el radar cada día en los servidores de GitHub (no hace falta tener el PC encendido)
+# y guarda el informe en la carpeta informes/ del repositorio.
+name: Radar diario
+
+on:
+  schedule:
+    - cron: "37 6 * * *"   # 06:37 UTC = 07:37 en España en invierno (08:37 en verano)
+  workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar el radar
+        run: python radar.py
+
+      - name: Guardar el informe en el repositorio
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add informes/
+          git diff --cached --quiet || git commit -m "Radar $(date -u +%Y-%m-%d)"
+          git push
