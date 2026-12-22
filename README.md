@@ -1,6 +1,9 @@
 # Radar geopolítico
 
-Detecta cada día qué conflictos están ganando tracción, mide cuánto interesan en cada mercado al que quieres llegar con el vídeo traducido (España, México/LatAm, EE. UU., Reino Unido, Francia, Italia, Portugal y Alemania) y **recomienda el tema del vídeo largo** a partir de los últimos 7 días.
+Detecta cada día qué conflictos están ganando tracción, mide cuánto interesan en cada mercado al que quieres llegar con el vídeo traducido (España, México/LatAm, EE. UU., Reino Unido, Francia, Italia, Portugal y Alemania) y cada mañana te dice dos cosas:
+
+- **Short de hoy**: el tema para el Short diario (el canal publica mínimo 1 Short al día).
+- **Vídeo largo del domingo**: la noticia más importante de los últimos 7 días.
 
 ## Qué hace
 
@@ -17,8 +20,9 @@ Detecta cada día qué conflictos están ganando tracción, mide cuánto interes
    - **12–16** → vertical reactivo (24–48 h).
    - **<12** → vigilar.
 6. **Ranking de 7 días**: combina el informe de hoy con los de los 6 días anteriores (puntuación media, constancia, días en carril de vídeo largo y tendencia) y recomienda **el tema del vídeo largo** y **3 candidatos a Shorts**. Aparece arriba del todo en el informe y en `informes/ranking-semanal.json`.
-7. Detecta **temas emergentes**: países que aparecen en noticias que no encajan en ningún dossier. Sirve para saber cuándo abrir un dossier nuevo.
-8. Avisa si los titulares usan lenguaje gráfico. Esos temas tienen riesgo de anuncios limitados, así que convienen mapas y análisis, no imágenes.
+7. **Short de hoy**: elige siempre un tema, aunque sea un día flojo. Premia la puntuación de hoy, que la tracción suba frente a los 3 días anteriores, los picos de GDELT/Wikipedia y el número de fuentes. Penaliza repetir el Short de ayer (−5) o de anteayer (−3), salvo que el tema se dispare. Da 3 titulares con la noticia y 2 alternativas. Aparece arriba del todo en el informe y en el `.json` (`short_del_dia`).
+8. Detecta **temas emergentes**: países que aparecen en noticias que no encajan en ningún dossier. Sirve para saber cuándo abrir un dossier nuevo.
+9. Avisa si los titulares usan lenguaje gráfico. Esos temas tienen riesgo de anuncios limitados, así que convienen mapas y análisis, no imágenes.
 
 ## Uso
 
@@ -40,7 +44,8 @@ Todo está en `config.json`:
 
 ## Flujo recomendado
 
-Radar diario → Claude lee el `.json` y propone ángulos (gancho, título y miniatura) → **tú verificas** con la lista de comprobación del final del informe → guion.
+- **Cada día**: el radar se ejecuta solo → abres el informe → miras **Short de hoy** (o una alternativa) → Claude verifica los datos, escribe el guion y hace el Short → lo publicas.
+- **Viernes**: miras **Vídeo largo del domingo** → decides el tema (cuenta también qué Short funcionó mejor esa semana) → Claude prepara el vídeo largo → lo publicas el domingo.
 
 ## Robustez
 

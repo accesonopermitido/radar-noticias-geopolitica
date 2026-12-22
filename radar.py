@@ -308,10 +308,80 @@ def ranking_semanal(salida: Path, fecha: str, filas: list[dict], dias: int = 7) 
             "recomendado": recomendado, "shorts": shorts, "ranking": ranking[:10]}
 
 
+def titulares_clave(fila: dict, claves: list[str], n: int = 3) -> list[dict]:
+    """Los titulares que mejor cuentan la noticia: primero los que nombran el conflicto en el
+    propio titular (no solo en el resumen) y, dentro de esos, los de prensa antes que informes."""
+    def orden(x):
+        en_titulo = any(patron(k).search(normalizar(x["titulo"])) for k in claves) if claves else False
+        informe = x["fuente"].lower().startswith(("reliefweb", "onu", "un news", "crisis group"))
+        return (not en_titulo, informe)
+    return sorted(fila["titulares"], key=orden)[:n]
+
+
+# ---------------------------------------------------------------- short del día
+def short_del_dia(salida: Path, fecha: str, filas: list[dict], claves: dict[str, list[str]] | None = None) -> dict:
+    """Elige SIEMPRE un tema para el Short de hoy (mínimo 1 Short al día), más 2 alternativas.
+
+    Premia lo que es noticia HOY: puntuación de hoy, tracción que sube frente a los 3 días
+    anteriores y picos de GDELT/Wikipedia. Penaliza repetir el Short de ayer o anteayer para
+    que el canal no hable de lo mismo todos los días, salvo que el tema se dispare.
+    """
+    hoy = dt.date.fromisoformat(fecha)
+    previos: dict[int, dict] = {}
+    for f in salida.glob("radar-*.json"):
+        try:
+            d = dt.date.fromisoformat(f.stem[len("radar-"):])
+            k = (hoy - d).days
+            if 0 < k <= 3:
+                previos[k] = json.loads(f.read_text(encoding="utf-8"))
+        except (ValueError, json.JSONDecodeError):
+            continue
+    trac_prev: dict[str, list[int]] = {}
+    for datos in previos.values():
+        for c in datos.get("conflictos", []):
+            p = c["puntuacion"]
+            trac_prev.setdefault(c["id"], []).append(p["traccion"] if p["menciones"] else 1)
+    elegidos_antes = {k: (datos.get("short_del_dia") or {}).get("id") for k, datos in previos.items()}
+
+    candidatos = []
+    for f in filas:
+        p = f["puntuacion"]
+        if p["menciones"] == 0 or p["fuentes"] < 2:
+            continue
+        antes = trac_prev.get(f["id"])
+        subida = p["traccion"] - (statistics.mean(antes) if antes else p["traccion"])
+        pico = sum(1 for r in (p["gdelt_ratio"], p["wikipedia_ratio"]) if r is not None and r >= 1.5)
+        nota = p["total"] + 1.5 * max(-1.0, min(2.0, subida)) + 1.0 * pico + min(2.0, p["fuentes"] / 4)
+        motivos = []
+        if subida >= 1:
+            motivos.append(f"la tracción sube (+{subida:.1f} frente a los días anteriores)")
+        if pico:
+            motivos.append("pico de búsquedas o de noticias en el mundo")
+        if p["fuentes"] >= 5:
+            motivos.append(f"lo cubren {p['fuentes']} fuentes distintas")
+        repetido = None
+        if elegidos_antes.get(1) == f["id"]:
+            repetido = "ayer"
+        elif elegidos_antes.get(2) == f["id"]:
+            repetido = "anteayer"
+        if repetido and subida < 2:
+            nota -= 5 if repetido == "ayer" else 3
+            motivos.append(f"penalizado: fue el Short de {repetido}")
+        candidatos.append({"id": f["id"], "nombre": f["nombre"], "nota": round(nota, 2),
+                           "total_hoy": p["total"], "carril_hoy": p["carril"], "subida": round(subida, 2),
+                           "motivos": motivos or ["es el tema con más peso hoy"],
+                           "titulares": [{"titulo": x["titulo"], "fuente": x["fuente"], "enlace": x["enlace"]}
+                                         for x in titulares_clave(f, (claves or {}).get(f["id"], []))]})
+    candidatos.sort(key=lambda c: (c["nota"], c["total_hoy"]), reverse=True)
+    if not candidatos:
+        return {"id": None, "nombre": None, "alternativas": []}
+    return {**candidatos[0], "alternativas": candidatos[1:3]}
+
+
 # ---------------------------------------------------------------- informe
 def informe_html(fecha: str, filas: list[dict], emergentes: list, caidos: list, n_total: int,
                  n_feeds: int, avisos: list[str] = (), semana: dict | None = None,
-                 mercados: list[dict] = ()) -> str:
+                 mercados: list[dict] = (), short: dict | None = None, fecha_d: dt.date | None = None) -> str:
     e = html.escape
     nombres_m = {m["id"]: m["id"].upper() for m in mercados}
     color = {"VÍDEO LARGO": "#0b6e4f", "vertical reactivo": "#b26b00", "vigilar": "#666", "sin novedades": "#999"}
@@ -336,9 +406,27 @@ def informe_html(fecha: str, filas: list[dict], emergentes: list, caidos: list, 
                 f"<td>{r['dias_con_noticias']}</td><td>{r['dias_video_largo']}</td><td>{flecha}</td>"
                 f"<td>{e(r['carril_hoy'])}</td></tr>")
 
+    bloque_short = ""
+    if short and short.get("id"):
+        tit = "".join(f'<li><a href="{e(x["enlace"])}" target="_blank" rel="noopener">{e(x["titulo"])}</a>'
+                      f' <span class="src">{e(x["fuente"])}</span></li>' for x in short["titulares"])
+        alts = "".join(f"<li>{e(a['nombre'])} <span class='src'>({'; '.join(e(m) for m in a['motivos'])})</span></li>"
+                       for a in short["alternativas"]) or "<li>Sin alternativas claras.</li>"
+        bloque_short = f"""
+<section class="rec short">
+  <h2>Short de hoy</h2>
+  <p class="big">{e(short["nombre"])}</p>
+  <p class="src">Por qué: {"; ".join(e(m) for m in short["motivos"])} · hoy {short["total_hoy"]}/25</p>
+  <h3>La noticia</h3><ul>{tit}</ul>
+  <h3>Si no te convence, alternativas</h3><ul>{alts}</ul>
+</section>"""
+
     bloque_semana = ""
     if semana and semana["recomendado"]:
         rec = semana["recomendado"]
+        dias_dom = (6 - fecha_d.weekday()) if fecha_d else None
+        cuando = ("es hoy" if dias_dom == 0 else "es mañana" if dias_dom == 1
+                  else f"faltan {dias_dom} días" if dias_dom is not None else "")
         shorts = "".join(f"<li>{e(r['nombre'])} <span class='src'>(hoy: {e(r['carril_hoy'])})</span></li>"
                          for r in semana["shorts"]) or "<li>Sin candidatos claros.</li>"
         filas_r = "".join(fila_rank(i, r) for i, r in enumerate(semana["ranking"], 1))
@@ -347,12 +435,12 @@ def informe_html(fecha: str, filas: list[dict], emergentes: list, caidos: list, 
                       "a medida que se acumulan informes.</p>")
         bloque_semana = f"""
 <section class="rec">
-  <h2>Tema recomendado para el vídeo largo</h2>
+  <h2>Vídeo largo del domingo · {cuando}</h2>
   <p class="big">{e(rec["nombre"])}</p>
   <p class="src">Últimos {semana["dias"]} días ({e(semana["desde"])} → {e(semana["hasta"])}) · nota {rec["nota"]:.1f}
      · {rec["dias_video_largo"]} día(s) en carril de vídeo largo · {rec["menciones_semana"]} noticias</p>
   {aviso_dias}
-  <h3>Candidatos para Shorts reactivos</h3><ul>{shorts}</ul>
+  <h3>Otros temas fuertes de la semana</h3><ul>{shorts}</ul>
   <details><summary>Ranking de los últimos {semana["dias"]} días</summary>
   <table class="rk"><tr><th>#</th><th>Conflicto</th><th>Nota</th><th>Media /25</th><th>Días con noticias</th>
   <th>Días vídeo largo</th><th>Tendencia</th><th>Hoy</th></tr>{filas_r}</table></details>
@@ -409,6 +497,7 @@ a{{color:inherit}} .src{{color:var(--mut);font-size:12px}}
 .box h3{{margin:0 0 6px;font-size:15px}}
 .rec{{background:var(--card);border:2px solid #0b6e4f;border-radius:12px;padding:16px 18px;margin:0 0 22px}}
 .rec h2{{font-size:14px;margin:0;text-transform:uppercase;letter-spacing:.04em;color:#0b6e4f}}
+.short{{border-color:#b26b00}} .short h2{{color:#b26b00}}
 .rec h3{{font-size:14px;margin:12px 0 2px}} .big{{font-size:24px;font-weight:700;margin:4px 0}}
 .rk{{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}}
 .rk td,.rk th{{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}}
@@ -417,6 +506,7 @@ a{{color:inherit}} .src{{color:var(--mut);font-size:12px}}
 <h1>Radar geopolítico · {fecha}</h1>
 <p class="sub">{n_total} noticias de {n_feeds} fuentes en las últimas horas. Ordenado por puntuación
 (≥17 vídeo largo · 12–16 vertical reactivo). Las puntuaciones son una guía: verifica antes de guionizar.</p>
+{bloque_short}
 {bloque_semana}
 {"".join(tarjetas)}
 <div class="box"><h3>Temas emergentes (fuera de tus dossiers)</h3><ul>{emerg}</ul></div>
@@ -523,9 +613,10 @@ def main() -> None:
     salida = Path(args.salida)
     salida.mkdir(parents=True, exist_ok=True)
     semana = ranking_semanal(salida, fecha, filas)
+    short = short_del_dia(salida, fecha, filas, {c["id"]: c["claves"] for c in cfg["conflictos"]})
     (salida / f"radar-{fecha}.html").write_text(
         informe_html(fecha, filas, emergentes, caidos, len(noticias), len(todas) - len(caidos), AVISOS,
-                     semana, cfg.get("mercados", [])),
+                     semana, cfg.get("mercados", []), short, dt.date.fromisoformat(fecha)),
         encoding="utf-8")
     (salida / "ranking-semanal.json").write_text(json.dumps(semana, ensure_ascii=False, indent=1),
                                                  encoding="utf-8")
@@ -533,16 +624,19 @@ def main() -> None:
     def ser(x):
         return {**x, "fecha": x["fecha"].isoformat() if x["fecha"] else None}
     datos = {"fecha": fecha, "generado": ahora.isoformat(), "noticias_totales": len(noticias),
-             "fuentes_caidas": caidos, "avisos": AVISOS, "emergentes": emergentes, "semana": semana,
+             "fuentes_caidas": caidos, "avisos": AVISOS, "emergentes": emergentes, "semana": semana, "short_del_dia": short,
              "conflictos": [{**f, "titulares": [ser(x) for x in f["titulares"][:12]]} for f in filas]}
     (salida / f"radar-{fecha}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1),
                                                 encoding="utf-8")
 
     print(f"Descartadas por la lista 'excluir': {len(descartadas)}")
     print(f"Noticias: {len(noticias)} · fuentes OK: {len(todas) - len(caidos)}/{len(todas)}")
+    if short.get("id"):
+        print(f"Short de hoy: {short['nombre']}  ({'; '.join(short['motivos'])})")
+        print("  Alternativas: " + ", ".join(a["nombre"] for a in short["alternativas"]))
     if semana["recomendado"]:
         print(f"Vídeo largo recomendado ({semana['dias']} días): {semana['recomendado']['nombre']}")
-        print("Shorts: " + ", ".join(r["nombre"] for r in semana["shorts"]))
+        print("Otros temas fuertes de la semana: " + ", ".join(r["nombre"] for r in semana["shorts"]))
     for f in filas[:8]:
         p = f["puntuacion"]
         print(f"  {p['total']:>2}/25  {p['carril']:<18} {f['nombre']}  ({p['menciones']} noticias)")
