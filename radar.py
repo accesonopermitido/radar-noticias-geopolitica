@@ -296,13 +296,14 @@ def ranking_semanal(salida: Path, fecha: str, filas: list[dict], dias: int = 7) 
                         "dias_con_noticias": len(activos), "dias_video_largo": largos,
                         "tendencia": round(tendencia, 2),
                         "carril_hoy": hoy_p["carril"] if hoy_p else "sin novedades",
+                        "total_hoy": hoy_p["total"] if hoy_p else 0,
                         "menciones_semana": sum(p["menciones"] for p in activos)})
     ranking.sort(key=lambda r: (r["nota"], r["menciones_semana"]), reverse=True)
 
     recomendado = next((r for r in ranking if r["dias_video_largo"]), ranking[0] if ranking else None)
     shorts = sorted((r for r in ranking if r is not recomendado
                      and r["carril_hoy"] in ("VÍDEO LARGO", "vertical reactivo")),
-                    key=lambda r: (r["tendencia"], r["nota"]), reverse=True)[:3]
+                    key=lambda r: (r["total_hoy"], r["tendencia"], r["nota"]), reverse=True)[:3]
     return {"dias": n, "desde": fechas[0].isoformat(), "hasta": fechas[-1].isoformat(),
             "recomendado": recomendado, "shorts": shorts, "ranking": ranking[:10]}
 
