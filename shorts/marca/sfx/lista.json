@@ -1,0 +1,12 @@
+[
+  ["tick", 0.5, "a single very short soft UI tick, clean digital click, dry, no reverb"],
+  ["pop", 0.5, "a single tiny soft bubble pop, short and clean, dry"],
+  ["tap", 0.5, "a single light fingertip tap on glass, short, crisp, dry"],
+  ["click", 0.5, "a single small plastic button click, short and crisp, dry"],
+  ["swish", 0.6, "one very fast short air swish whoosh, quick camera whip, clean"],
+  ["swish2", 0.6, "one quick soft whoosh pass, short motion swipe, airy, clean"],
+  ["zip", 0.5, "one very short quick zipper scratch, tiny and crisp"],
+  ["ding", 0.8, "a single bright small glass ding, clean metallic ping, short tail"],
+  ["shimmer", 1.6, "soft magical shimmer sparkle rising, gentle and short, airy"],
+  ["thud", 0.5, "a single soft muffled low thump, small impact, dry"]
+]

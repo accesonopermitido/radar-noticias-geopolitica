@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tratado Cero · Ormuz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#070A10; }
+  canvas#gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+  #fade { position:absolute; inset:0; background:#070A10; opacity:0; }
+  #caps { position:absolute; left:60px; right:60px; top:230px; height:170px; display:flex; align-items:center; justify-content:center; text-align:center;
+          font:800 70px/1.08 'Barlow', sans-serif; color:#fff; letter-spacing:-.005em;
+          text-shadow:0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+  #caps span { opacity:.38; transition:none; }
+  #caps span.on { opacity:1; }
+  #caps span.k.on { color:#F2B544; }
+  #wm { position:absolute; left:0; right:0; top:1468px; text-align:center; font:700 34px/1 'Barlow Condensed', sans-serif; letter-spacing:.14em;
+        color:rgba(242,239,232,.82); text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  #end img { width:600px; }
+  #end p { margin:40px 0 0; font:600 30px/1 'IBM Plex Mono', monospace; letter-spacing:.12em; color:#a3a9b2; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="fade"></div>
+<div id="end"><img src="logo.svg" alt="Tratado Cero, geopolítica en mapas"></div>
+<div id="caps"></div>
+<div id="wm"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+await document.fonts.load('800 70px Barlow'); await document.fonts.load('700 40px "Barlow Condensed"'); await document.fonts.load('800 40px "Barlow Condensed"');
+await document.fonts.load('600 40px "IBM Plex Mono"'); await document.fonts.load('500 40px "IBM Plex Mono"');
+
+const HANDLE = new URLSearchParams(location.search).get('h') || '@TRATADOCERO';            // nombre de la cuenta (marca de agua)
+document.getElementById('wm').textContent = HANDLE;
+
+/* ---------- palette ---------- */
+const C = { bg:0x070A10, gold:0xF2B544, cyan:0x3BD5FF, cyanDeep:0x169BD0, red:0xE4502E,
+            land:0x39424f, landTop:0x343c48, water:0x0b1a26, table:0x1a1410, ink:'#f2efe8' };
+
+/* ---------- helpers ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>0.5-0.5*Math.cos(Math.PI*clamp(x));          // sine.inOut
+const eout=x=>Math.sin(Math.PI/2*clamp(x));                  // sine.out
+const mix=(a,b,x)=>a+(b-a)*x;
+const LAT0=25.8, LON0=56.25;
+const P=(lon,lat)=>new THREE.Vector2((lon-LON0)*2,(lat-LAT0)*2);   // shape space (x, y=-z)
+const W=(lon,lat,y=0)=>new THREE.Vector3((lon-LON0)*2,y,-(lat-LAT0)*2);
+
+/* ---------- renderer / scene ---------- */
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.4;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(C.bg);
+scene.fog=new THREE.Fog(C.bg,26,62);
+const cam=new THREE.PerspectiveCamera(38,1080/1920,0.05,100);
+
+/* lights: key warm upper-left, cyan rim right, amber halo */
+scene.add(new THREE.HemisphereLight(0x8aa4c8,0x0a0806,0.9));
+const key=new THREE.DirectionalLight(0xffe2b8,2.1); key.position.set(-7,11,6); key.castShadow=true;
+key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40}); key.shadow.bias=-0.0006;
+scene.add(key);
+const rim=new THREE.DirectionalLight(0x3BD5FF,1.1); rim.position.set(9,4,-3); scene.add(rim);
+const halo=new THREE.PointLight(0xF2B544,0,3,2); scene.add(halo);
+
+/* ---------- room: table + wall ---------- */
+const table=new THREE.Mesh(new THREE.BoxGeometry(13,0.6,14),
+  new THREE.MeshStandardMaterial({color:C.table,roughness:0.62,metalness:0.05}));
+table.position.set(0,-0.36,1.2); table.receiveShadow=true; scene.add(table);
+// wood grain lines on table (subtle)
+{ const cv=document.createElement('canvas'); cv.width=1024; cv.height=1024; const g=cv.getContext('2d');
+  g.fillStyle='#21180f'; g.fillRect(0,0,1024,1024);
+  for(let i=0;i<220;i++){ const y=(i*4.7)%1024; g.strokeStyle=`rgba(${60+(i*37)%40},${42+(i*13)%20},${26},${0.25+((i*7)%10)/40})`;
+    g.lineWidth=1+((i*11)%3); g.beginPath(); g.moveTo(0,y); for(let x=0;x<=1024;x+=64) g.lineTo(x,y+Math.sin((x+i*31)/90)*3); g.stroke(); }
+  const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(2,2);
+  table.material.map=tx; table.material.color.set(0xffffff); }
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.MeshStandardMaterial({color:0x0c111a,roughness:0.95}));
+wall.position.set(0,6,-8.5); scene.add(wall);
+
+/* ---------- map base ---------- */
+const base=new THREE.Mesh(new THREE.BoxGeometry(9.4,0.16,9.2),new THREE.MeshStandardMaterial({color:0x10151d,roughness:0.6,metalness:0.3}));
+base.position.set(0,-0.03,0); base.castShadow=true; base.receiveShadow=true; scene.add(base);
+// water with faint grid
+{ const cv=document.createElement('canvas'); cv.width=1024; cv.height=1024; const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(512,470,40,512,512,720); gr.addColorStop(0,'#123247'); gr.addColorStop(1,'#08131d');
+  g.fillStyle=gr; g.fillRect(0,0,1024,1024); g.strokeStyle='rgba(59,213,255,0.07)'; g.lineWidth=2;
+  for(let i=0;i<=1024;i+=64){ g.beginPath(); g.moveTo(i,0); g.lineTo(i,1024); g.stroke(); g.beginPath(); g.moveTo(0,i); g.lineTo(1024,i); g.stroke(); }
+  const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace;
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(9,8.8),new THREE.MeshStandardMaterial({map:tx,roughness:0.28,metalness:0.35}));
+  water.rotation.x=-Math.PI/2; water.position.y=0.055; water.receiveShadow=true; scene.add(water); }
+
+/* ---------- land ---------- */
+const IRAN=[[54,26.62],[54.8,26.52],[55.25,26.62],[55.6,26.92],[56.0,27.08],[56.3,27.17],[56.55,27.12],[56.75,26.98],[56.95,26.85],[57.07,26.6],[57.12,26.3],[57.3,25.92],[57.8,25.7],[58.5,25.62],[58.5,28],[54,28]];
+const QESHM=[[55.3,26.7],[55.6,26.6],[56.05,26.74],[56.28,26.9],[56.05,26.98],[55.65,26.86]];
+const LARAK=[[56.33,26.83],[56.41,26.84],[56.41,26.89],[56.34,26.9]];
+const HORMUZ=[[56.42,27.04],[56.5,27.03],[56.5,27.09],[56.43,27.1]];
+const ARAB=[[54,24.3],[54.6,24.85],[55.3,25.28],[55.8,25.65],[56.0,25.9],[56.1,26.1],[56.2,26.26],[56.33,26.4],[56.45,26.37],[56.42,26.12],[56.36,25.8],[56.37,25.5],[56.35,25.1],[56.42,24.8],[56.65,24.4],[57.2,23.95],[57.8,23.78],[58.5,23.62],[58.5,23.4],[54,23.4]];
+const landMat=new THREE.MeshStandardMaterial({color:C.land,roughness:0.82,metalness:0.05});
+const landMeshes={};
+function land(name,pts,h=0.2){
+  const s=new THREE.Shape(pts.map(([lo,la])=>P(lo,la)));
+  const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.035,bevelSegments:2,curveSegments:2});
+  g.rotateX(-Math.PI/2);
+  const m=new THREE.Mesh(g,landMat.clone()); m.position.y=0.04; m.castShadow=true; m.receiveShadow=true; scene.add(m); landMeshes[name]=m; return m;
+}
+land('iran',IRAN,0.16); land('qeshm',QESHM,0.1); land('larak',LARAK,0.07); land('hormuz',HORMUZ,0.07); land('arab',ARAB,0.13);
+// clip map to plate: plate covers lon 54..58.5, lat 23.4..28 → hide outside with frame
+{ const fm=new THREE.MeshStandardMaterial({color:0x10151d,roughness:0.55,metalness:0.35});
+  const mk=(w,d,x,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.42,d),fm); b.position.set(x,0.12,z); b.castShadow=true; b.receiveShadow=true; scene.add(b);};
+  mk(9.8,0.3,0,-4.55); mk(9.8,0.3,0,4.55); mk(0.3,9.4,-4.75,0); mk(0.3,9.4,4.75,0); }
+
+/* ---------- flat text on the map / table ---------- */
+function flatText(txt,{size=60,color=C.ink,font='600 {s}px "IBM Plex Mono"',w=1024,h=160,letter=0.18,align='center'}={}){
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
+  g.font=font.replace('{s}',size); g.fillStyle=color; g.textBaseline='middle'; g.textAlign=align;
+  if('letterSpacing' in g) g.letterSpacing=(size*letter)+'px';
+  g.fillText(txt, align==='center'?w/2:20, h/2);
+  const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w/h,1),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,toneMapped:false}));
+  m.rotation.x=-Math.PI/2; m.renderOrder=5; scene.add(m); return m;
+}
+function place(m,lon,lat,y,scale){ m.position.copy(W(lon,lat,y)); m.scale.setScalar(scale); return m; }
+const L={
+  iran: place(flatText('IRÁN',{size:96}),55.5,27.55,0.32,0.62),
+  oman: place(flatText('OMÁN',{size:96}),56.24,26.05,0.26,0.36),
+  eau:  place(flatText('EMIRATOS',{size:96}),55.1,24.45,0.26,0.5),
+  oman2:place(flatText('OMÁN',{size:96}),57.75,23.65,0.26,0.42),
+  golfo:place(flatText('GOLFO PÉRSICO',{size:70,color:'#6f9bc4'}),54.95,25.95,0.07,0.42),
+  goman:place(flatText('GOLFO DE OMÁN',{size:70,color:'#6f9bc4'}),57.85,24.85,0.07,0.42),
+  saudi:place(flatText('← ARABIA SAUDÍ',{size:70,color:'#F2B544'}),54.55,23.75,0.26,0.36),
+};
+for(const k in L) L[k].material.opacity=0;
+
+/* ---------- lanes (shipping corridor) ---------- */
+const LANE=[[53.9,26.05],[55.3,26.22],[55.9,26.45],[56.35,26.62],[56.72,26.5],[56.97,26.1],[57.18,25.6],[57.6,25.12],[58.6,24.72]].map(([a,b])=>W(a,b,0.075));
+const laneCurve=new THREE.CatmullRomCurve3(LANE,false,'centripetal');
+function laneTube(off){ const pts=laneCurve.getSpacedPoints(400).map((p,i,arr)=>{const t=laneCurve.getTangentAt(i/400); const n=new THREE.Vector3(-t.z,0,t.x).normalize(); return p.clone().addScaledVector(n,off);});
+  const c=new THREE.CatmullRomCurve3(pts); const g=new THREE.TubeGeometry(c,400,0.012,6,false);
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:C.cyan,transparent:true,opacity:0.95,toneMapped:false})); scene.add(m); return m; }
+const laneA=laneTube(0.085), laneB=laneTube(-0.085), laneSep=laneTube(0.0);
+laneSep.material.color.set(0x169BD0); laneSep.material.opacity=0.5;
+const laneIdx=laneA.geometry.index.count;
+function showLanes(x){ for(const m of [laneA,laneB,laneSep]){ const n=Math.floor(laneIdx*clamp(x)/6)*6; m.geometry.setDrawRange(0,n); m.visible=n>0; } }
+
+/* ---------- ruler across the narrows ---------- */
+const RA=W(56.39,26.43,0.34), RB=W(56.37,26.82,0.34);
+const rulerMat=new THREE.MeshBasicMaterial({color:C.cyan,toneMapped:false,transparent:true});
+const ruler=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,1,8),rulerMat); scene.add(ruler);
+const capA=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.012,0.025),rulerMat), capB=capA.clone(); scene.add(capA,capB);
+const rulerLabel=flatText('33 km',{size:110,color:'#3BD5FF',font:'700 {s}px "Barlow Condensed"',letter:0.02});
+rulerLabel.position.copy(W(56.62,26.63,0.36)); rulerLabel.scale.setScalar(0.42); rulerLabel.rotation.z=0;
+const laneLabel=flatText('3 km',{size:110,color:'#3BD5FF',font:'700 {s}px "Barlow Condensed"',letter:0.02});
+laneLabel.position.copy(W(55.55,26.12,0.08)); laneLabel.scale.setScalar(0.34);
+function setRuler(x){ const p=RA.clone().lerp(RB,clamp(x)); const mid=RA.clone().add(p).multiplyScalar(0.5); const len=RA.distanceTo(p);
+  ruler.position.copy(mid); ruler.scale.set(1,Math.max(len,0.0001),1); ruler.lookAt(p); ruler.rotateX(Math.PI/2);
+  ruler.visible=capA.visible=x>0; capA.position.copy(RA); capB.position.copy(p); capB.visible=x>0.98;
+  capA.lookAt(RB); capB.lookAt(RA); }
+
+/* ---------- critical point ring ---------- */
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.025,10,96),new THREE.MeshBasicMaterial({color:C.red,transparent:true,toneMapped:false}));
+ring.rotation.x=-Math.PI/2; ring.position.copy(W(56.42,26.62,0.36)); scene.add(ring);
+const dot=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.03,32),new THREE.MeshBasicMaterial({color:C.red,transparent:true,toneMapped:false}));
+dot.position.copy(W(56.42,26.62,0.35)); scene.add(dot);
+
+/* ---------- tankers ---------- */
+function tankerGeo(){
+  const s=new THREE.Shape(); const L2=0.5, B=0.085;
+  s.moveTo(-L2,-B); s.lineTo(L2*0.72,-B); s.quadraticCurveTo(L2,-B*0.6,L2,0); s.quadraticCurveTo(L2,B*0.6,L2*0.72,B); s.lineTo(-L2,B); s.lineTo(-L2,-B);
+  const hull=new THREE.ExtrudeGeometry(s,{depth:0.07,bevelEnabled:true,bevelThickness:0.008,bevelSize:0.008,bevelSegments:1}); hull.rotateX(-Math.PI/2);
+  return hull;
+}
+const HULL=tankerGeo();
+function tanker(scale,hullColor=0x1d2530){
+  const g=new THREE.Group();
+  const hull=new THREE.Mesh(HULL,new THREE.MeshStandardMaterial({color:hullColor,roughness:0.45,metalness:0.4}));
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.012,0.13),new THREE.MeshStandardMaterial({color:0x7a3424,roughness:0.7}));
+  deck.position.set(0.03,0.082,0);
+  const pipe=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.012,0.012),new THREE.MeshStandardMaterial({color:0xc8c2b4,roughness:0.5,metalness:0.4}));
+  pipe.position.set(0.04,0.094,0);
+  const house=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.12,0.15),new THREE.MeshStandardMaterial({color:0xe9e5dc,roughness:0.5}));
+  house.position.set(-0.4,0.14,0);
+  const bridge=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.03,0.17),new THREE.MeshStandardMaterial({color:0xe9e5dc,roughness:0.5}));
+  bridge.position.set(-0.37,0.215,0);
+  const win=new THREE.Mesh(new THREE.BoxGeometry(0.004,0.012,0.13),new THREE.MeshBasicMaterial({color:0xF2B544,toneMapped:false}));
+  win.position.set(-0.338,0.218,0);
+  const funnel=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.026,0.07,12),new THREE.MeshStandardMaterial({color:0x14181e,roughness:0.6}));
+  funnel.position.set(-0.45,0.24,0);
+  g.add(hull,deck,pipe,house,bridge,win,funnel);
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true; o.receiveShadow=true;}});
+  g.scale.setScalar(scale); scene.add(g); g.userData.win=win; return g;
+}
+function poseOnLane(g,s,side){ s=clamp(s,0,1); const p=laneCurve.getPointAt(s); const t=laneCurve.getTangentAt(s);
+  const n=new THREE.Vector3(-t.z,0,t.x).normalize(); p.addScaledVector(n,side); g.position.set(p.x,0.06,p.z);
+  const dir=side>0?t:t.clone().negate(); g.rotation.set(0,Math.atan2(-dir.z,dir.x),0); }
+// hero tanker waiting in the Gulf of Oman, heading NW
+const hero=tanker(0.62,0x22161a);
+hero.position.copy(W(57.32,25.3,0.06)); hero.rotation.y=Math.atan2(-(W(57.0,25.95).z-hero.position.z),(W(57.0,25.95).x-hero.position.x));
+const wake=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.09),new THREE.MeshBasicMaterial({color:0xbfe9ff,transparent:true,opacity:0,toneMapped:false}));
+wake.rotation.x=-Math.PI/2; scene.add(wake);
+// traffic
+const N=26, traffic=[];
+for(let i=0;i<N;i++){ const g=tanker(0.3, i%3===0?0x2b3340:0x1d2530); g.userData.side=(i%2?0.085:-0.085); g.userData.ph=((i*0.6180339)%1); traffic.push(g); }
+
+/* ---------- barrels (1 de cada 5) ---------- */
+const barrels=[];
+for(let i=0;i<5;i++){
+  const gold=i===4; const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.82,40),new THREE.MeshStandardMaterial({color:gold?0xF2B544:0x4d6178,roughness:0.35,metalness:0.45,emissive:gold?0x5a3a00:0x000000}));
+  const r1=new THREE.Mesh(new THREE.TorusGeometry(0.283,0.018,8,40),new THREE.MeshStandardMaterial({color:gold?0xc98f1c:0x1c2733,roughness:0.4,metalness:0.7}));
+  r1.rotation.x=Math.PI/2; r1.position.y=0.18; const r2=r1.clone(); r2.position.y=-0.18;
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.27,0.02,40),new THREE.MeshStandardMaterial({color:gold?0xd9a034:0x223040,roughness:0.5,metalness:0.6}));
+  top.position.y=0.415; g.add(body,r1,r2,top); g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  g.position.set(1.6+i*0.68,0.35,6.1); scene.add(g); barrels.push(g);
+}
+
+/* ---------- columns: pipelines vs strait ---------- */
+function column(color,x,label,sub){ const m=new THREE.Mesh(new THREE.BoxGeometry(0.62,1,0.62),new THREE.MeshStandardMaterial({color,roughness:0.3,metalness:0.35,emissive:color,emissiveIntensity:0.25}));
+  m.position.set(x,0,6.0); m.castShadow=true; scene.add(m);
+  const t=flatText(label,{size:84,color:'#f2efe8',font:'700 {s}px "Barlow Condensed"',letter:0.04}); t.position.set(x,-0.045,6.62); t.scale.setScalar(0.5);
+  const t2=flatText(sub,{size:58,color:'#a3a9b2'}); t2.position.set(x,-0.045,6.95); t2.scale.setScalar(0.36);
+  return {m,t,t2}; }
+const colP=column(C.gold,-3.7,'2,6 M','OLEODUCTOS'), colH=column(C.cyan,-2.5,'20 M','ORMUZ');
+function setColumns(a,b,vis){ for(const [c,v] of [[colP,a],[colH,b]]){ const h=Math.max(v,0.001); c.m.scale.y=h; c.m.position.y=-0.06+h/2; c.m.visible=vis>0&&v>0.002;
+  c.t.material.opacity=vis; c.t2.material.opacity=vis; } }
+
+/* ---------- pipelines ---------- */
+function pipeline(pts){ const c=new THREE.CatmullRomCurve3(pts.map(([a,b])=>W(a,b,0.3))); const g=new THREE.TubeGeometry(c,200,0.028,10,false);
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:C.gold,emissive:C.gold,emissiveIntensity:0.55,roughness:0.3,metalness:0.6})); m.castShadow=true; scene.add(m); return m; }
+const pipeUAE=pipeline([[54.05,23.9],[54.9,24.2],[55.6,24.6],[56.05,24.95],[56.33,25.14]]);
+const pipeKSA=pipeline([[55.2,24.1],[54.6,23.85],[54.02,23.72]]);
+const pIdx=[pipeUAE.geometry.index.count,pipeKSA.geometry.index.count];
+function showPipes(a,b){ [[pipeUAE,a,pIdx[0]],[pipeKSA,b,pIdx[1]]].forEach(([m,x,n])=>{const k=Math.floor(n*clamp(x)/6)*6; m.geometry.setDrawRange(0,k); m.visible=k>0;}); }
+const fuj=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.14,20),new THREE.MeshStandardMaterial({color:C.gold,emissive:C.gold,emissiveIntensity:0.6}));
+fuj.position.copy(W(56.33,25.14,0.33)); scene.add(fuj);
+
+/* ---------- source card on the table (paper) ---------- */
+let cardMesh;
+{ const cv=document.createElement('canvas'); cv.width=900; cv.height=1150; const g=cv.getContext('2d');
+  g.fillStyle='#efe9dc'; g.fillRect(0,0,900,1150); g.fillStyle='#14181e';
+  g.font='600 44px "IBM Plex Mono"'; g.fillText('FUENTES',60,110);
+  g.fillRect(60,135,780,4);
+  const rows=[['EIA','Flujo por Ormuz en 2024:','20 M barriles/día (≈20 %','del consumo mundial).'],
+              ['EIA','Oleoductos alternativos','(Arabia Saudí + EAU):','≈2,6 M barriles/día.'],
+              ['IMF PortWatch','1 tránsito el 13 dic 2026','(antes de la guerra:','≈85 al día).'],
+              ['BRENT','Cierre 18 dic 2026:','90,02 $ por barril.','']];
+  let y=220; for(const r of rows){ g.font='600 34px "IBM Plex Mono"'; g.fillStyle='#b8341a'; g.fillText(r[0],60,y); g.fillStyle='#14181e'; g.font='500 32px "IBM Plex Mono"';
+    g.fillText(r[1],60,y+48); g.fillText(r[2],60,y+92); if(r[3]) g.fillText(r[3],60,y+136); y+=225; }
+  const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8;
+  cardMesh=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.01,2.3),[0,0,new THREE.MeshStandardMaterial({map:tx,roughness:0.9}),0,0,0].map(m=>m||new THREE.MeshStandardMaterial({color:0xe5dfd0})));
+  cardMesh.castShadow=true; cardMesh.receiveShadow=true; scene.add(cardMesh); }
+
+/* ---------- wall screen (diegetic data) ---------- */
+const scv=document.createElement('canvas'); scv.width=1200; scv.height=1500; const sg=scv.getContext('2d');
+const stx=new THREE.CanvasTexture(scv); stx.colorSpace=THREE.SRGBColorSpace; stx.anisotropy=8;
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(6,7.5),new THREE.MeshBasicMaterial({map:stx,toneMapped:false}));
+screen.position.set(0,4.6,-8.3); scene.add(screen);
+const bezel=new THREE.Mesh(new THREE.BoxGeometry(6.3,7.8,0.2),new THREE.MeshStandardMaterial({color:0x0a0d12,roughness:0.4,metalness:0.5}));
+bezel.position.set(0,4.6,-8.42); scene.add(bezel);
+const screenGlow=new THREE.PointLight(0x3BD5FF,6,12,2); screenGlow.position.set(0,4.6,-6.8); scene.add(screenGlow);
+function drawScreen(t){
+  const g=sg, Wd=1200, Hd=1500; const ls=v=>{ if('letterSpacing' in g) g.letterSpacing=v; };
+  g.fillStyle='#071019'; g.fillRect(0,0,Wd,Hd);
+  g.strokeStyle='rgba(59,213,255,0.07)'; g.lineWidth=2; for(let x=0;x<Wd;x+=75){g.beginPath();g.moveTo(x,0);g.lineTo(x,Hd);g.stroke();} for(let y=0;y<Hd;y+=75){g.beginPath();g.moveTo(0,y);g.lineTo(Wd,y);g.stroke();}
+  g.fillStyle='#3BD5FF'; g.font='600 36px "IBM Plex Mono"'; ls('5px'); g.fillText('SALA DE SITUACIÓN · ORMUZ',60,90); ls('0px');
+  g.fillStyle='#e4502e'; g.beginPath(); g.arc(1130,78,13,0,7); g.fill();
+  g.fillStyle='rgba(59,213,255,.5)'; g.fillRect(60,115,1080,3);
+  const label=(txt)=>{ g.fillStyle='#a3a9b2'; g.font='600 44px "IBM Plex Mono"'; ls('5px'); g.fillText(txt,60,420); ls('0px'); };
+  const foot=(txt)=>{ g.fillStyle='#6b7686'; g.font='600 34px "IBM Plex Mono"'; ls('3px'); g.fillText(txt,60,1330); ls('0px'); };
+  if(t<10.2){ stx.needsUpdate=true; return; }
+  if(t<49.6){
+    let val=null, date='', ft='', status='';
+    if(t>=20.6){ val=Math.round(85*eout(lin(t,21.2,23.6))); ft='ANTES DE LA GUERRA · MEDIA DIARIA'; }
+    if(t>=25.0){ date='28 FEB 2026'; }
+    if(t>=29.3){ status='CERRADO'; }
+    if(t>=30.6){ date='13 DIC 2026'; val=Math.round(mix(85,1,ease(lin(t,35.2,37.6)))); ft='FUENTE · IMF PORTWATCH'; }
+    if(date){ g.fillStyle='#f2efe8'; g.font='700 120px "Barlow Condensed"'; g.fillText(date,60,270); }
+    if(val!==null){
+      label('BARCOS QUE CRUZAN / DÍA');
+      g.fillStyle=t>=29.3?'#F2B544':'#f2efe8'; g.font='800 640px "Barlow Condensed"'; g.fillText(String(val),40,1000);
+      if(t>=37.6){ const r=mix(40,330,eout(lin(t,37.6,38.8))); g.strokeStyle=`rgba(242,181,68,${1-lin(t,38.4,40)})`; g.lineWidth=12; g.beginPath(); g.arc(190,770,r,0,7); g.stroke(); }
+      foot(ft);
+    } else {
+      g.fillStyle='#f2efe8'; g.font='800 300px "Barlow Condensed"'; g.fillText('ORMUZ',50,760);
+      g.fillStyle='#a3a9b2'; g.font='600 46px "IBM Plex Mono"'; g.fillText('26°34′ N · 56°15′ E',60,860);
+    }
+    if(status){ g.fillStyle='#e4502e'; g.fillRect(60,1060,520,150); g.fillStyle='#0e1116'; g.font='800 120px "Barlow Condensed"'; g.textAlign='center'; g.fillText(status,320,1180); g.textAlign='left'; }
+  } else {
+    g.fillStyle='#f2efe8'; g.font='700 120px "Barlow Condensed"'; g.fillText('18 DIC 2026',60,270);
+    label('BRENT · DÓLARES POR BARRIL');
+    const v=mix(0,90.02,eout(lin(t,53.6,55.6)));
+    g.fillStyle='#F2B544'; g.font='800 400px "Barlow Condensed"'; g.fillText(v.toFixed(2).replace('.',','),40,900);
+    g.strokeStyle='rgba(242,181,68,.6)'; g.lineWidth=5; g.setLineDash([18,14]); g.beginPath(); g.moveTo(60,1000); g.lineTo(60+1080*eout(lin(t,52.9,54.4)),1000); g.stroke(); g.setLineDash([]);
+    foot('PRECIO DE CIERRE · VIERNES');
+  }
+  stx.needsUpdate=true;
+}
+
+/* ---------- camera shots ---------- */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const HP=hero.position.clone();
+const HFWD=new THREE.Vector3(Math.cos(hero.rotation.y),0,-Math.sin(hero.rotation.y));
+function shot(center,width,elev,azim,fov=40){ const hf=2*Math.atan(Math.tan(fov*Math.PI/360)*1080/1920); const d=(width/2)/Math.tan(hf/2);
+  const e=elev*Math.PI/180, z=azim*Math.PI/180; return {p:center.clone().add(V(Math.sin(z)*Math.cos(e)*d,Math.sin(e)*d,Math.cos(z)*Math.cos(e)*d)), q:center.clone(), fov}; }
+const SH={
+  A:  shot(HP.clone().add(V(0,0.08,0)),0.58,15,40),
+  A2: shot(HP.clone().lerp(W(56.75,26.3,0),0.55),3.4,38,40),
+  B:  shot(V(3.0,0.75,6.1),3.0,9,0),
+  C:  shot(V(0.5,0,-0.4),7.6,64,0),
+  D:  shot(W(56.45,26.58,0.1),3.4,58,8),
+  D2: shot(W(55.9,26.38,0.1),3.0,48,-12),
+  E:  shot(V(0.4,3.4,-4.6),10.4,26,0),
+  F:  shot(V(0,5.2,-8.3),8.0,3,0),
+  G:  shot(W(55.35,24.55,0.1),4.6,52,-6),
+  H:  shot(V(-3.1,0.95,6.3),2.5,11,0),
+  I:  shot(V(1.65,0.05,6.9),2.6,62,0),
+  I2: shot(V(0,5.2,-8.3),8.0,3,0),
+  J:  shot(HP.clone().addScaledVector(HFWD,0.1),1.5,16,300),
+  J2: shot(HP.clone().lerp(W(56.6,26.4,0),0.5),3.6,52,20),
+};
+// [start, shot, mode]
+const TL=[[0,'A','cut'],[2.25,'A2','glide'],[5.55,'B','cut'],[10.2,'C','cut'],[12.6,'D','glide'],[17.3,'D2','glide'],[20.4,'E','glide'],
+          [30.75,'F','cut'],[39.1,'G','cut'],[43.6,'H','glide'],[49.6,'I','cut'],[52.9,'I2','glide'],[56.5,'J','cut'],[58.4,'J2','glide']];
+function camAt(t){
+  let i=0; while(i+1<TL.length && TL[i+1][0]<=t+ (TL[i+1][2]==='cut'?0:0)) i++;
+  // determine shot blend
+  const cur=TL[i]; let s=SH[cur[1]];
+  let p=s.p.clone(), q=s.q.clone(), fov=s.fov;
+  if(cur[2]==='glide' && i>0){ const prev=SH[TL[i-1][1]]; const x=ease(lin(t,cur[0],cur[0]+1.15));
+    p=prev.p.clone().lerp(s.p,x); q=prev.q.clone().lerp(s.q,x); fov=mix(prev.fov,s.fov,x); }
+  // slow settle (push-in) for the first 1.4 s after a cut
+  const lastCut=[...TL].reverse().find(e=>e[2]==='cut'&&e[0]<=t);
+  if(lastCut && cur===lastCut){ const k=1-eout(lin(t,lastCut[0],lastCut[0]+1.4)); p.lerp(q,-0.06*k); }
+  // fade overlay: dip around each cut
+  let f=0; for(const e of TL){ if(e[2]!=='cut') continue; const d=Math.abs(t-e[0]); if(d<0.35) f=Math.max(f,1-d/0.35); }
+  if(t<0.2) f=0;
+  return {p,q,fov,f};
+}
+
+/* ---------- captions (karaoke) ---------- */
+let CAPS=[]; let capKey='';
+window.setCaptions=c=>{CAPS=c;};
+function drawCaps(t){
+  const el=document.getElementById('caps');
+  const g=CAPS.find(g=>t>=g.s && t<g.e);
+  const k=g?g.s+'|'+g.w.filter(w=>t>=w.s).length:'';
+  if(k===capKey) return; capKey=k;
+  if(!g){ el.innerHTML=''; return; }
+  el.innerHTML='<div>'+g.w.map(w=>`<span class="${w.k?'k ':''}${t>=w.s?'on':''}">${w.d}</span>`).join(' ')+'</div>';
+}
+
+/* ---------- main render ---------- */
+window.renderAt=function(t){
+  // labels and map layers
+  const a=(x)=>x;
+  L.iran.material.opacity=ease(lin(t,10.6,11.4)); L.oman.material.opacity=ease(lin(t,11.0,11.8)); L.eau.material.opacity=ease(lin(t,11.3,12.1));
+  L.golfo.material.opacity=0.9*ease(lin(t,11.6,12.4)); L.goman.material.opacity=0.9*ease(lin(t,11.9,12.7));
+  L.oman2.material.opacity=ease(lin(t,41.2,42.0)); L.saudi.material.opacity=ease(lin(t,40.9,41.7));
+  if(t<10.2){ for(const k of ['iran','oman','eau','golfo','goman']) L[k].material.opacity=0; }
+  // lanes: draw ahead of the tanker in the hook, again full afterwards
+  showLanes(t<10.2? ease(lin(t,2.4,5.0)) : 1);
+  laneA.material.opacity=laneB.material.opacity = (t>=17.7&&t<20.4)? 0.6+0.4*ease(lin(t,17.8,18.6)) : 0.75;
+  laneA.material.color.set(t>=29.3?0xF2B544:C.cyan); laneB.material.color.set(t>=29.3?0xF2B544:C.cyan);
+  if(t>=29.3){ const k=ease(lin(t,29.3,30.2)); laneA.material.opacity=laneB.material.opacity=mix(0.75,0.35,k); }
+  setRuler(t>=13.4 && t<20.4 ? ease(lin(t,13.8,15.6)) : 0);
+  rulerLabel.material.opacity = t<20.4? ease(lin(t,15.4,16.0)) : 0;
+  laneLabel.material.opacity = (t>=18.4&&t<20.6)? ease(lin(t,18.4,19.0))*(1-lin(t,20.0,20.6)) : 0;
+  // critical point (closure)
+  const rk=ease(lin(t,29.2,29.9)); const ringOn=t>=29.2;
+  ring.visible=dot.visible=ringOn; ring.material.opacity=rk; dot.material.opacity=rk;
+  ring.scale.setScalar(ringOn? mix(1.6,1,eout(lin(t,29.2,30.0)))*(1+0.06*Math.sin((t-29.2)*2.4)) : 1);
+  // land: Iran warms (gold) at closure
+  landMeshes.iran.material.color.set(C.land).lerp(new THREE.Color(0x5a4318), t>=28.8? 0.55*ease(lin(t,28.8,30.0)) : 0);
+  // hero tanker
+  hero.userData.win.material.color.set(0xF2B544);
+  const bob=Math.sin(t*1.3)*0.004; hero.position.y=0.06+bob;
+  const heroWake = 0;
+  wake.material.opacity=heroWake; wake.position.copy(hero.position).add(new THREE.Vector3(-Math.cos(hero.rotation.y)*0.38,0.012,Math.sin(hero.rotation.y)*0.38)); wake.rotation.z=hero.rotation.y;
+  halo.position.copy(hero.position).add(V(0,1.1,0)); halo.intensity = (t>=56.5)? 0.9 : 0;
+  // traffic: flows 20.9 → stops at 29.8
+  for(const g of traffic){ const vis=t>=20.9 && t<49.6 || (t>=39.1);
+    g.visible=t>=20.6 && t<56.5 && !(t>=30.75&&t<39.1);
+    const tt=Math.min(t,29.3)+ (t>29.3? 0.6*eout(lin(t,29.3,30.5)) : 0);
+    let s=(g.userData.ph + (tt-20)*0.035)%1;
+    // after closure, ships near the narrows are pushed back to queue at both ends
+    if(t>=29.3){ const q=ease(lin(t,29.6,31.0)); const mid=0.5; const qs = s<mid ? mix(s, 0.08+0.3*s, q) : mix(s, 0.72+0.3*(s-0.5), q); s=qs; }
+    const appear=ease(lin(t,20.9+g.userData.ph*1.2,21.5+g.userData.ph*1.2)); g.scale.setScalar(0.3*Math.max(appear,0.001));
+    poseOnLane(g,s,g.userData.side);
+  }
+  // barrels: one by one, last gold
+  barrels.forEach((b,i)=>{ const st=6.75+i*0.42; const k=eout(lin(t,st,st+0.45)); b.visible=t>=5.5&&t<10.3&&k>0; b.position.y=0.35+ (1-k)*0.9; b.scale.setScalar(Math.max(k,0.001)); });
+  if(barrels[4].visible){ const gk=ease(lin(t,8.6,9.2)); barrels[4].children[0].material.emissiveIntensity=0.2+1.6*gk; }
+  // pipelines & columns
+  const pipesOn=t>=39.1 && t<49.6;
+  showPipes(pipesOn? ease(lin(t,41.0,43.2)):0, pipesOn? ease(lin(t,40.6,41.8)):0);
+  fuj.visible=pipesOn && t>=42.9; fuj.scale.setScalar(eout(lin(t,42.9,43.4))||0.001);
+  const colVis=(t>=43.6&&t<49.6)?1:0;
+  setColumns(colVis? 2.6*0.06*eout(lin(t,45.4,46.6)) : 0, colVis? 20*0.06*eout(lin(t,47.7,49.0)) : 0, colVis? ease(lin(t,44.0,44.8)) : 0);
+  // source card
+  cardMesh.visible=t>=49.6&&t<56.5; const ck=eout(lin(t,50.3,51.1));
+  cardMesh.position.set(1.65,0.02+ (1-ck)*0.6,6.9); cardMesh.rotation.set(0,-0.18,0);
+  // screen
+  drawScreen(t);
+  screenGlow.intensity = (t>=30.75&&t<39.1)? 3 : 6;
+  // camera
+  const c=camAt(t); cam.position.copy(c.p); cam.lookAt(c.q); cam.fov=c.fov; cam.updateProjectionMatrix();
+  let fade=c.f;
+  // end card
+  const endK=ease(lin(t,60.55,61.3)); fade=Math.max(fade, t>=60.2? ease(lin(t,60.2,60.7)) : 0);
+  document.getElementById('fade').style.opacity=fade.toFixed(3);
+  document.getElementById('end').style.opacity=endK.toFixed(3);
+  renderer.render(scene,cam);
+  drawCaps(t);
+};
+window.READY=true;
+</script>
+</body>
+</html>
