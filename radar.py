@@ -381,7 +381,8 @@ def short_del_dia(salida: Path, fecha: str, filas: list[dict], claves: dict[str,
 # ---------------------------------------------------------------- informe
 def informe_html(fecha: str, filas: list[dict], emergentes: list, caidos: list, n_total: int,
                  n_feeds: int, avisos: list[str] = (), semana: dict | None = None,
-                 mercados: list[dict] = (), short: dict | None = None, fecha_d: dt.date | None = None) -> str:
+                 mercados: list[dict] = (), short: dict | None = None, fecha_d: dt.date | None = None,
+                 ventana: int = 24) -> str:
     e = html.escape
     nombres_m = {m["id"]: m["id"].upper() for m in mercados}
     color = {"VÍDEO LARGO": "#0b6e4f", "vertical reactivo": "#b26b00", "vigilar": "#666", "sin novedades": "#999"}
@@ -504,7 +505,7 @@ a{{color:inherit}} .src{{color:var(--mut);font-size:12px}}
 .hot{{font-weight:700;color:#0b6e4f}} .warm{{font-weight:600}}
 </style></head><body><main>
 <h1>Radar geopolítico · {fecha}</h1>
-<p class="sub">{n_total} noticias de {n_feeds} fuentes en las últimas horas. Ordenado por puntuación
+<p class="sub">{n_total} noticias de {n_feeds} fuentes en las últimas {ventana} horas. Ordenado por puntuación
 (≥17 vídeo largo · 12–16 vertical reactivo). Las puntuaciones son una guía: verifica antes de guionizar.</p>
 {bloque_short}
 {bloque_semana}
@@ -616,7 +617,7 @@ def main() -> None:
     short = short_del_dia(salida, fecha, filas, {c["id"]: c["claves"] for c in cfg["conflictos"]})
     (salida / f"radar-{fecha}.html").write_text(
         informe_html(fecha, filas, emergentes, caidos, len(noticias), len(todas) - len(caidos), AVISOS,
-                     semana, cfg.get("mercados", []), short, dt.date.fromisoformat(fecha)),
+                     semana, cfg.get("mercados", []), short, dt.date.fromisoformat(fecha), cfg["ventana_horas"]),
         encoding="utf-8")
     (salida / "ranking-semanal.json").write_text(json.dumps(semana, ensure_ascii=False, indent=1),
                                                  encoding="utf-8")

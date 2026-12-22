@@ -1,7 +1,7 @@
 {
   "_claves": "Cada clave es una palabra completa (admite plural). Termínala en * para que valga cualquier palabra que empiece así: ucrania* encuentra ucraniano, ucranianas... Sin tildes y en minúsculas.",
   "_nota": "Edita este archivo para añadir o quitar fuentes y conflictos. Los valores base (impacto_hispano, mapa, durabilidad, seguridad_anuncios) van de 1 a 5 y los ajustas tú según tu criterio editorial.",
-  "ventana_horas": 48,
+  "ventana_horas": 24,
   "user_agent": "radar-geopolitica/1.1 (herramienta personal de lectura RSS; python-urllib)",
   "_excluir": "Noticias que se descartan aunque nombren un país de un dossier: meteorología, catástrofes naturales y salud (sobre todo boletines de ReliefWeb).",
   "excluir": ["enos", "el nino", "la nina", "inundac*", "flood*", "lluvia*", "rainfall", "sequia*", "drought*", "huracan*", "hurricane*", "ciclon*", "cyclone*", "terremoto*", "earthquake*", "sismo*", "dengue", "colera", "cholera", "ola de frio", "cold wave", "incendios forestales", "wildfire*", "volcan*", "tormenta tropical", "tropical storm", "weekly situation update", "resumen de situacion semanal", "market and trade bulletin", "inondation*", "alluvion*", "hochwasser", "uberschwemmung*", "seisme*", "erdbeben*", "ouragan*", "uragano*", "furacao", "furacoes", "hurrikan*"],
