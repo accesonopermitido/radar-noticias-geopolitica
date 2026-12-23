@@ -1,6 +1,15 @@
 # Producción de Shorts de Tratado Cero
 
-Cada Short tiene su carpeta `AAAA-MM-DD-tema/` con su escena 3D propia (imágenes nuevas en cada vídeo, siguiendo el patrón de `plantilla-ormuz/`).
+Cada Short tiene su carpeta `AAAA-MM-DD-tema/` con su escena 3D propia.
+
+## Regla de variedad (decisión del canal)
+**Cada vídeo tiene que ser distinto.** No hay plantilla fija: cambia el escenario, los objetos, los planos, el ritmo y la estructura según el tema (por ejemplo, un frente de batalla en maqueta, un puerto, una sala del tribunal, un barco, una línea del tiempo física, un globo terráqueo, una ciudad...). No repitas la fórmula «mesa + mapa + pantalla + papel» de los anteriores.
+
+Lo único obligatorio:
+1. **Animación 3D** (three.js, render realista).
+2. **Subtítulos karaoke** con el mismo estilo: arriba, con banda oscura detrás, palabra clave en ámbar.
+
+Las carpetas anteriores sirven como kit de piezas (render, subtítulos, mezcla, mapas), no como diseño a copiar.
 
 ## Pasos
 1. **Tema**: el «Short de hoy» del radar (`../informes/radar-AAAA-MM-DD.json` → `short_del_dia`).
