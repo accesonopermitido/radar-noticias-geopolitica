@@ -24,3 +24,6 @@ Las carpetas anteriores sirven como kit de piezas (render, subtítulos, mezcla, 
    `ffmpeg -framerate 30 -i frames/%05d.jpg -i ../marca/wm-ig.png -i mezcla.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,FIN-4)'[v]" -map "[v]" -map 2:a -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1.5:LRA=11 -shortest salida.mp4`
 
 Estilo: fondo #070A10, ámbar #F2B544 = el problema, cian #3BD5FF = datos y rutas, rojo #E4502E solo el punto crítico. Subtítulos arriba (y 140–300, palabra clave en recuadro azul con puntos), marca de agua abajo en el centro (y≈1494), nada importante por debajo de y 1560. Sin caras reales.
+
+## Portada (cada Short)
+Una portada 1080×1920 por vídeo: un fotograma limpio de la escena (`NOCAPS=1 NOWM=1 node render.js T T+0.02 1 cv`) + título de 2 líneas en Barlow Condensed 800, con la segunda línea en el recuadro azul con puntos. Plantilla en `marca/portada/` (`cover.html` + `cover.js`). El título queda entre y 300 y 700, dentro del recorte 3:4 de Instagram. Se guarda como `/home/user/tratadocero-reels/AAAA-MM-DD-tema-portada.jpg`.
