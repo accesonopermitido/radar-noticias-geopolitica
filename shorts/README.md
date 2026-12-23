@@ -11,6 +11,18 @@ Lo único obligatorio:
 
 Las carpetas anteriores sirven como kit de piezas (render, subtítulos, mezcla, mapas), no como diseño a copiar.
 
+## Referencias de estilo (aprobadas por el usuario)
+Base: el Short de Cuba rehecho (`2026-12-23-cuba-maniobras/`), que gustó. Inspiración: los 3 vídeos de referencia del inicio (@curiosfer, @paralisisaldormir, @lapreviapicks) y los 3 vídeos 3D enviados el 23 dic (autopista low-poly al atardecer, enchufes en un salón, chips y SSD en neón).
+
+Qué copiar de ellos (sin copiar sus personajes ni escenas concretas):
+- **Gancho en 0–3 s con la noticia**, no con la anécdota. El primer plano ya muestra el objeto de la noticia en movimiento (barcos, tanques, misiles, líderes en sala sin caras...).
+- **La noticia primero**, el «tratado cero» después y rápido (10–15 s), como dato curioso.
+- **3D low-poly con colores vivos** (atardeceres, luz cálida, sombras largas) o sets de estudio con fondo degradado y rejilla de neón.
+- **Cámara siempre en movimiento**: travelling, órbitas, persecuciones; cortes en cada frase.
+- **Un objeto protagonista por frase**, grande en pantalla: objetos cotidianos para explicar cifras (reloj de arena, calendario, cheque, montones, monedas).
+- **Cifras como objetos 3D** o rótulos flotantes con recuadro azul y puntos (contadores que suben, porcentajes grandes); nada de pantallas llenas de texto.
+- Rótulos anclados a la pantalla (zona media-alta, debajo de los subtítulos), nunca cortados por los bordes.
+
 ## Pasos
 1. **Tema**: el «Short de hoy» del radar (`../informes/radar-AAAA-MM-DD.json` → `short_del_dia`).
 2. **Datos**: verificar cada cifra con 2 fuentes; buscar el «tratado cero» (el acuerdo, frontera o promesa del pasado que explica la noticia).
