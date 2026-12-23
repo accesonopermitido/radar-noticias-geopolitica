@@ -21,7 +21,8 @@ Qué copiar de ellos (sin copiar sus personajes ni escenas concretas):
 - **Cámara siempre en movimiento**: travelling, órbitas, persecuciones; cortes en cada frase.
 - **Un objeto protagonista por frase**, grande en pantalla: objetos cotidianos para explicar cifras (reloj de arena, calendario, cheque, montones, monedas).
 - **Cifras como objetos 3D** o rótulos flotantes con recuadro azul y puntos (contadores que suben, porcentajes grandes); nada de pantallas llenas de texto.
-- Rótulos anclados a la pantalla (zona media-alta, debajo de los subtítulos), nunca cortados por los bordes.
+- Rótulos anclados a la pantalla (zona media-alta, debajo de los subtítulos), nunca cortados por los bordes. Letra GRANDE y legible: el recuadro siempre envuelve el título y el subtítulo con margen (función `label()` de `2026-12-23-cuba-maniobras/scene.html`), y nunca tapa la marca de agua.
+- **Audio: solo voz + efectos puntuales. Sin ruido ni música de fondo** (`marca/mezclar.py` ya no lo añade).
 
 ## Pasos
 1. **Tema**: el «Short de hoy» del radar (`../informes/radar-AAAA-MM-DD.json` → `short_del_dia`).
@@ -31,7 +32,7 @@ Qué copiar de ellos (sin copiar sus personajes ni escenas concretas):
 5. **Tiempos**: `ffmpeg -i voz.mp3 -af silencedetect=n=-35dB:d=0.25 -f null -` → segmentos → `caps.py` (subtítulos karaoke) y tiempos de la escena.
 6. **Escena**: three.js (`npm i three@0.170.0` en la carpeta o enlace a `node_modules`), `window.renderAt(t)` determinista. Mapas: `marca/recortar-mapa.py` sobre Natural Earth 50m.
 7. **Render**: `PORT=8781 node render.js 0 22 0.0333333 frames` (3 procesos en paralelo por tramos), con `NOWM=1` y marca de agua superpuesta al codificar.
-8. **Audio**: `python3 ../marca/mezclar.py voz.mp3 sfx.json DURACION mezcla.wav`.
+8. **Audio**: `python3 ../marca/mezclar.py voz.mp3 sfx.json DURACION mezcla.wav` (voz + efectos, sin fondo).
 9. **Vídeo** (1 versión, marca @TRATADOCERO):
    `ffmpeg -framerate 30 -i frames/%05d.jpg -i ../marca/wm-ig.png -i mezcla.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,FIN-4)'[v]" -map "[v]" -map 2:a -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1.5:LRA=11 -shortest salida.mp4`
 
