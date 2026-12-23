@@ -7,7 +7,7 @@ Cada Short tiene su carpeta `AAAA-MM-DD-tema/` con su escena 3D propia.
 
 Lo único obligatorio:
 1. **Animación 3D** (three.js, render realista).
-2. **Subtítulos karaoke** con el mismo estilo: arriba, con banda oscura detrás, palabra clave en ámbar.
+2. **Subtítulos karaoke** con el mismo estilo: arriba, con banda oscura detrás, palabras en blanco (las que aún no se han dicho, atenuadas). La **palabra clave** va en blanco dentro de un recuadro azul marino (rgba(9,18,34,.92)) con borde azul #3D8BFF de 4 px y dos puntos azules con aro blanco en las esquinas superior izquierda e inferior derecha (como una selección de un editor). La puntuación queda fuera del recuadro. CSS de referencia en `2026-12-23-cuba-guantanamo/scene.html` (`#caps span.k`).
 
 Las carpetas anteriores sirven como kit de piezas (render, subtítulos, mezcla, mapas), no como diseño a copiar.
 
@@ -23,4 +23,4 @@ Las carpetas anteriores sirven como kit de piezas (render, subtítulos, mezcla, 
 9. **Vídeo** (1 versión, marca @TRATADOCERO):
    `ffmpeg -framerate 30 -i frames/%05d.jpg -i ../marca/wm-ig.png -i mezcla.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,FIN-4)'[v]" -map "[v]" -map 2:a -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1.5:LRA=11 -shortest salida.mp4`
 
-Estilo: fondo #070A10, ámbar #F2B544 = el problema, cian #3BD5FF = datos y rutas, rojo #E4502E solo el punto crítico. Subtítulos arriba (y 140–300), marca de agua abajo en el centro (y≈1494), nada importante por debajo de y 1560. Sin caras reales.
+Estilo: fondo #070A10, ámbar #F2B544 = el problema, cian #3BD5FF = datos y rutas, rojo #E4502E solo el punto crítico. Subtítulos arriba (y 140–300, palabra clave en recuadro azul con puntos), marca de agua abajo en el centro (y≈1494), nada importante por debajo de y 1560. Sin caras reales.
