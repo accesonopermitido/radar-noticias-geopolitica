@@ -9,6 +9,7 @@
   html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#070A10; }
   canvas#gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
   #fade { position:absolute; inset:0; background:#070A10; opacity:0; }
+  #vig { position:absolute; left:0; right:0; top:120px; height:420px; background:linear-gradient(180deg,rgba(7,10,16,0) 0%,rgba(7,10,16,.62) 28%,rgba(7,10,16,.62) 62%,rgba(7,10,16,0) 100%); }
   #caps { position:absolute; left:60px; right:60px; top:230px; height:170px; display:flex; align-items:center; justify-content:center; text-align:center;
           font:800 70px/1.08 'Barlow', sans-serif; color:#fff; letter-spacing:-.005em;
           text-shadow:0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
@@ -24,6 +25,7 @@
 <body>
 <canvas id="gl" width="1080" height="1920"></canvas>
 <div id="fade"></div>
+<div id="vig"></div>
 <div id="end"><img src="logo.svg" alt="Tratado Cero, geopolítica en mapas"></div>
 <div id="caps"></div>
 <div id="wm"></div>
@@ -277,7 +279,8 @@ function drawScreen(t){
     big(CFG.resultDate||'22 DIC 2026',270);
     label(CFG.resultLabel||'RESULTADO',420);
     g.font='800 150px "Barlow Condensed"'; const lines=CFG.resultLines||[]; const k=t-T.result;
-    lines.forEach((ln,i)=>{ const a=clamp((k-(CFG.resultLineDelay||1.2)*i)/0.4); if(a<=0) return; g.globalAlpha=a; g.fillStyle=i===lines.length-1?'#F2B544':'#f2efe8'; g.fillText(ln,60,610+i*165); g.globalAlpha=1; });
+    lines.forEach((ln,i)=>{ const st=CFG.resultTimes? CFG.resultTimes[i]-T.result : (CFG.resultLineDelay||1.2)*i; const a=clamp((k-st)/0.4); if(a<=0) return; g.globalAlpha=a; g.fillStyle=i===lines.length-1?'#F2B544':'#f2efe8'; g.fillText(ln,60,610+i*165); g.globalAlpha=1; });
+    if(CFG.resultQuote && t>=CFG.quoteAt){ g.globalAlpha=clamp((t-CFG.quoteAt)/0.4); g.fillStyle='#a3a9b2'; g.font='600 40px "IBM Plex Mono"'; ls('2px'); g.fillText(CFG.resultQuote,60,1180); ls('0px'); g.fillStyle='#6b7686'; g.font='600 32px "IBM Plex Mono"'; g.fillText('— TRUMP, 22 DIC',60,1235); g.globalAlpha=1; }
     foot(CFG.resultSource||'');
   } else if(mode==='y2015'){
     big('14 JUL 2015',270); label('LÍMITE DE ENRIQUECIMIENTO'); g.fillStyle='#3BD5FF'; g.font='800 400px "Barlow Condensed"'; g.fillText('3,67 %',40,860); foot('ACUERDO NUCLEAR · VIENA');
@@ -288,7 +291,7 @@ function drawScreen(t){
   } else if(mode==='rise'){
     const v=mix(3.67,60,ease(lin(t,T.rise+0.4,T.rise+2.4)));
     big('2021 → HOY',270); label('URANIO ENRIQUECIDO AL'); g.fillStyle='#F2B544'; g.font='800 460px "Barlow Condensed"'; g.fillText(Math.round(v)+' %',40,880);
-    if(t>=T.rise+3.2){ g.fillStyle='#e4502e'; g.font='700 90px "Barlow Condensed"'; g.fillText('BOMBA: 90 %',60,1080); }
+    if(t>=T.rise+(CFG.bombAt||3.2)){ g.fillStyle='#e4502e'; g.font='700 90px "Barlow Condensed"'; g.fillText('BOMBA: 90 %',60,1080); }
     foot('FUENTE · AIEA');
   } else if(mode==='kilos'){
     big('13 JUN 2025',270); label('URANIO AL 60 %'); g.fillStyle='#F2B544'; g.font='800 420px "Barlow Condensed"'; g.fillText('440 kg',40,860);
@@ -309,16 +312,17 @@ const IRC=W(51.0,33.6,0.2);
 const SH={
   A:  shot(DOC_POS.clone().add(V(0,0,-0.35)),1.2,62,-8),     // hook: treaty title close
   A2: shot(DOC_POS.clone(),2.4,55,8),
-  B:  shot(V(-0.2,0.62,5.05),2.6,9,0),                          // flags + plates
-  R:  shot(V(0,5.2,-8.3),8.0,3,0),                            // screen
-  D:  shot(DOC_POS.clone().add(V(0,0,0.25)),1.9,70,0),        // clauses
+  B:  shot(V(-0.2,0.55,5.05),2.6,20,0),                          // flags + plates
+  R:  shot(V(0,4.75,-8.3),6.9,3,0),                            // screen
+  D:  shot(DOC_POS.clone().add(V(0,0,-0.12)),1.9,70,0),        // clauses
   D2: shot(DOC_POS.clone(),2.8,48,-10),                        // tear
   S2: shot(V(0,5.2,-8.3),8.0,3,0),
   G:  shot(V(GX+0.75,1.35,GZ),3.6,6,12),                           // gauge
   K:  shot(V(2.35,0.45,6.0),2.3,14,-18),                       // cylinders
   M:  shot(V(0.3,0,-0.2),9.0,66,0),                            // map wide
   M2: shot(IRC,3.0,52,-14),                                    // nuclear sites
-  Z:  shot(V(0.3,3.2,-4.4),10.8,24,0),                         // close: map + screen
+  Z:  shot(V(0.3,3.2,-4.4),10.8,24,0),
+  O:  shot(DOC_POS.clone().add(V(0,0,-0.1)),3.0,52,10),     // outro: torn treaty                         // close: map + screen
 };
 const TL=CFG.TL;   // [start, shot, 'cut'|'glide']
 function camAt(t){
@@ -352,9 +356,9 @@ window.renderAt=function(t){
   // treaty: on table from start; clauses highlight in 2015 beat; tears at T.tear
   const hl=[ease(lin(t,T.y2015+(CFG.hl?.[0]??1.6),T.y2015+(CFG.hl?.[0]??1.6)+0.4)), ease(lin(t,T.y2015+(CFG.hl?.[1]??3.4),T.y2015+(CFG.hl?.[1]??3.4)+0.4)), 0];
   const hk=hl.map(v=>v.toFixed(2)).join(); if(hk!==lastHL){ drawDoc(t<T.tear?hl:[1,1,0]); lastHL=hk; }
-  const tear=ease(lin(t,T.tear+(CFG.tearAt||0.5),T.tear+(CFG.tearAt||0.5)+0.9));
+  const tear=t>=T.outro?1:ease(lin(t,T.tear+(CFG.tearAt||0.5),T.tear+(CFG.tearAt||0.5)+0.9));
   docHalves.forEach((h,i)=>{ const s=i?1:-1; h.grp.position.copy(DOC_POS).add(V(s*0.35*tear,0.002*i,0.05*tear*s)); h.grp.rotation.set(0,s*-0.22*tear,0);
-    h.grp.visible = t<T.rise; });
+    h.grp.visible = t<T.rise || t>=T.outro; });
   // flags
   flagUS.visible=flagIL.visible = t>=(CFG.flagsAt??3.0) && t<T.y2015;
   // gauge
@@ -364,7 +368,7 @@ window.renderAt=function(t){
   setGauge(pct,gOn?1:0);
   t367.r.visible=t367.t.visible=gOn; t367.t.material.opacity=gOn?ease(lin(t,T.y2015+1.2,T.y2015+1.7)):0; t367.r.material.opacity=t367.t.material.opacity;
   const o60=gOn&&t>=T.rise?ease(lin(t,T.rise+2.0,T.rise+2.5)):0; t60.r.material.opacity=t60.t.material.opacity=o60; t60.r.visible=t60.t.visible=o60>0;
-  const o90=gOn&&t>=T.rise?ease(lin(t,T.rise+3.0,T.rise+3.5)):0; t90.r.material.opacity=t90.t.material.opacity=o90; t90.r.visible=t90.t.visible=o90>0;
+  const o90=gOn&&t>=T.rise?ease(lin(t,T.rise+(CFG.bombAt||3.0),T.rise+(CFG.bombAt||3.0)+0.5)):0; t90.r.material.opacity=t90.t.material.opacity=o90; t90.r.visible=t90.t.visible=o90>0;
   goldLamp.position.set(GX,1.8,GZ+0.5); goldLamp.intensity=(gOn&&t>=T.rise)?1.4*ease(lin(t,T.rise+0.5,T.rise+2.4)):0;
   // cylinders
   const kOn=t>=T.kilos && t<T.map; const kq=CFG.kilosQ||3.0;
@@ -397,6 +401,7 @@ window.renderAt=function(t){
   const endK=ease(lin(t,T.end+0.35,T.end+1.1)); fade=Math.max(fade, t>=T.end? ease(lin(t,T.end,T.end+0.5)) : 0);
   document.getElementById('fade').style.opacity=fade.toFixed(3);
   document.getElementById('end').style.opacity=endK.toFixed(3);
+  document.getElementById('vig').style.opacity=(1-endK).toFixed(3);
   renderer.render(scene,cam);
   drawCaps(t);
 };

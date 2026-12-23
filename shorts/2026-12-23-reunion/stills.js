@@ -5,5 +5,6 @@ const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const p=await b.newPage({viewport:{width:1080,height:1920}}); p.on('pageerror',e=>console.log('ERR',e.message)); p.on('console',m=>{if(m.type()==='error')console.log('PAGE',m.text());});
  await p.goto('http://localhost:8790/scene.html'); await p.waitForFunction('window.READY===true',{timeout:90000});
+ if(fs.existsSync(root+'/caps.json')) await p.evaluate(c=>window.setCaptions(c), JSON.parse(fs.readFileSync(root+'/caps.json','utf8')));
  for(const t of ts){ await p.evaluate(t=>window.renderAt(t),t); await p.screenshot({path:`${out}/${String(Math.round(t*30)).padStart(5,'0')}.jpg`,type:'jpeg',quality:85}); }
  await b.close(); srv.close(); })();

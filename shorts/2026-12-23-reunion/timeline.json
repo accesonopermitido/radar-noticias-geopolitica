@@ -1,3 +1,6 @@
-{"T":{"result":6,"y2015":14,"tear":22,"rise":25,"kilos":31,"map":38,"end":60,"hookMapEnd":0},
- "TL":[[0,"A","cut"],[2.6,"A2","glide"],[3.4,"B","cut"],[6,"R","cut"],[14,"D","cut"],[22,"D2","glide"],[25,"G","cut"],[31,"K","cut"],[38,"M","cut"],[44,"M2","glide"],[52,"Z","glide"]],
- "resultLines":["PRUEBA LÍNEA 1","PRUEBA LÍNEA 2","PRUEBA LÍNEA 3"],"resultLabel":"QUÉ SE ACORDÓ","resultSource":"FUENTE · CASA BLANCA"}
+{"T":{"result":12.5,"y2015":21.3,"tear":33.1,"rise":35.75,"kilos":41.8,"map":50.5,"outro":59.7,"end":63.3,"hookMapEnd":0},
+ "TL":[[0,"A","cut"],[2.4,"A2","glide",1.6],[5.0,"B","cut"],[12.5,"R","cut"],[21.3,"D","cut"],[33.1,"D2","glide"],[35.75,"G","cut"],[41.8,"K","cut"],[50.5,"M","cut"],[53.5,"M2","glide",1.6],[56.7,"Z","glide",1.8],[59.7,"O","cut"]],
+ "flagsAt":4.9,
+ "resultLabel":"QUÉ SALIÓ DE LA REUNIÓN","resultLines":["SIN ATAQUE","INMEDIATO","SIN ACUERDO"],"resultTimes":[13.8,14.4,19.2],
+ "resultQuote":"«NO BUSCAMOS NADA INMEDIATO»","quoteAt":17.0,"resultSource":"FUENTES · TIMES OF ISRAEL · AP",
+ "hl":[6.2,10.2],"tearAt":1.4,"bombAt":4.9,"kilosQ":5.7,"arcAt":0.4,"sitesAt":3.2,"hitAt":5.3}
