@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tratado Cero · Cuba y Guantánamo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#070A10; }
+  canvas#gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+  #fade { position:absolute; inset:0; background:#070A10; opacity:0; }
+  #vig { position:absolute; left:0; right:0; top:120px; height:420px; background:linear-gradient(180deg,rgba(7,10,16,0) 0%,rgba(7,10,16,.62) 28%,rgba(7,10,16,.62) 62%,rgba(7,10,16,0) 100%); }
+  #caps { position:absolute; left:60px; right:60px; top:230px; height:170px; display:flex; align-items:center; justify-content:center; text-align:center;
+          font:800 70px/1.08 'Barlow', sans-serif; color:#fff; letter-spacing:-.005em;
+          text-shadow:0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+  #caps span { opacity:.38; }
+  #caps span.on { opacity:1; }
+  #caps span.k.on { color:#F2B544; }
+  #wm { position:absolute; left:0; right:0; top:1468px; text-align:center; font:700 34px/1 'Barlow Condensed', sans-serif; letter-spacing:.14em;
+        color:rgba(242,239,232,.82); text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  #end img { width:600px; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="fade"></div>
+<div id="vig"></div>
+<div id="end"><img src="logo.svg" alt="Tratado Cero, geopolítica en mapas"></div>
+<div id="caps"></div>
+<div id="wm"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+await document.fonts.load('800 70px Barlow'); await document.fonts.load('700 40px "Barlow Condensed"'); await document.fonts.load('800 40px "Barlow Condensed"');
+await document.fonts.load('600 40px "IBM Plex Mono"'); await document.fonts.load('500 40px "IBM Plex Mono"');
+const REGION = await (await fetch('region.json')).json();
+const CFG = await (await fetch('timeline.json')).json();   // beat times + result text (set from the voice)
+const T = CFG.T;
+
+const HANDLE = new URLSearchParams(location.search).get('h') || '@TRATADOCERO';
+document.getElementById('wm').textContent = HANDLE;
+
+/* ---------- palette ---------- */
+const C = { bg:0x070A10, gold:0xF2B544, cyan:0x3BD5FF, red:0xE4502E, land:0x39424f, landDim:0x2a313b, table:0x1a1410, ink:'#f2efe8' };
+
+/* ---------- helpers ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>0.5-0.5*Math.cos(Math.PI*clamp(x));
+const eout=x=>Math.sin(Math.PI/2*clamp(x));
+const mix=(a,b,x)=>a+(b-a)*x;
+const LON0=-79.5, LAT0=22.0, S=0.72, KX=0.93;
+const P=(lon,lat)=>new THREE.Vector2((lon-LON0)*S*KX,(lat-LAT0)*S);
+const W=(lon,lat,y=0)=>new THREE.Vector3((lon-LON0)*S*KX,y,-(lat-LAT0)*S);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+/* ---------- renderer / scene ---------- */
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.4;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(C.bg);
+scene.fog=new THREE.Fog(C.bg,26,62);
+const cam=new THREE.PerspectiveCamera(38,1080/1920,0.05,100);
+scene.add(new THREE.HemisphereLight(0x8aa4c8,0x0a0806,0.9));
+const key=new THREE.DirectionalLight(0xffe2b8,2.1); key.position.set(-7,11,6); key.castShadow=true;
+key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40}); key.shadow.bias=-0.0006;
+scene.add(key);
+const rim=new THREE.DirectionalLight(0x3BD5FF,1.1); rim.position.set(9,4,-3); scene.add(rim);
+const goldLamp=new THREE.PointLight(0xF2B544,0,3.5,2); scene.add(goldLamp);
+
+/* ---------- room ---------- */
+const table=new THREE.Mesh(new THREE.BoxGeometry(13,0.6,14),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.62,metalness:0.05}));
+table.position.set(0,-0.36,1.2); table.receiveShadow=true; scene.add(table);
+{ const cv=document.createElement('canvas'); cv.width=1024; cv.height=1024; const g=cv.getContext('2d');
+  g.fillStyle='#21180f'; g.fillRect(0,0,1024,1024);
+  for(let i=0;i<220;i++){ const y=(i*4.7)%1024; g.strokeStyle=`rgba(${60+(i*37)%40},${42+(i*13)%20},26,${0.25+((i*7)%10)/40})`;
+    g.lineWidth=1+((i*11)%3); g.beginPath(); g.moveTo(0,y); for(let x=0;x<=1024;x+=64) g.lineTo(x,y+Math.sin((x+i*31)/90)*3); g.stroke(); }
+  const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(2,2); table.material.map=tx; }
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.MeshStandardMaterial({color:0x0c111a,roughness:0.95}));
+wall.position.set(0,6,-8.5); scene.add(wall);
+
+
+
+/* ---------- map plate ---------- */
+const PW=9.8, PD=6.6;
+const base=new THREE.Mesh(new THREE.BoxGeometry(PW,0.16,PD),new THREE.MeshStandardMaterial({color:0x10151d,roughness:0.6,metalness:0.3}));
+base.position.set(0,-0.03,0); base.castShadow=true; base.receiveShadow=true; scene.add(base);
+{ const cv=document.createElement('canvas'); cv.width=1024; cv.height=1024; const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(512,470,40,512,512,720); gr.addColorStop(0,'#123247'); gr.addColorStop(1,'#08131d');
+  g.fillStyle=gr; g.fillRect(0,0,1024,1024); g.strokeStyle='rgba(59,213,255,0.07)'; g.lineWidth=2;
+  for(let i=0;i<=1024;i+=64){ g.beginPath(); g.moveTo(i,0); g.lineTo(i,1024); g.stroke(); g.beginPath(); g.moveTo(0,i); g.lineTo(1024,i); g.stroke(); }
+  const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace;
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(PW-0.4,PD-0.4),new THREE.MeshStandardMaterial({map:tx,roughness:0.28,metalness:0.35}));
+  water.rotation.x=-Math.PI/2; water.position.y=0.055; water.receiveShadow=true; scene.add(water); }
+const landMeshes={};
+const HEIGHT={Cuba:0.17,'United States of America':0.14};
+const COLOR={Cuba:C.land,'United States of America':0x3b4a57};
+for(const [name,polys] of Object.entries(REGION)){
+  const h=HEIGHT[name]||0.1; const mat=new THREE.MeshStandardMaterial({color:COLOR[name]||C.landDim,roughness:0.82,metalness:0.05});
+  for(const pl of polys){
+    const s=new THREE.Shape(pl.map(([lo,la])=>P(lo,la)));
+    const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.012,bevelSegments:1,curveSegments:1}); g.rotateX(-Math.PI/2);
+    const m=new THREE.Mesh(g,mat); m.position.y=0.04; m.castShadow=true; m.receiveShadow=true; scene.add(m);
+  }
+  landMeshes[name]=mat;
+}
+{ const fm=new THREE.MeshStandardMaterial({color:0x10151d,roughness:0.55,metalness:0.35});
+  const mk=(w,d,x,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.42,d),fm); b.position.set(x,0.12,z); b.castShadow=true; b.receiveShadow=true; scene.add(b);};
+  mk(PW+0.4,0.3,0,-PD/2-0.15); mk(PW+0.4,0.3,0,PD/2+0.15); mk(0.3,PD+0.6,-PW/2-0.05,0); mk(0.3,PD+0.6,PW/2+0.05,0); }
+
+/* ---------- text helpers ---------- */
+function textCanvas(txt,{size=60,color=C.ink,font='600 {s}px "IBM Plex Mono"',w=1024,h=160,letter=0.18,align='center'}={}){
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
+  g.font=font.replace('{s}',size); g.fillStyle=color; g.textBaseline='middle'; g.textAlign=align;
+  if('letterSpacing' in g) g.letterSpacing=(size*letter)+'px';
+  g.fillText(txt, align==='center'?w/2:20, h/2);
+  const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8; return tx;
+}
+function flatText(txt,o={}){ const w=o.w||1024,h=o.h||160;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w/h,1),new THREE.MeshBasicMaterial({map:textCanvas(txt,o),transparent:true,depthWrite:false,toneMapped:false,opacity:0}));
+  m.rotation.x=-Math.PI/2; m.renderOrder=5; scene.add(m); return m; }
+function standText(txt,o={}){ const m=flatText(txt,o); m.rotation.x=0; return m; }
+function place(m,lon,lat,y,scale){ m.position.copy(W(lon,lat,y)); m.scale.setScalar(scale); return m; }
+
+const L={
+  cuba:   place(flatText('CUBA',{size:96}),-79.2,21.75,0.32,0.75),
+  florida:place(flatText('FLORIDA · EE. UU.',{size:80,color:'#9fe9ff'}),-82.2,25.95,0.3,0.55),
+  bahamas:place(flatText('BAHAMAS',{size:80,color:'#a3a9b2'}),-76.2,24.9,0.2,0.42),
+  jamaica:place(flatText('JAMAICA',{size:80,color:'#a3a9b2'}),-77.3,17.95,0.2,0.36),
+  haiti:  place(flatText('HAITÍ',{size:80,color:'#a3a9b2'}),-73.3,18.6,0.2,0.3),
+  caribe: place(flatText('MAR CARIBE',{size:70,color:'#6f9bc4'}),-80.2,18.9,0.07,0.55),
+  atl:    place(flatText('OCÉANO ATLÁNTICO',{size:70,color:'#6f9bc4'}),-75.0,26.0,0.07,0.42),
+  habana: place(flatText('LA HABANA',{size:80,font:'700 {s}px "Barlow Condensed"',letter:0.08}),-82.38,23.55,0.34,0.32),
+  gtmo:   place(flatText('GUANTÁNAMO',{size:80,font:'700 {s}px "Barlow Condensed"',letter:0.08,color:'#F2B544'}),-75.15,19.45,0.34,0.36),
+  km:     place(flatText('117 km²',{size:110,font:'800 {s}px "Barlow Condensed"',letter:0.02,color:'#F2B544'}),-74.75,20.25,0.36,0.22),
+};
+L.km.rotation.z=0;
+
+/* ---------- pins ---------- */
+function pin(lon,lat,color,r=0.05){ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.04,24),new THREE.MeshBasicMaterial({color,toneMapped:false,transparent:true}));
+  m.position.copy(W(lon,lat,0.24)); scene.add(m); return m; }
+const havana=pin(-82.38,23.13,0xf2efe8,0.05);
+const GT=W(-75.15,19.92,0.25);
+const gRing=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.016,10,64),new THREE.MeshBasicMaterial({color:C.gold,toneMapped:false,transparent:true}));
+gRing.rotation.x=-Math.PI/2; gRing.position.copy(GT); scene.add(gRing);
+// base area (≈117 km²): a gold slab over the bay
+const BASE=[[-75.25,19.87],[-75.07,19.87],[-75.05,19.93],[-75.08,19.99],[-75.17,20.0],[-75.25,19.96]];
+const baseMat=new THREE.MeshStandardMaterial({color:C.gold,emissive:C.gold,emissiveIntensity:0.6,roughness:0.3,transparent:true});
+const baseSlab=new THREE.Mesh((()=>{ const g=new THREE.ExtrudeGeometry(new THREE.Shape(BASE.map(([a,b])=>P(a,b))),{depth:0.05,bevelEnabled:false}); g.rotateX(-Math.PI/2); return g; })(),baseMat);
+baseSlab.position.y=0.22; scene.add(baseSlab);
+
+/* ---------- warships + landing craft ---------- */
+function hullGeo(){ const s=new THREE.Shape(); const L2=0.5, B=0.07;
+  s.moveTo(-L2,-B); s.lineTo(L2*0.6,-B); s.lineTo(L2,0); s.lineTo(L2*0.6,B); s.lineTo(-L2,B); s.lineTo(-L2,-B);
+  const g=new THREE.ExtrudeGeometry(s,{depth:0.06,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.006,bevelSegments:1}); g.rotateX(-Math.PI/2); return g; }
+const HULL=hullGeo();
+function warship(scale){ const g=new THREE.Group(); const gray=new THREE.MeshStandardMaterial({color:0x6d7783,roughness:0.5,metalness:0.4});
+  const h=new THREE.Mesh(HULL,gray); const sup=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.1,0.09),gray); sup.position.set(-0.05,0.11,0);
+  const mast=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.14,0.03),gray); mast.position.set(-0.02,0.22,0);
+  const gun=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.04,12),gray); gun.position.set(0.28,0.08,0);
+  g.add(h,sup,mast,gun); g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}}); g.scale.setScalar(scale); scene.add(g); return g; }
+const ships=[0,1,2,3].map(i=>warship(0.32));
+const craft=[0,1,2].map(i=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.03,0.05),new THREE.MeshStandardMaterial({color:0x8d969f,roughness:0.5})); m.castShadow=true; scene.add(m); return m; });
+const wakes=craft.map(()=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.03),new THREE.MeshBasicMaterial({color:0xbfe9ff,transparent:true,opacity:0.6,toneMapped:false})); m.rotation.x=-Math.PI/2; scene.add(m); return m; });
+
+/* ---------- paper documents ---------- */
+function paperDoc(w,d,draw){ const cv=document.createElement('canvas'); cv.width=1000; cv.height=Math.round(1000*d/w); const g=cv.getContext('2d');
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  const paper=new THREE.MeshStandardMaterial({color:0xe5dfd0,roughness:0.9});
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.012,d),[paper,paper,new THREE.MeshStandardMaterial({map:tex,roughness:0.9}),paper,paper,paper]);
+  m.castShadow=true; m.receiveShadow=true; scene.add(m); const redraw=(...a)=>{ draw(g,cv.width,cv.height,...a); tex.needsUpdate=true; }; redraw(0); return {m,redraw}; }
+const ls=(g,v)=>{ if('letterSpacing' in g) g.letterSpacing=v; };
+// the cheque
+const cheque=paperDoc(2.4,1.0,(g,w,h,stamp)=>{
+  g.fillStyle='#dfe7dc'; g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(40,90,70,.18)'; g.lineWidth=2; for(let i=-h;i<w;i+=14){ g.beginPath(); g.moveTo(i,0); g.lineTo(i+h,h); g.stroke(); }
+  g.fillStyle='#1d3b30'; g.font='700 40px "Barlow Condensed"'; ls(g,'6px'); g.fillText('TESORO DE LOS ESTADOS UNIDOS',40,64); ls(g,'0px');
+  g.font='600 22px "IBM Plex Mono"'; g.fillText('ARRENDAMIENTO · BAHÍA DE GUANTÁNAMO',40,100);
+  g.fillStyle='#14181e'; g.font='500 22px "IBM Plex Mono"'; g.fillText('PÁGUESE A LA ORDEN DE',40,170);
+  g.font='700 34px "Barlow Condensed"'; g.fillText('TESORERO GENERAL DE LA REPÚBLICA DE CUBA',40,212);
+  g.fillStyle='#fff'; g.fillRect(690,140,270,80); g.strokeStyle='#1d3b30'; g.lineWidth=3; g.strokeRect(690,140,270,80);
+  g.fillStyle='#14181e'; g.font='800 56px "Barlow Condensed"'; g.fillText('$4,085.00',712,202);
+  g.font='500 22px "IBM Plex Mono"'; g.fillText('CUATRO MIL OCHENTA Y CINCO DÓLARES',40,290); g.fillRect(40,300,920,2);
+  g.fillRect(620,370,320,2); g.font='500 18px "IBM Plex Mono"'; g.fillText('PAGO ANUAL',40,380);
+  if(stamp>0){ g.save(); g.globalAlpha=stamp; g.translate(500,250); g.rotate(-0.16); g.strokeStyle='#c0392b'; g.lineWidth=10; g.strokeRect(-230,-62,460,124);
+    g.fillStyle='#c0392b'; g.font='800 92px "Barlow Condensed"'; g.textAlign='center'; g.fillText('SIN COBRAR',0,32); g.restore(); g.textAlign='left'; }
+});
+const CHEQUE_POS=V(0.3,0.012,6.0); cheque.m.position.copy(CHEQUE_POS); cheque.m.rotation.y=0.06;
+// 1903 lease
+const lease=paperDoc(1.9,2.5,(g,w,h,hl)=>{
+  g.fillStyle='#efe9dc'; g.fillRect(0,0,w,h); g.fillStyle='rgba(120,100,70,.06)'; for(let i=0;i<60;i++) g.fillRect((i*137)%w,(i*271)%h,3,3);
+  g.fillStyle='#14181e'; g.textAlign='center'; g.font='600 30px "IBM Plex Mono"'; ls(g,'6px'); g.fillText('LA HABANA · 1903',w/2,120); ls(g,'0px');
+  g.font='800 70px "Barlow Condensed"'; g.fillText('CONVENIO DE',w/2,228); g.fillText('ARRENDAMIENTO',w/2,302);
+  g.font='600 30px "IBM Plex Mono"'; g.fillStyle='#55504a'; g.fillText('ESTACIONES NAVALES Y CARBONERAS',w/2,362); g.fillText('CUBA · ESTADOS UNIDOS',w/2,404);
+  g.fillStyle='#14181e'; g.fillRect(90,450,820,4); g.textAlign='left';
+  [['LUGAR','GUANTÁNAMO'],['SUPERFICIE','117 km²'],['RENTA ANUAL','2.000 $ EN ORO']].forEach((r,i)=>{ const y=570+i*150;
+    if(hl[i]>0){ g.fillStyle=`rgba(242,181,68,${0.55*hl[i]})`; g.fillRect(80,y-62,840,100); }
+    g.fillStyle='#55504a'; g.font='600 32px "IBM Plex Mono"'; g.fillText(r[0],100,y-14);
+    g.fillStyle='#14181e'; g.font='800 60px "Barlow Condensed"'; g.textAlign='right'; g.fillText(r[1],900,y); g.textAlign='left'; });
+  g.fillStyle='#14181e'; g.fillRect(90,1030,820,2); g.font='500 26px "IBM Plex Mono"'; g.fillStyle='#55504a'; g.fillText('EXIGIDO POR LA ENMIENDA PLATT',100,1090);
+  g.strokeStyle='#b8341a'; g.lineWidth=6; g.beginPath(); g.arc(800,1190,70,0,7); g.stroke(); g.beginPath(); g.arc(800,1190,52,0,7); g.stroke();
+  g.fillStyle='#b8341a'; g.font='800 40px "Barlow Condensed"'; g.textAlign='center'; g.fillText('1903',800,1204); g.textAlign='left';
+});
+const LEASE_POS=V(-0.2,0.012,6.2);
+// 1934 treaty card
+const t34=paperDoc(1.7,1.25,(g,w,h,hl)=>{
+  g.fillStyle='#f3eee2'; g.fillRect(0,0,w,h);
+  g.fillStyle='#14181e'; g.textAlign='center'; g.font='600 30px "IBM Plex Mono"'; ls(g,'6px'); g.fillText('WASHINGTON · 1934',w/2,90); ls(g,'0px');
+  g.font='800 64px "Barlow Condensed"'; g.fillText('TRATADO DE RELACIONES',w/2,180);
+  g.fillRect(90,215,820,3); g.textAlign='left'; g.fillStyle='#55504a'; g.font='600 30px "IBM Plex Mono"'; g.fillText('EL ARRENDAMIENTO SOLO TERMINA POR:',100,300);
+  if(hl>0){ g.fillStyle=`rgba(242,181,68,${0.6*hl})`; g.fillRect(80,330,840,200); }
+  g.fillStyle='#14181e'; g.font='800 64px "Barlow Condensed"'; g.fillText('ACUERDO DE LOS DOS PAÍSES',100,410); g.fillText('O ABANDONO DE EE. UU.',100,490);
+  g.strokeStyle='#b8341a'; g.lineWidth=6; g.beginPath(); g.arc(840,560,52,0,7); g.stroke(); g.fillStyle='#b8341a'; g.font='800 32px "Barlow Condensed"'; g.textAlign='center'; g.fillText('1934',840,572); g.textAlign='left';
+});
+
+/* ---------- cheque stack (one per year) ---------- */
+const NSTACK=66; const stack=[];
+const stackMat=new THREE.MeshStandardMaterial({color:0xd5dfd2,roughness:0.85});
+for(let i=0;i<NSTACK;i++){ const m=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.016,0.5),stackMat); m.position.set(2.6+((i*37)%7-3)*0.006,0.01+i*0.017,5.7); m.rotation.y=((i*53)%11-5)*0.012; m.castShadow=true; m.receiveShadow=true; scene.add(m); stack.push(m); }
+const stackLabel=standText('SIN COBRAR',{size:110,color:'#E4502E',font:'800 {s}px "Barlow Condensed"',letter:0.04}); stackLabel.position.set(2.6,1.45,5.7); stackLabel.scale.setScalar(0.4);
+
+/* ---------- wall screen ---------- */
+/* ---------- wall screen ---------- */
+const scv=document.createElement('canvas'); scv.width=1200; scv.height=1500; const sg=scv.getContext('2d');
+const stx=new THREE.CanvasTexture(scv); stx.colorSpace=THREE.SRGBColorSpace; stx.anisotropy=8;
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(6,7.5),new THREE.MeshBasicMaterial({map:stx,toneMapped:false}));
+screen.position.set(0,4.6,-8.3); scene.add(screen);
+const bezel=new THREE.Mesh(new THREE.BoxGeometry(6.3,7.8,0.2),new THREE.MeshStandardMaterial({color:0x0a0d12,roughness:0.4,metalness:0.5}));
+bezel.position.set(0,4.6,-8.42); scene.add(bezel);
+const screenGlow=new THREE.PointLight(0x3BD5FF,6,12,2); screenGlow.position.set(0,4.6,-6.8); scene.add(screenGlow);
+function wrapLines(g,txt,maxW){ const words=txt.split(' '); const lines=[]; let cur=''; for(const w of words){ const t=cur?cur+' '+w:w; if(g.measureText(t).width>maxW&&cur){ lines.push(cur); cur=w; } else cur=t; } if(cur) lines.push(cur); return lines; }
+
+function drawScreen(t){
+  const g=sg, Wd=1200, Hd=1500;
+  g.fillStyle='#071019'; g.fillRect(0,0,Wd,Hd);
+  g.strokeStyle='rgba(59,213,255,0.07)'; g.lineWidth=2; for(let x=0;x<Wd;x+=75){g.beginPath();g.moveTo(x,0);g.lineTo(x,Hd);g.stroke();} for(let y=0;y<Hd;y+=75){g.beginPath();g.moveTo(0,y);g.lineTo(Wd,y);g.stroke();}
+  g.fillStyle='#3BD5FF'; g.font='600 36px "IBM Plex Mono"'; ls(g,'5px'); g.fillText('SALA DE SITUACIÓN · CUBA',60,90); ls(g,'0px');
+  g.fillStyle='#e4502e'; g.beginPath(); g.arc(1130,78,13,0,7); g.fill(); g.fillStyle='rgba(59,213,255,.5)'; g.fillRect(60,115,1080,3);
+  const big=(txt,y,size=120,col='#f2efe8')=>{ g.fillStyle=col; g.font=`700 ${size}px "Barlow Condensed"`; g.fillText(txt,60,y); };
+  const label=(txt,y=420)=>{ g.fillStyle='#a3a9b2'; g.font='600 44px "IBM Plex Mono"'; ls(g,'5px'); g.fillText(txt,60,y); ls(g,'0px'); };
+  const foot=(txt)=>{ g.fillStyle='#6b7686'; g.font='600 34px "IBM Plex Mono"'; ls(g,'3px'); g.fillText(txt,60,1330); ls(g,'0px'); };
+  const mode = t<T.quotes? 'exer' : t<T.y1903? 'quotes' : t<T.y1934? 'y1903' : t<T.cheques? 'y1934' : t<T.maduro? 'cheques' : t<T.outro? 'maduro' : 'outro';
+  if(mode==='exer'){
+    big('22 DIC 2026',270); label('COMANDO SUR DE EE. UU.');
+    g.fillStyle='#f2efe8'; g.font='800 170px "Barlow Condensed"'; g.fillText('EJERCICIOS',50,640); g.fillText('MILITARES',50,800);
+    g.fillStyle='#3BD5FF'; g.font='700 70px "Barlow Condensed"'; g.fillText('MARÍTIMOS Y ANFIBIOS',60,920);
+    g.fillStyle='#F2B544'; g.font='700 80px "Barlow Condensed"'; g.fillText('JUNTO A GUANTÁNAMO',60,1060); foot('FUENTES · AP · EFE');
+  } else if(mode==='quotes'){
+    const k=t-T.quotes; big('ESTA SEMANA',270);
+    label('TRUMP',420); g.fillStyle='#f2efe8'; g.font='800 110px "Barlow Condensed"'; g.fillText('«ALGO VA A PASAR',60,560); g.fillText('CON CUBA»',60,680);
+    g.fillStyle='#a3a9b2'; g.font='600 40px "IBM Plex Mono"'; g.fillText('EN LOS PRÓXIMOS DOS AÑOS',60,750);
+    if(t>=T.quotes+(CFG.waltzAt||4)){ g.globalAlpha=clamp((t-T.quotes-(CFG.waltzAt||4))/0.4); label('MIKE WALTZ · EMBAJADOR ANTE LA ONU',900);
+      g.fillStyle='#F2B544'; g.font='800 100px "Barlow Condensed"'; g.fillText('«NO SOLO UNA',60,1030); g.fillText('ACCIÓN MILITAR»',60,1140); g.globalAlpha=1; }
+    foot('FUENTES · AP · EFE');
+  } else if(mode==='y1903'){
+    big('1903',270); label('ARRENDAMIENTO'); g.fillStyle='#F2B544'; g.font='800 330px "Barlow Condensed"'; g.fillText('117 km²',40,800);
+    g.fillStyle='#f2efe8'; g.font='700 90px "Barlow Condensed"'; g.fillText('2.000 $ EN ORO / AÑO',60,980); foot('CONVENIO CUBA · EE. UU.');
+  } else if(mode==='y1934'){
+    big('1934',270); label('NUEVO TRATADO'); g.fillStyle='#f2efe8'; g.font='800 150px "Barlow Condensed"'; g.fillText('SOLO TERMINA',50,620); g.fillText('SI LOS DOS',50,780); g.fillText('QUIEREN',50,940);
+    g.fillStyle='#F2B544'; g.font='700 80px "Barlow Condensed"'; g.fillText('O SI EE. UU. SE VA',60,1090);
+  } else if(mode==='cheques'){
+    big('CADA AÑO',270); label('CHEQUE DE EE. UU.'); g.fillStyle='#F2B544'; g.font='800 300px "Barlow Condensed"'; g.fillText('4.085 $',40,760);
+    g.fillStyle='#e4502e'; g.fillRect(60,860,760,150); g.fillStyle='#0e1116'; g.font='800 110px "Barlow Condensed"'; g.fillText('SIN COBRAR',90,972);
+    foot('DESDE LA REVOLUCIÓN · EN PROTESTA');
+  } else if(mode==='maduro'){
+    big('3 ENE 2026',270); label('VENEZUELA'); g.fillStyle='#f2efe8'; g.font='800 190px "Barlow Condensed"'; g.fillText('MADURO,',50,660);
+    g.fillStyle='#e4502e'; g.fillText('CAPTURADO',50,850); g.fillStyle='#a3a9b2'; g.font='600 44px "IBM Plex Mono"'; g.fillText('OPERACIÓN DE EE. UU.',60,960);
+  } else {
+    big('GUANTÁNAMO',270); label('BASE DE EE. UU. EN CUBA'); g.fillStyle='#F2B544'; g.font='800 300px "Barlow Condensed"'; g.fillText('1903',40,760);
+    g.fillStyle='#f2efe8'; g.font='700 90px "Barlow Condensed"'; g.fillText('123 AÑOS DESPUÉS',60,940);
+  }
+  stx.needsUpdate=true;
+}
+
+/* ---------- camera ---------- */
+function shot(center,width,elev,azim,fov=40){ const hf=2*Math.atan(Math.tan(fov*Math.PI/360)*1080/1920); const d=(width/2)/Math.tan(hf/2);
+  const e=elev*Math.PI/180, z=azim*Math.PI/180; return {p:center.clone().add(V(Math.sin(z)*Math.cos(e)*d,Math.sin(e)*d,Math.cos(z)*Math.cos(e)*d)), q:center.clone(), fov}; }
+
+const GV=W(-75.15,19.9,0.2);
+const SH={
+  A:  shot(CHEQUE_POS.clone(),1.6,62,-6),
+  A2: shot(CHEQUE_POS.clone(),2.9,50,10),
+  E:  shot(V(0,0,-0.1),10.0,64,0),
+  E2: shot(GV.clone(),2.4,42,-16),
+  Q:  shot(V(0,4.75,-8.3),6.9,3,0),
+  L:  shot(LEASE_POS.clone().add(V(0,0,-0.12)),1.9,70,0),
+  L2: shot(GV.clone(),1.5,55,10),
+  D:  shot(V(-0.1,0.02,6.0),2.0,68,0),
+  K:  shot(V(2.6,0.7,5.7),2.3,12,-14),
+  M:  shot(V(0,4.75,-8.3),6.9,3,0),
+  Z:  shot(V(0,3.0,-4.0),10.8,24,0),
+  O:  shot(CHEQUE_POS.clone(),2.6,55,-10),
+};
+const TL=CFG.TL;   // [start, shot, 'cut'|'glide']
+function camAt(t){
+  let i=0; while(i+1<TL.length && TL[i+1][0]<=t) i++;
+  const cur=TL[i]; const s=SH[cur[1]];
+  let p=s.p.clone(), q=s.q.clone(), fov=s.fov;
+  if(cur[2]==='glide' && i>0){ const prev=SH[TL[i-1][1]]; const x=ease(lin(t,cur[0],cur[0]+(cur[3]||1.15)));
+    p=prev.p.clone().lerp(s.p,x); q=prev.q.clone().lerp(s.q,x); fov=mix(prev.fov,s.fov,x); }
+  const lastCut=[...TL].reverse().find(e=>e[2]==='cut'&&e[0]<=t);
+  if(lastCut && cur===lastCut){ const k=1-eout(lin(t,lastCut[0],lastCut[0]+1.4)); p.lerp(q,-0.06*k); }
+  let f=0; for(const e of TL){ if(e[2]!=='cut') continue; const d=Math.abs(t-e[0]); if(d<0.35) f=Math.max(f,1-d/0.35); }
+  if(t<0.2) f=0;
+  return {p,q,fov,f};
+}
+
+/* ---------- captions ---------- */
+let CAPS=[]; let capKey='';
+window.setCaptions=c=>{CAPS=c;};
+function drawCaps(t){
+  const el=document.getElementById('caps');
+  const g=CAPS.find(g=>t>=g.s && t<g.e);
+  const k=g?g.s+'|'+g.w.filter(w=>t>=w.s).length:'';
+  if(k===capKey) return; capKey=k;
+  if(!g){ el.innerHTML=''; return; }
+  el.innerHTML='<div>'+g.w.map(w=>`<span class="${w.k?'k ':''}${t>=w.s?'on':''}">${w.d}</span>`).join(' ')+'</div>';
+}
+
+
+/* ---------- main ---------- */
+let lastLease='', lastT34='', lastCheque='';
+window.renderAt=function(t){
+  // cheque: hook + outro, stamp at hookStamp
+  const chOn=t<T.exer || t>=T.outro; cheque.m.visible=chOn;
+  const st=t>=T.outro?1:ease(lin(t,CFG.stampAt||2.6,(CFG.stampAt||2.6)+0.25)); const sk=st.toFixed(2); if(sk!==lastCheque){ cheque.redraw(st); lastCheque=sk; }
+  cheque.m.position.copy(CHEQUE_POS).add(V(0,0.0,0)); cheque.m.scale.setScalar(t<T.exer&&t>=(CFG.stampAt||2.6)? 1+0.0*0 : 1);
+  // lease 1903 + 1934 card
+  const lOn=t>=T.y1903 && t<T.y1934; lease.m.visible=lOn; lease.m.position.copy(LEASE_POS); lease.m.rotation.y=-0.05;
+  const hl=[0,1,2].map(i=>ease(lin(t,T.y1903+(CFG.hl?.[i]??(1+i)),T.y1903+(CFG.hl?.[i]??(1+i))+0.4))); const hk=hl.map(v=>v.toFixed(2)).join(); if(hk!==lastLease){ lease.redraw(hl); lastLease=hk; }
+  const tOn=t>=T.y1934 && t<T.cheques; t34.m.visible=tOn; const tk=eout(lin(t,T.y1934,T.y1934+0.6));
+  t34.m.position.set(-0.05,0.03+(1-tk)*0.5,6.0); t34.m.rotation.y=0.08;
+  const h34=ease(lin(t,T.y1934+(CFG.hl34||2.5),T.y1934+(CFG.hl34||2.5)+0.4)); const h34k=h34.toFixed(2); if(h34k!==lastT34){ t34.redraw(h34); lastT34=h34k; }
+  // cheque stack
+  const kOn=t>=T.cheques && t<T.maduro; const n=Math.floor(NSTACK*ease(lin(t,T.cheques+0.6,T.cheques+3.4)));
+  stack.forEach((m,i)=>{ m.visible=kOn&&i<n; });
+  stackLabel.visible=kOn; stackLabel.material.opacity=ease(lin(t,T.cheques+(CFG.protestAt||4.0),T.cheques+(CFG.protestAt||4.0)+0.4));
+  // map labels
+  const mOn=t>=T.exer;
+  const lab=x=>mOn?ease(lin(t,T.exer+x,T.exer+x+0.6)):0;
+  L.cuba.material.opacity=lab(0.2); L.florida.material.opacity=0.9*lab(0.5); for(const k of ['bahamas','jamaica','haiti']) L[k].material.opacity=0.85*lab(0.7);
+  for(const k of ['caribe','atl']) L[k].material.opacity=0.8*lab(0.9); L.habana.material.opacity=lab(0.6); havana.material.opacity=lab(0.6); havana.visible=mOn;
+  L.gtmo.material.opacity=lab(1.0);
+  gRing.visible=mOn; gRing.material.opacity=lab(1.0); gRing.scale.setScalar(1+0.08*Math.sin(t*2.2));
+  const areaOn=t>=T.y1903? ease(lin(t,T.y1903+(CFG.areaAt||2.5),T.y1903+(CFG.areaAt||2.5)+0.6)) : 0;
+  baseSlab.visible=areaOn>0||t>=T.outro; baseMat.opacity=Math.max(areaOn, t>=T.outro?1:0); L.km.material.opacity=t<T.cheques?areaOn:0;
+  landMeshes.Cuba.color.set(C.land).lerp(new THREE.Color(0x5a4318), t>=T.maduro? 0.35*ease(lin(t,T.maduro,T.maduro+1)) : 0);
+  // ships: exercises beat onwards (until outro)
+  const sOn=t>=T.exer+(CFG.shipsAt||1.2) && t<T.outro;
+  ships.forEach((s,i)=>{ const a=(i/ships.length)*Math.PI*2 + (t-T.exer)*0.12; const c=W(-75.15,19.55,0.06);
+    s.visible=sOn; s.position.set(c.x+Math.cos(a)*0.55, 0.06, c.z+Math.sin(a)*0.22); s.rotation.y=-a-Math.PI/2+Math.PI; s.scale.setScalar(0.32*eout(lin(t,T.exer+(CFG.shipsAt||1.2)+i*0.15,T.exer+(CFG.shipsAt||1.2)+i*0.15+0.4))||0.001); });
+  craft.forEach((m,i)=>{ const cyc=((t-T.exer)*0.35+i/3)%1; const a=W(-75.3+i*0.12,19.45,0.07), b=W(-75.2+i*0.06,19.86,0.07);
+    const on=sOn && t>=T.exer+(CFG.craftAt||2.5); m.visible=on; wakes[i].visible=on; m.position.copy(a).lerp(b,cyc); m.lookAt(b); wakes[i].position.copy(m.position).add(V(0,-0.012,0)).lerp(a,0.04); wakes[i].rotation.z=Math.atan2(-(b.z-a.z),b.x-a.x); wakes[i].material.opacity=0.6*(1-cyc); });
+  drawScreen(t);
+  const c=camAt(t); cam.position.copy(c.p); cam.lookAt(c.q); cam.fov=c.fov; cam.updateProjectionMatrix();
+  let fade=c.f;
+  const endK=ease(lin(t,T.end+0.35,T.end+1.1)); fade=Math.max(fade, t>=T.end? ease(lin(t,T.end,T.end+0.5)) : 0);
+  document.getElementById('fade').style.opacity=fade.toFixed(3);
+  document.getElementById('end').style.opacity=endK.toFixed(3);
+  document.getElementById('vig').style.opacity=(1-endK).toFixed(3);
+  renderer.render(scene,cam);
+  drawCaps(t);
+};
+window.READY=true;
+</script>
+</body>
+</html>

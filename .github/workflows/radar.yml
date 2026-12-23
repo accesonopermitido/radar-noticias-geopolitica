@@ -4,7 +4,7 @@ name: Radar diario
 
 on:
   schedule:
-    - cron: "37 6 * * *"   # 06:37 UTC = 07:37 en España en invierno (08:37 en verano)
+    - cron: "7 5 * * *"   # 05:07 UTC = 06:07 en España en invierno. GitHub suele retrasar los cron 1-2 h, así que sale antes de las 08:23
   workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
 
 permissions:
