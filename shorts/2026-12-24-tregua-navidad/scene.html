@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tratado Cero · Tregua de Navidad en Ucrania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#070A10; }
+  canvas#gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+  #fade { position:absolute; inset:0; background:#070A10; opacity:0; }
+  #vig { position:absolute; left:0; right:0; top:120px; height:420px; background:linear-gradient(180deg,rgba(7,10,16,0) 0%,rgba(7,10,16,.62) 28%,rgba(7,10,16,.62) 62%,rgba(7,10,16,0) 100%); }
+  #caps { position:absolute; left:60px; right:60px; top:230px; height:170px; display:flex; align-items:center; justify-content:center; text-align:center;
+          font:800 70px/1.08 'Barlow', sans-serif; color:#fff; letter-spacing:-.005em;
+          text-shadow:0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+  #caps span { opacity:.38; }
+  #caps span.on { opacity:1; }
+  #caps span.k { position:relative; display:inline-block; padding:2px 16px 4px; margin:0 -12px; border:4px solid transparent; border-radius:3px; line-height:1.02; }
+  #caps span.k.on { margin:0 4px; color:#fff; background:rgba(9,18,34,.92); border-color:#3D8BFF; text-shadow:none; box-shadow:0 6px 22px rgba(0,0,0,.55); }
+  #caps span.k.on::before, #caps span.k.on::after { content:''; position:absolute; width:16px; height:16px; border-radius:50%; background:#3D8BFF; border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.6); }
+  #caps span.k.on::before { left:-13px; top:-13px; }
+  #caps span.k.on::after { right:-13px; bottom:-13px; }
+  #wm { position:absolute; left:0; right:0; top:1468px; text-align:center; font:700 34px/1 'Barlow Condensed', sans-serif; letter-spacing:.14em;
+        color:rgba(242,239,232,.82); text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  #end img { width:600px; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="fade"></div>
+<div id="vig"></div>
+<div id="end"><img src="logo.svg" alt="Tratado Cero, geopolítica en mapas"></div>
+<div id="caps"></div>
+<div id="wm"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+await document.fonts.load('800 70px Barlow'); await document.fonts.load('700 40px "Barlow Condensed"'); await document.fonts.load('800 40px "Barlow Condensed"');
+await document.fonts.load('600 40px "IBM Plex Mono"'); await document.fonts.load('500 40px "IBM Plex Mono"');
+const CFG = await (await fetch('timeline.json')).json();   // beat times + result text (set from the voice)
+const T = CFG.T;
+
+const HANDLE = new URLSearchParams(location.search).get('h') || '@TRATADOCERO';
+document.getElementById('wm').textContent = HANDLE;
+
+/* ================= Tregua de Navidad · Ucrania (noche de invierno, low-poly) ================= */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>0.5-0.5*Math.cos(Math.PI*clamp(x));
+const eout=x=>Math.sin(Math.PI/2*clamp(x));
+const mix=(a,b,x)=>a+(b-a)*x;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const rnd=(i)=>{ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); };
+
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.2;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x1b2a4a,40,190);
+const cam=new THREE.PerspectiveCamera(50,1080/1920,0.1,1200);
+const hemi=new THREE.HemisphereLight(0x9fb8ff,0x1a2238,1.05); scene.add(hemi);
+const moon=new THREE.DirectionalLight(0xbcd0ff,1.6); moon.castShadow=true; moon.shadow.mapSize.set(2048,2048);
+Object.assign(moon.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:200}); moon.shadow.bias=-0.0008; scene.add(moon); scene.add(moon.target);
+const MOONDIR=V(0.45,0.6,0.66).normalize();
+const skyU={top:{value:new THREE.Color(0x070d22)},mid:{value:new THREE.Color(0x1c2c55)},bot:{value:new THREE.Color(0x3a4f7f)}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+  vertexShader:`varying vec3 vd; void main(){ vd=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform vec3 top,mid,bot; varying vec3 vd; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+   void main(){ float y=vd.y; vec3 c= y>0.1? mix(mid,top,smoothstep(0.1,0.6,y)) : mix(bot,mid,smoothstep(-0.05,0.1,y));
+     vec2 g=floor(vd.xz/max(0.2,vd.y+0.3)*260.0); float s=step(0.9975,h(g))*smoothstep(0.15,0.5,y); c+=vec3(s);
+     gl_FragColor=vec4(c,1.0); }`}));
+scene.add(sky);
+const moonDisc=new THREE.Mesh(new THREE.CircleGeometry(16,32),new THREE.MeshBasicMaterial({color:0xf4f1e0,fog:false})); scene.add(moonDisc);
+
+const M=(color,o={})=>new THREE.MeshStandardMaterial(Object.assign({color,roughness:0.75,metalness:0.05,flatShading:true},o));
+const shadowAll=o=>{ o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }); return o; };
+const box=(w,h,d,m,x=0,y=0,z=0)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); b.position.set(x,y,z); return b; };
+const cyl=(r1,r2,h,m,x=0,y=0,z=0,seg=10)=>{ const c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m); c.position.set(x,y,z); return c; };
+const snowM=M(0xe9f0ff,{roughness:0.95}), earth=M(0x5a4a3c), wood=M(0x6b4a2f), metal=M(0x55604d,{roughness:0.5,metalness:0.3}), dark=M(0x1a1d22);
+const glow=(c)=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});
+
+function flagTex(kind){ const cv=document.createElement('canvas'); cv.width=190; cv.height=100; const g=cv.getContext('2d');
+  if(kind==='us'){ for(let i=0;i<13;i++){ g.fillStyle=i%2?'#fff':'#b22234'; g.fillRect(0,i*100/13,190,100/13+1); } g.fillStyle='#3c3b6e'; g.fillRect(0,0,76,54); g.fillStyle='#fff'; for(let r=0;r<5;r++) for(let c=0;c<6;c++) g.fillRect(6+c*12,5+r*10,3,3); }
+  else if(kind==='ru'){ ['#ffffff','#0039a6','#d52b1e'].forEach((c,i)=>{ g.fillStyle=c; g.fillRect(0,i*33.4,190,34); }); }
+  else if(kind==='ua'){ g.fillStyle='#0057b7'; g.fillRect(0,0,190,50); g.fillStyle='#ffd700'; g.fillRect(0,50,190,50); }
+  else { g.fillStyle='#4b92db'; g.fillRect(0,0,190,100); g.strokeStyle='#fff'; g.lineWidth=5; g.beginPath(); g.arc(95,50,26,0,7); g.stroke(); g.beginPath(); g.moveTo(69,50); g.lineTo(121,50); g.moveTo(95,24); g.lineTo(95,76); g.stroke(); }
+  const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t; }
+const flag=(kind,w=2,h=1.05)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:flagTex(kind),side:THREE.DoubleSide}));
+
+/* canvas label plane (billboard) */
+function label(txt,{size=120,color='#ffffff',bg='rgba(9,18,34,.92)',border='#3D8BFF',font='800 {s}px "Barlow Condensed"',sub=null,subColor='#9fe9ff',dots=true}={}){
+  // the box always wraps both lines with padding; text shrinks to fit, never the box edge
+  const w=1024, h=sub?400:256;
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false,fog:false});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w/h,1),mat); mesh.renderOrder=10;
+  mesh.draw=(t1=txt,s1=sub)=>{ g.clearRect(0,0,w,h); const maxW=w-150;
+    let ms=Math.round(size*1.3); g.font=font.replace('{s}',ms); while(g.measureText(t1).width>maxW && ms>40){ ms-=4; g.font=font.replace('{s}',ms); } const tw=g.measureText(t1).width;
+    let ss=Math.round(ms*0.4), sw=0; if(s1){ g.font='700 '+ss+'px "IBM Plex Mono"'; while(g.measureText(s1).width>maxW && ss>18){ ss-=2; g.font='700 '+ss+'px "IBM Plex Mono"'; } sw=g.measureText(s1).width; }
+    const padX=44, padY=26, gap=s1?14:0;
+    const bw=Math.max(tw,sw)+padX*2, bh=ms*0.92+(s1?gap+ss*1.1:0)+padY*2, x0=(w-bw)/2, y0=(h-bh)/2;
+    if(bg){ g.fillStyle=bg; g.fillRect(x0,y0,bw,bh); g.lineWidth=8; g.strokeStyle=border; g.strokeRect(x0,y0,bw,bh);
+      if(dots){ for(const [dx,dy] of [[x0,y0],[x0+bw,y0+bh]]){ g.beginPath(); g.arc(dx,dy,15,0,7); g.fillStyle='#fff'; g.fill(); g.beginPath(); g.arc(dx,dy,10,0,7); g.fillStyle=border; g.fill(); } } }
+    g.textAlign='center'; g.textBaseline='middle';
+    g.fillStyle=color; g.font=font.replace('{s}',ms); g.fillText(t1,w/2,y0+padY+ms*0.48);
+    if(s1){ g.font='700 '+ss+'px "IBM Plex Mono"'; g.fillStyle=subColor; g.fillText(s1,w/2,y0+padY+ms*0.92+gap+ss*0.55); }
+    tex.needsUpdate=true; };
+  mesh.draw(); scene.add(mesh); return mesh; }
+function bill(m,pos,frac,op){ const d=cam.position.distanceTo(pos); const wv=2*d*Math.tan(cam.fov*Math.PI/360)*cam.aspect;
+  m.position.copy(pos); m.quaternion.copy(cam.quaternion); m.scale.setScalar(Math.max(0.0001,frac*wv/m.geometry.parameters.width)); m.material.opacity=op; m.visible=op>0.005; }
+
+
+
+/* ---------- snowy front (world origin) ---------- */
+function snowTerrain(w,d,seed){ const geo=new THREE.PlaneGeometry(w,d,120,80); geo.rotateX(-Math.PI/2); const p=geo.attributes.position; const cols=[];
+  for(let i=0;i<p.count;i++){ const x=p.getX(i), z=p.getZ(i); let h=Math.sin(x*0.04+seed)*2.2+Math.sin(z*0.05+x*0.03)*1.6+Math.sin(x*0.17+z*0.13)*0.4;
+    const trench=(zz)=>Math.exp(-Math.pow((z-zz-Math.sin(x*0.12)*1.5)/1.1,2)); h-=1.6*trench(14)+1.6*trench(-14);
+    for(let k=0;k<9;k++){ const cx=(rnd(k)-0.5)*60, cz=(rnd(k+20)-0.5)*16; const r=Math.hypot(x-cx,z-cz); h-=1.1*Math.exp(-r*r/3); }
+    p.setY(i,h); const isMud=h<-0.9; const c=new THREE.Color(isMud?0x6b5a48:0xe6eeff); cols.push(c.r,c.g,c.b); }
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3)); geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:0.95})); m.receiveShadow=true; return m; }
+const front=new THREE.Group(); scene.add(front);
+front.add(snowTerrain(260,200,1.3));
+// pines
+for(let i=0;i<70;i++){ const x=(rnd(i)-0.5)*220, z=-30-rnd(i+5)*70; if(Math.abs(x)<8&&z>-40) continue; const t=new THREE.Group(); const s=0.7+rnd(i+9)*0.9;
+  for(let k=0;k<3;k++){ const c=new THREE.Mesh(new THREE.ConeGeometry(1.6-k*0.4,1.8,7),M(0x2f5a45)); c.position.y=1.4+k*1.0; t.add(c); const sn=new THREE.Mesh(new THREE.ConeGeometry(1.0-k*0.25,0.6,7),snowM); sn.position.y=2.1+k*1.0; t.add(sn); }
+  t.add(cyl(0.2,0.25,1,wood,0,0.5,0,6)); t.scale.setScalar(s); t.position.set(x,1.5,z); front.add(shadowAll(t)); }
+for(let i=0;i<50;i++){ const x=(rnd(i+40)-0.5)*220, z=30+rnd(i+45)*60; const t=new THREE.Group();
+  for(let k=0;k<3;k++){ const c=new THREE.Mesh(new THREE.ConeGeometry(1.6-k*0.4,1.8,7),M(0x2f5a45)); c.position.y=1.4+k*1.0; t.add(c); const sn=new THREE.Mesh(new THREE.ConeGeometry(1.0-k*0.25,0.6,7),snowM); sn.position.y=2.1+k*1.0; t.add(sn); }
+  t.position.set(x,1.5,z); t.scale.setScalar(0.8+rnd(i)*0.6); front.add(shadowAll(t)); }
+// sandbags along trenches
+for(const zz of [14,-14]) for(let i=0;i<46;i++){ const x=-46+i*2; const b=box(1.8,0.6,0.9,M(0x8a7a5a),x,0.4+Math.sin(x*0.04+1.3)*2.2*0+0.2,zz-Math.sin(x*0.12)*1.5+(zz>0?-1.6:1.6)); b.rotation.y=Math.sin(i)*0.1; front.add(shadowAll(b)); }
+function howitzer(){ const g=new THREE.Group(); g.add(box(2.8,0.35,1.8,metal,0,0.6,0)); for(const z of [-1,1]){ const w=cyl(0.6,0.6,0.3,dark,0.2,0.6,z,12); w.rotation.x=Math.PI/2; g.add(w); }
+  const shield=box(0.12,1.2,2.0,metal,0.6,1.2,0); g.add(shield); const barrel=new THREE.Group(); const b=cyl(0.13,0.16,4.8,metal,0,2.4,0,10); barrel.add(b); barrel.position.set(0.4,1.1,0); barrel.rotation.z=-1.05; g.add(barrel);
+  for(const z of [-0.7,0.7]){ const tr=box(3.6,0.18,0.2,metal,-2.0,0.45,z); tr.rotation.y=z>0?-0.2:0.2; g.add(tr); }
+  const flash=new THREE.Mesh(new THREE.SphereGeometry(0.9,10,8),glow(0xffc65a)); flash.position.set(0.4+Math.sin(1.05)*4.9,1.1+Math.cos(1.05)*4.9,0); flash.visible=false; g.add(flash);
+  g.userData={flash,barrel}; return shadowAll(g); }
+const gunUA=howitzer(); gunUA.position.set(-2,0.9,19); gunUA.rotation.y=Math.PI/2; front.add(gunUA);
+const gunRU=howitzer(); gunRU.position.set(4,0.9,-19); gunRU.rotation.y=-Math.PI/2; front.add(gunRU);
+const fUA=flag('ua',1.6,0.85); fUA.position.set(-5,3.6,20); front.add(fUA); front.add(cyl(0.05,0.05,3.4,dark,-5.8,1.9,20));
+const fRU=flag('ru',1.6,0.85); fRU.position.set(7,3.6,-20); front.add(fRU); front.add(cyl(0.05,0.05,3.4,dark,6.2,1.9,-20));
+const smoke=[0,1,2,3,4,5].map(i=>{ const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x9aa3b0,transparent:true,opacity:0.6,flatShading:true,depthWrite:false})); front.add(m); return m; });
+const fires=[0,1,2].map(i=>{ const g=new THREE.Group(); const f=new THREE.Mesh(new THREE.ConeGeometry(0.9,2.4,6),glow(0xff7a2a)); f.position.y=1.2; g.add(f); const f2=new THREE.Mesh(new THREE.ConeGeometry(0.5,1.6,6),glow(0xffd36a)); f2.position.y=0.9; g.add(f2);
+  const l=new THREE.PointLight(0xff8a3a,0,22,1.6); l.position.y=2; g.add(l); g.userData.l=l; g.position.set(-14+i*13,0,-4+i*3); front.add(g); return g; });
+
+/* snow particles (follow camera) */
+const SN=1800; const snowGeo=new THREE.BufferGeometry(); const sp=new Float32Array(SN*3); for(let i=0;i<SN;i++){ sp[i*3]=(rnd(i)-0.5)*60; sp[i*3+1]=rnd(i+3)*30; sp[i*3+2]=(rnd(i+7)-0.5)*60; }
+snowGeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:0.16,transparent:true,opacity:0.9,depthWrite:false})); scene.add(snow);
+const SB=sp.slice();
+function snowAt(t,c){ const a=snowGeo.attributes.position.array; for(let i=0;i<SN;i++){ let y=SB[i*3+1]-t*1.6; y=((y%30)+30)%30; a[i*3]=c.x+SB[i*3]+Math.sin(t*0.7+i)*0.6; a[i*3+1]=c.y-12+y; a[i*3+2]=c.z+SB[i*3+2]; } snowGeo.attributes.position.needsUpdate=true; }
+
+/* ---------- Kyiv skyline (x=-400) ---------- */
+const KV=V(-400,0,0); const kyiv=new THREE.Group(); kyiv.position.copy(KV); scene.add(kyiv);
+kyiv.add((()=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(400,300),snowM); m.rotation.x=-Math.PI/2; m.receiveShadow=true; return m; })());
+const windows=[]; const winMat=glow(0xffd38a), winOff=M(0x22283a);
+for(let i=0;i<70;i++){ const w=3+rnd(i)*4, h=6+rnd(i+1)*18, d=3+rnd(i+2)*4; const x=-70+(i%14)*10+rnd(i+3)*3, z=-20-Math.floor(i/14)*12-rnd(i+4)*4;
+  const b=box(w,h,d,M([0xb8bfcc,0x9aa4b5,0xcfc6b8,0x8c96a8][i%4]),x,h/2,z); kyiv.add(shadowAll(b));
+  const roof=box(w+0.2,0.4,d+0.2,snowM,x,h+0.2,z); kyiv.add(roof);
+  for(let r=0;r<Math.floor(h/3);r++) for(let c=0;c<2;c++){ const wm=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.9),winMat); wm.position.set(x-w/4+c*w/2,1.8+r*3,z+d/2+0.02); kyiv.add(wm); windows.push(wm); } }
+// golden domes (cathedral)
+const cath=new THREE.Group(); cath.add(box(14,8,10,M(0xf1ece0),0,4,0));
+for(const [dx,dz,s] of [[0,0,1.4],[-4.5,-2.5,0.9],[4.5,-2.5,0.9],[-4.5,2.5,0.9],[4.5,2.5,0.9]]){ const dr=cyl(1.4*s,1.4*s,2.4*s,M(0xf1ece0),dx,8+1.2*s,dz,12); cath.add(dr);
+  const dm=new THREE.Mesh(new THREE.SphereGeometry(1.7*s,12,8),M(0xffc94a,{metalness:0.8,roughness:0.25})); dm.scale.y=1.2; dm.position.set(dx,8+2.4*s+1.0*s,dz); cath.add(dm);
+  const sp2=new THREE.Mesh(new THREE.ConeGeometry(0.5*s,1.6*s,8),M(0xffc94a,{metalness:0.8,roughness:0.25})); sp2.position.set(dx,8+2.4*s+2.9*s,dz); cath.add(sp2); }
+cath.position.set(8,0,-8); kyiv.add(shadowAll(cath));
+const xtree=new THREE.Group(); for(let k=0;k<4;k++){ const c=new THREE.Mesh(new THREE.ConeGeometry(4-k*0.8,3.2,10),M(0x1f5a3c)); c.position.y=2.2+k*2.2; xtree.add(c); }
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(0.8,0),glow(0xffe08a)); star.position.y=11.6; xtree.add(star);
+const bulbs=[]; for(let i=0;i<40;i++){ const a=i*2.4, y=1.2+(i/40)*9, r=(4.2-y*0.38); const b=new THREE.Mesh(new THREE.SphereGeometry(0.22,6,4),glow([0xff4040,0xffd040,0x40a0ff,0xffffff][i%4])); b.position.set(Math.cos(a)*r,y,Math.sin(a)*r); xtree.add(b); bulbs.push(b); }
+xtree.position.set(-14,0,4); kyiv.add(shadowAll(xtree));
+const missiles=[0,1,2,3,4,5,6].map(i=>{ const g=new THREE.Group(); const b=cyl(0.25,0.25,3,M(0xcfd3d8),0,0,0,8); b.rotation.z=Math.PI/2; g.add(b);
+  const nose=new THREE.Mesh(new THREE.ConeGeometry(0.25,0.8,8),M(0xb03030)); nose.rotation.z=-Math.PI/2; nose.position.x=1.9; g.add(nose);
+  const fl=new THREE.Mesh(new THREE.ConeGeometry(0.3,1.6,8),glow(0xffb347)); fl.rotation.z=Math.PI/2; fl.position.x=-2.2; g.add(fl);
+  const trail=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.45,22,8,1,true),new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.35,depthWrite:false,toneMapped:false})); trail.rotation.z=Math.PI/2; trail.position.x=-13; g.add(trail);
+  scene.add(g); return g; });
+const drones=[]; for(let i=0;i<40;i++){ const s=new THREE.Shape(); s.moveTo(0.9,0); s.lineTo(-0.6,0.7); s.lineTo(-0.35,0); s.lineTo(-0.6,-0.7); s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:0.12,bevelEnabled:false}); g.rotateX(-Math.PI/2); const m=new THREE.Mesh(g,M(0x3a3f47)); scene.add(m); drones.push(m); }
+const blasts=[0,1,2,3].map(i=>{ const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,toneMapped:false,depthWrite:false})); scene.add(m); return m; });
+
+/* ---------- studio (x=+600) ---------- */
+const STU=V(600,0,0);
+const stuU={top:{value:new THREE.Color(0x0a1230)},bot:{value:new THREE.Color(0x243866)}};
+const stu=new THREE.Mesh(new THREE.SphereGeometry(80,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:stuU,
+  vertexShader:`varying vec3 vd; void main(){ vd=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform vec3 top,bot; varying vec3 vd; void main(){ gl_FragColor=vec4(mix(bot,top,smoothstep(-0.3,0.6,vd.y)),1.0); }`}));
+stu.position.copy(STU); scene.add(stu);
+const grid=new THREE.GridHelper(160,80,0x3D8BFF,0x23407a); grid.position.copy(STU); grid.material.transparent=true; grid.material.opacity=0.35; scene.add(grid);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(80,48),new THREE.MeshStandardMaterial({color:0x101a33,roughness:0.6})); floor.rotation.x=-Math.PI/2; floor.position.copy(STU).add(V(0,-0.03,0)); floor.receiveShadow=true; scene.add(floor);
+const stuLight=new THREE.PointLight(0xffe6c8,0,70,1.3); scene.add(stuLight);
+
+// A) countdown clock
+const CLK=STU.clone();
+const clkCv=document.createElement('canvas'); clkCv.width=1024; clkCv.height=400; const clkG=clkCv.getContext('2d'); const clkTx=new THREE.CanvasTexture(clkCv); clkTx.colorSpace=THREE.SRGBColorSpace;
+const clock=new THREE.Group(); clock.position.copy(CLK); scene.add(clock);
+{ clock.add(box(12.6,5.4,1.4,M(0x1b2236,{metalness:0.4,roughness:0.4}),0,4.5,0)); const face=new THREE.Mesh(new THREE.PlaneGeometry(11.6,4.5),new THREE.MeshBasicMaterial({map:clkTx,toneMapped:false})); face.position.set(0,4.5,0.71); clock.add(face);
+  for(const x of [-4.5,4.5]) clock.add(box(0.5,1.8,0.5,M(0x2a3350),x,0.9,0)); shadowAll(clock); }
+let clkKey=''; function drawClock(sec){ const h=Math.floor(sec/3600), m=Math.floor(sec/60)%60, s=Math.floor(sec)%60; const txt=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':'); if(txt===clkKey) return; clkKey=txt;
+  const g=clkG; g.fillStyle='#050913'; g.fillRect(0,0,1024,400); g.font='800 250px "Barlow Condensed"'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(59,213,255,.08)'; g.fillText('88:88:88',512,210); g.shadowColor='#3BD5FF'; g.shadowBlur=30; g.fillStyle='#8fe8ff'; g.fillText(txt,512,210); g.shadowBlur=0; clkTx.needsUpdate=true; }
+// B) phones
+const PH=STU.clone().add(V(40,0,0));
+function phone(col){ const g=new THREE.Group(); const m=M(col,{roughness:0.35,metalness:0.1}); g.add(box(2.6,1.0,2.2,m,0,0.5,0));
+  const top=box(2.0,0.6,1.6,m,0,1.2,0); top.rotation.x=-0.25; g.add(top); const dial=cyl(0.62,0.62,0.12,M(0xeeeeee),0,1.55,0.15,20); dial.rotation.x=0.25+Math.PI*0; g.add(dial);
+  const hs=new THREE.Group(); hs.add(box(2.9,0.32,0.5,m,0,0,0)); for(const x of [-1.3,1.3]) hs.add(box(0.6,0.5,0.75,m,x,-0.15,0)); hs.position.set(0,1.9,-0.4); g.add(hs); g.userData.hs=hs; return shadowAll(g); }
+const phUS=phone(0x2b4fa8), phRU=phone(0xb8322b), phUA=phone(0xe0b020);
+phUS.position.copy(PH).add(V(0,0,2)); phRU.position.copy(PH).add(V(-7,0,-3)); phUA.position.copy(PH).add(V(7,0,-3)); phRU.rotation.y=0.5; phUA.rotation.y=-0.5;
+[phUS,phRU,phUA].forEach(p=>scene.add(p));
+const pf=[['us',phUS],['ru',phRU],['ua',phUA]].map(([k,p])=>{ const f=flag(k,1.5,0.8); scene.add(f); f.position.copy(p.position).add(V(0,3.2,0)); return f; });
+function arc(a,b,h){ const c=new THREE.QuadraticBezierCurve3(a,a.clone().lerp(b,0.5).add(V(0,h,0)),b); const g=new THREE.TubeGeometry(c,40,0.09,6,false); g.setDrawRange(0,0); const m=new THREE.Mesh(g,glow(0x3BD5FF)); scene.add(m); return m; }
+const arc1=arc(phUS.position.clone().add(V(0,2.2,0)),phRU.position.clone().add(V(0,2.2,0)),4.5), arc2=arc(phUS.position.clone().add(V(0,2.2,0)),phUA.position.clone().add(V(0,2.2,0)),4.5);
+// C) Christmas tree with 3 ornaments
+const TR=STU.clone().add(V(-40,0,0));
+const tree=new THREE.Group(); tree.position.copy(TR); scene.add(tree);
+for(let k=0;k<4;k++){ const c=new THREE.Mesh(new THREE.ConeGeometry(4.4-k*0.9,3.4,10),M(0x1f6a44)); c.position.y=2.4+k*2.3; tree.add(c); } tree.add(cyl(0.5,0.6,1.4,wood,0,0.7,0,8));
+const tStar=new THREE.Mesh(new THREE.OctahedronGeometry(0.9,0),glow(0xffe08a)); tStar.position.y=12.2; tree.add(tStar); shadowAll(tree);
+const orn=[[0xd23b2f,-2.6,4.2,2.2],[0x3D8BFF,2.4,6.6,1.6],[0xf2b544,-1.2,8.9,1.4]].map(([c,x,y,z],i)=>{ const o=new THREE.Mesh(new THREE.SphereGeometry(0.75,16,12),M(c,{metalness:0.6,roughness:0.25,flatShading:false,emissive:c,emissiveIntensity:0})); o.position.set(x,y,z); tree.add(o); return o; });
+// D) negotiation table
+const NT=STU.clone().add(V(0,0,-40));
+const table=new THREE.Group(); table.position.copy(NT); scene.add(table);
+{ table.add(cyl(6,6,0.4,M(0x6b4a2f),0,2.4,0,40)); table.add(cyl(1,1.4,2.2,M(0x4a3220),0,1.1,0,12));
+  for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; const ch=new THREE.Group(); ch.add(box(1.4,0.2,1.4,M(0x2a3350),0,1.4,0)); ch.add(box(1.4,1.8,0.2,M(0x2a3350),0,2.3,0.7)); ch.add(cyl(0.12,0.12,1.4,dark,0,0.7,0,6));
+    ch.position.set(Math.cos(a)*7.4,0,Math.sin(a)*7.4); ch.rotation.y=-a+Math.PI/2*-1+Math.PI; ch.lookAt(NT.x,0,NT.z); ch.rotateY(Math.PI); table.add(ch); }
+  const fu=flag('un',2.4,1.3); fu.position.set(0,6.4,-4); table.add(fu); table.add(cyl(0.06,0.06,5,dark,-1.25,4.2,-4));
+  for(let i=0;i<5;i++){ const pa=box(1.2,0.03,1.6,M(0xf3f1ea),Math.cos(i*1.3)*3.4,2.62,Math.sin(i*1.3)*3.4); pa.rotation.y=i; table.add(pa); } shadowAll(table); }
+// E) Minsk document (two halves)
+const MK=STU.clone().add(V(0,0,40));
+function docTex(){ const cv=document.createElement('canvas'); cv.width=800; cv.height=1060; const g=cv.getContext('2d');
+  g.fillStyle='#efe9dc'; g.fillRect(0,0,800,1060); g.fillStyle='#14181e'; g.textAlign='center'; g.font='600 30px "IBM Plex Mono"'; g.fillText('MINSK · 12 FEBRERO 2015',400,110);
+  g.font='800 78px "Barlow Condensed"'; g.fillText('ACUERDO DE',400,220); g.fillText('ALTO EL FUEGO',400,300); g.fillRect(80,340,640,4);
+  g.textAlign='left'; g.font='600 30px "IBM Plex Mono"'; g.fillStyle='#55504a'; ['1. Alto el fuego inmediato','2. Retirada de armas pesadas','3. Supervisión de la OSCE'].forEach((l,i)=>g.fillText(l,90,430+i*70));
+  g.strokeStyle='#14181e'; g.lineWidth=3; for(const x of [130,470]){ g.beginPath(); g.moveTo(x,880); g.bezierCurveTo(x+40,840,x+90,920,x+200,860); g.stroke(); g.fillRect(x-10,900,240,2); }
+  const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t; }
+const mTex=docTex(); const paper=M(0xefe9dc);
+function half(side){ const tx=mTex.clone(); tx.needsUpdate=true; tx.repeat.set(0.5,1); tx.offset.set(side<0?0:0.5,0);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.02,6.4),[paper,paper,new THREE.MeshStandardMaterial({map:tx,roughness:0.9}),paper,paper,paper]); shadowAll(m); scene.add(m); return m; }
+const mL=half(-1), mR=half(1);
+const mkPed=box(9,1.6,9,M(0x1b2236),MK.x,0.8,MK.z); scene.add(shadowAll(mkPed));
+
+/* ---------- labels ---------- */
+const LB={
+  tregua: label('ALTO EL FUEGO',{size:130,sub:'48 HORAS · NAVIDAD'}),
+  eeuu:   label('MEDIACIÓN DE EE. UU.',{size:110}),
+  mis:    label('40 MISILES',{size:140,sub:'+ 200 DRONES'}),
+  dead:   label('20 MUERTOS',{size:140,border:'#E4502E',sub:'EN TODO EL PAÍS'}),
+  resp:   label('«RESPONDEREMOS»',{size:120,sub:'RUSIA Y UCRANIA'}),
+  t1:     label('24–25 DIC',{size:110}),
+  t2:     label('NOCHEVIEJA',{size:110}),
+  t3:     label('5–7 ENE',{size:110,sub:'NAVIDAD ORTODOXA'}),
+  onu:    label('ONU',{size:150,sub:'ALTO EL FUEGO REAL'}),
+  talks:  label('NEGOCIACIONES',{size:120,sub:'SIN AVANCES'}),
+  minsk:  label('MINSK 2015',{size:140,sub:'ALTO EL FUEGO'}),
+  debal:  label('DEBÁLTSEVO',{size:130,sub:'3 DÍAS DESPUÉS',border:'#E4502E'}),
+  kiev:   label('KIEV',{size:140,sub:'«NO NOS FIAMOS»'}),
+};
+
+/* ---------- captions ---------- */
+let CAPS=[]; let capKey='';
+window.setCaptions=c=>{CAPS=c;};
+function drawCaps(t){
+  const el=document.getElementById('caps');
+  const g=CAPS.find(g=>t>=g.s && t<g.e);
+  const k=g?g.s+'|'+g.w.filter(w=>t>=w.s).length:'';
+  if(k===capKey) return; capKey=k;
+  if(!g){ el.innerHTML=''; return; }
+  // consecutive keywords share one box; trailing punctuation stays outside it
+  const parts=[]; let i=0;
+  while(i<g.w.length){
+    const w=g.w[i];
+    if(!w.k){ parts.push(`<span class="${t>=w.s?'on':''}">${w.d}</span>`); i++; continue; }
+    const run=[]; while(i<g.w.length && g.w[i].k){ run.push(g.w[i]); i++; if(/[,.:;?!…»]$/.test(run[run.length-1].d)) break; }
+    let txt=run.map(r=>r.d).join(' '), tail=''; const m=txt.match(/^(.*?)([,.:;?!…»]+)$/); if(m){ txt=m[1]; tail=m[2]; }
+    const lit=t>=run[0].s;
+    parts.push(`<span class="k ${lit?'on':''}">${txt}</span>`+(tail?`<span class="${lit?'on':''}">${tail}</span>`:''));
+  }
+  el.innerHTML='<div>'+parts.join(' ')+'</div>';
+}
+
+
+
+
+/* ---------- beats ---------- */
+const B=CFG.B;
+const ORDER=['hook','clock','call','strikes','warn','next','onu','minsk','debal','kiev'];
+const beatOf=t=>{ let k='hook'; for(const n of ORDER) if(t>=B[n]) k=n; return k; };
+const SA=(y,D=20)=>{ const dir=cam.getWorldDirection(V(0,0,0)); const up=V(0,1,0).applyQuaternion(cam.quaternion); return cam.position.clone().add(dir.multiplyScalar(D)).add(up.multiplyScalar(y*D*Math.tan(cam.fov*Math.PI/360))); };
+
+window.renderAt=function(t){
+  const bt=beatOf(t);
+  const studio=['clock','call','next','onu','minsk'].includes(bt) || (bt==='debal' && t<B.debalCut);
+  const inKyiv=bt==='strikes'||bt==='kiev';
+  stu.visible=grid.visible=floor.visible=studio; sky.visible=moonDisc.visible=!studio; front.visible=!studio&&!inKyiv; kyiv.visible=inKyiv;
+  stuLight.intensity=studio?2.6:0; scene.fog.near=studio?400:40; scene.fog.far=studio?900:190;
+  clock.visible=bt==='clock'; [phUS,phRU,phUA,arc1,arc2,...pf].forEach(o=>o.visible=bt==='call'); tree.visible=bt==='next'; table.visible=bt==='onu';
+  mL.visible=mR.visible=mkPed.visible=(bt==='minsk'||(bt==='debal'&&t<B.debalCut));
+  missiles.forEach(m=>m.visible=false); drones.forEach(d=>d.visible=false); blasts.forEach(b=>b.visible=false);
+  for(const k in LB) LB[k].visible=false;
+  const pop=(st,d=0.3)=>eout(lin(t,st,st+d));
+
+  // front: cannon fire in hook then silence; warn: barrels lowered toward each other
+  const fire=(g,st)=>{ const k=t-st; g.userData.flash.visible=k>=0&&k<0.12; g.position.x+=0; return k; };
+  fire(gunUA,B.hook+0.15); fire(gunRU,B.hook+0.75);
+  smoke.forEach((s,i)=>{ const st=i<3?B.hook+0.15:B.hook+0.75; const src=i<3?gunUA:gunRU; const k=t-st; const on=bt==='hook'&&k>0; s.visible=on; if(!on) return;
+    const tip=src.userData.flash.getWorldPosition(V(0,0,0)); s.position.copy(tip).add(V((i%3-1)*0.8+k*0.6,k*1.2+(i%3)*0.4,(i%3-1)*0.5)); s.scale.setScalar(0.6+k*0.9); s.material.opacity=Math.max(0,0.65-k*0.18); });
+  const lowered=bt==='warn'?ease(lin(t,B.warn,B.warn+1.0)):0;
+  for(const g of [gunUA,gunRU]) g.userData.barrel.rotation.z=mix(-1.05,-1.42,lowered);
+  fires.forEach((f,i)=>{ const on=bt==='debal'; f.visible=on; f.userData.l.intensity=on?3+Math.sin(t*13+i)*0.8:0; f.scale.setScalar(on?1+Math.sin(t*9+i*2)*0.08:1); });
+
+  // clock
+  drawClock(Math.max(0,48*3600 - (t-B.clock)*3600*1.4));
+  clock.rotation.y=Math.sin(t*0.4)*0.12;
+  // phones: arcs grow, handsets lift
+  const a1=ease(lin(t,B.call+1.6,B.call+2.6)), a2=ease(lin(t,B.call+2.8,B.call+3.8));
+  arc1.geometry.setDrawRange(0,Math.floor(a1*240)); arc2.geometry.setDrawRange(0,Math.floor(a2*240));
+  phUS.userData.hs.position.y=1.9+0.6*ease(lin(t,B.call+0.4,B.call+0.9)); phRU.userData.hs.position.y=1.9+0.5*ease(lin(t,B.call+2.5,B.call+2.9)); phUA.userData.hs.position.y=1.9+0.5*ease(lin(t,B.call+3.7,B.call+4.1));
+  [phRU,phUA].forEach((p,i)=>{ const ring=(i===0? t>B.call+2.2&&t<B.call+2.6 : t>B.call+3.4&&t<B.call+3.8); p.rotation.z=ring?Math.sin(t*60)*0.04:0; });
+  // Kyiv strikes
+  if(bt==='strikes'){ const k=t-B.strikes;
+    missiles.forEach((m,i)=>{ const st=1.2+i*0.55; const x=k-st; if(x<0||x>2.2) return; m.visible=true; const s=V(-430+i*9,60,-120), e=V(-420+i*8,0,-30-i*2); const p=s.clone().lerp(e,x/2.2); m.position.copy(p); m.lookAt(e); m.rotateY(-Math.PI/2); });
+    drones.forEach((d,i)=>{ const st=2.6+i*0.06; const x=k-st; if(x<0) return; d.visible=true; d.position.set(-470+x*14+(i%8)*3, 24+Math.sin(i)*5+(i%5), -60+Math.floor(i/8)*6); d.rotation.y=0; });
+    blasts.forEach((b,i)=>{ const st=3.0+i*0.7; const x=k-st; if(x<0||x>0.9) return; b.visible=true; b.position.set(-430+i*11,4,-40-i*5); b.scale.setScalar(2+x*9); b.material.opacity=1-x/0.9; }); }
+  windows.forEach((w,i)=>{ const off = bt==='strikes' ? (t>B.strikes+3.2+(i%17)*0.12) : bt==='kiev' ? (rnd(i)>0.28) : false; w.material=off?winOff:winMat; });
+  bulbs.forEach((b,i)=>{ b.visible=Math.floor(t*3+i)%3!==0; }); star.rotation.y=t;
+  // ornaments light up
+  orn.forEach((o,i)=>{ const st=[B.next+0.4,B.next+1.9,B.next+3.5][i]; o.material.emissiveIntensity=0.9*eout(lin(t,st,st+0.3)); o.scale.setScalar(1+0.35*Math.sin(Math.PI*clamp((t-st)/0.4))); });
+  tStar.rotation.y=t;
+  // Minsk doc, then tear at B.tear
+  { const tear=ease(lin(t,B.tear,B.tear+0.6)); const base=MK.clone().add(V(0,1.65,0));
+    mL.position.copy(base).add(V(-1.2-tear*1.6,tear*0.3,0)); mR.position.copy(base).add(V(1.2+tear*1.6,tear*0.6,0)); mL.rotation.set(0,-tear*0.25,tear*0.2); mR.rotation.set(0,tear*0.3,-tear*0.25); }
+
+  /* ---------- camera ---------- */
+  let p,q,fov=50,lightAt;
+  if(bt==='hook'){ const x=ease(lin(t,0,B.clock)); p=V(mix(-9,4,x),mix(2.0,5.5,x),mix(27,30,x)); q=V(mix(-2,0,x),mix(2.4,2,x),mix(16,-10,x)); fov=mix(54,48,x); lightAt=V(0,0,10); }
+  else if(bt==='clock'){ const x=ease(lin(t,B.clock,B.call)); p=CLK.clone().add(V(mix(-7,6,x),mix(3,6,x),mix(25,21,x))); q=CLK.clone().add(V(0,4.5,0)); fov=48; lightAt=CLK; }
+  else if(bt==='call'){ const x=ease(lin(t,B.call,B.strikes)); const a=mix(-0.4,0.35,x); p=PH.clone().add(V(Math.sin(a)*mix(20,16,x),mix(11,8,x),Math.cos(a)*mix(20,16,x))); q=PH.clone().add(V(0,2,-1)); fov=48; lightAt=PH; }
+  else if(bt==='strikes'){ const x=ease(lin(t,B.strikes,B.warn)); p=V(mix(-470,-455,x),mix(6,10,x),mix(24,36,x)); q=V(mix(-425,-420,x),mix(14,10,x),-50); fov=54; lightAt=V(-410,0,-30); }
+  else if(bt==='warn'){ const x=ease(lin(t,B.warn,B.next)); p=V(mix(-3,9,x),mix(3.5,4.5,x),mix(-7,-9,x)); q=V(4,2.6,-19); fov=52; lightAt=V(0,0,0); }
+  else if(bt==='next'){ const x=ease(lin(t,B.next,B.onu)); const a=mix(-0.25,0.25,x); p=TR.clone().add(V(Math.sin(a)*15,mix(5,8,x),Math.cos(a)*15)); q=TR.clone().add(V(0,mix(4.5,7.5,x),0)); fov=50; lightAt=TR; }
+  else if(bt==='onu'){ const x=ease(lin(t,B.onu,B.minsk)); const a=mix(0.6,-0.4,x); p=NT.clone().add(V(Math.sin(a)*mix(17,13,x),mix(12,8,x),Math.cos(a)*mix(17,13,x))); q=NT.clone().add(V(0,3,0)); fov=48; lightAt=NT; }
+  else if(bt==='minsk'||(bt==='debal'&&t<B.debalCut)){ const x=ease(lin(t,B.minsk,B.debalCut)); p=MK.clone().add(V(mix(0,1,x),mix(12,9.5,x),mix(4,6,x))); q=MK.clone().add(V(0,1.6,0)); fov=46; lightAt=MK; }
+  else if(bt==='debal'){ const x=ease(lin(t,B.debalCut,B.kiev)); p=V(mix(-10,6,x),mix(7,5,x),mix(18,12,x)); q=V(0,1,-4); fov=52; lightAt=V(0,0,-4); }
+  else { const x=ease(lin(t,B.kiev,B.kiev+5)); p=V(mix(-418,-422,x),mix(5,12,x),mix(26,44,x)); q=V(-405,mix(6,9,x),-10); fov=52; lightAt=V(-405,0,-10); }
+  p.add(V(Math.sin(t*0.9)*0.1,Math.sin(t*1.3)*0.08,0)); cam.position.copy(p); cam.lookAt(q); cam.fov=fov; cam.updateProjectionMatrix();
+  moon.target.position.copy(lightAt); moon.position.copy(lightAt).add(MOONDIR.clone().multiplyScalar(90)); stuLight.position.copy(lightAt).add(V(-8,16,14));
+  moonDisc.position.copy(cam.position).add(V(-260,240,-520)); moonDisc.lookAt(cam.position);
+  snow.visible=!studio; if(!studio) snowAt(t,cam.position);
+
+  /* ---------- labels ---------- */
+  if(bt==='hook') bill(LB.tregua,SA(0.3),0.9*pop(2.6),pop(2.6,0.2));
+  if(bt==='call') bill(LB.eeuu,SA(0.36),0.9*pop(B.call+0.4),pop(B.call+0.4,0.2));
+  if(bt==='strikes'){ if(t<B.dead) bill(LB.mis,SA(0.3),0.85*pop(B.strikes+1.6),pop(B.strikes+1.6,0.2)); else bill(LB.dead,SA(0.3),0.85*pop(B.dead),pop(B.dead,0.2)); }
+  if(bt==='warn') bill(LB.resp,SA(0.3),0.9*pop(B.warn+1.6),pop(B.warn+1.6,0.2));
+  if(bt==='next'){ const l=t<B.next+1.9?LB.t1:t<B.next+3.5?LB.t2:LB.t3; bill(l,SA(0.32),0.8*pop(t<B.next+1.9?B.next+0.4:t<B.next+3.5?B.next+1.9:B.next+3.5),1); }
+  if(bt==='onu'){ if(t<B.talks) bill(LB.onu,SA(0.32),0.8*pop(B.onu+0.3),1); else bill(LB.talks,SA(0.32),0.9*pop(B.talks),1); }
+  if(bt==='minsk'||(bt==='debal'&&t<B.debalCut)) bill(LB.minsk,SA(0.42),0.85*pop(B.minsk+1.0),pop(B.minsk+1.0,0.2));
+  if(bt==='debal'&&t>=B.debalCut) bill(LB.debal,SA(0.3),0.85*pop(B.debalCut+0.2),1);
+  if(bt==='kiev') bill(LB.kiev,SA(0.3),0.8*pop(B.kiev+0.4),pop(B.kiev+0.4,0.2));
+
+  const endK=ease(lin(t,B.end+0.3,B.end+1.0)); const fade=t>=B.end? ease(lin(t,B.end,B.end+0.45)) : 0;
+  document.getElementById('fade').style.opacity=fade.toFixed(3);
+  document.getElementById('end').style.opacity=endK.toFixed(3);
+  document.getElementById('vig').style.opacity=(1-endK).toFixed(3);
+  renderer.render(scene,cam);
+  drawCaps(t);
+};
+window.READY=true;
+</script>
+</body>
+</html>
