@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tratado Cero · ¿Por qué las treguas siempre fallan?</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#070A10; }
+  canvas#gl { position:absolute; inset:0; width:1920px; height:1080px; display:block; }
+  #fade { position:absolute; inset:0; background:#070A10; opacity:0; }
+  #vig { position:absolute; left:0; right:0; bottom:0; height:300px; background:linear-gradient(180deg,rgba(7,10,16,0) 0%,rgba(7,10,16,.55) 55%,rgba(7,10,16,.7) 100%); }
+  #caps { position:absolute; left:220px; right:220px; bottom:64px; height:150px; display:flex; align-items:center; justify-content:center; text-align:center;
+          font:800 60px/1.1 'Barlow', sans-serif; color:#fff; letter-spacing:-.005em;
+          text-shadow:0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+  #caps span { opacity:.38; }
+  #caps span.on { opacity:1; }
+  #caps span.k { position:relative; display:inline-block; padding:2px 14px 4px; margin:0 -10px; border:4px solid transparent; border-radius:3px; line-height:1.02; }
+  #caps span.k.on { margin:0 4px; color:#fff; background:rgba(9,18,34,.92); border-color:#3D8BFF; text-shadow:none; box-shadow:0 6px 22px rgba(0,0,0,.55); }
+  #caps span.k.on::before, #caps span.k.on::after { content:''; position:absolute; width:14px; height:14px; border-radius:50%; background:#3D8BFF; border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.6); }
+  #caps span.k.on::before { left:-12px; top:-12px; }
+  #caps span.k.on::after { right:-12px; bottom:-12px; }
+  #wm { position:absolute; right:48px; top:40px; font:700 30px/1 'Barlow Condensed', sans-serif; letter-spacing:.14em; color:rgba(242,239,232,.8); text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  #card { position:absolute; left:160px; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; opacity:0; }
+  #card .n { font:700 34px/1 'IBM Plex Mono', monospace; color:#3D8BFF; letter-spacing:.2em; }
+  #card .bar { width:140px; height:8px; background:#3D8BFF; margin:28px 0 30px; position:relative; }
+  #card .bar::after { content:''; position:absolute; right:-14px; top:-7px; width:16px; height:16px; border-radius:50%; background:#3D8BFF; border:3px solid #fff; }
+  #card .t { font:800 104px/1.02 'Barlow', sans-serif; color:#fff; max-width:1400px; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; gap:30px; }
+  #end img { width:640px; }
+  #end .s { font:700 40px/1 'Barlow Condensed'; letter-spacing:.16em; color:#9fc4ff; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<div id="vig"></div>
+<div id="fade"></div>
+<div id="card"><div class="n"></div><div class="bar"></div><div class="t"></div></div>
+<div id="end"><img src="logo.svg" alt="Tratado Cero"><div class="s">SUSCRÍBETE · @TRATADOCEROYT</div></div>
+<div id="caps"></div>
+<div id="wm">@TRATADOCERO</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
