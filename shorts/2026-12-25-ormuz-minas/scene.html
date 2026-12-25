@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tratado Cero · Ormuz · minas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#070A10; }
+  canvas#gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+  #fade { position:absolute; inset:0; background:#070A10; opacity:0; }
+  #vig { position:absolute; left:0; right:0; top:120px; height:420px; background:linear-gradient(180deg,rgba(7,10,16,0) 0%,rgba(7,10,16,.62) 28%,rgba(7,10,16,.62) 62%,rgba(7,10,16,0) 100%); }
+  #caps { position:absolute; left:60px; right:60px; top:230px; height:170px; display:flex; align-items:center; justify-content:center; text-align:center;
+          font:800 70px/1.08 'Barlow', sans-serif; color:#fff; letter-spacing:-.005em;
+          text-shadow:0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+  #caps span { opacity:.38; }
+  #caps span.on { opacity:1; }
+  #caps span.k { position:relative; display:inline-block; padding:2px 16px 4px; margin:0 -12px; border:4px solid transparent; border-radius:3px; line-height:1.02; }
+  #caps span.k.on { margin:0 4px; color:#fff; background:rgba(9,18,34,.92); border-color:#3D8BFF; text-shadow:none; box-shadow:0 6px 22px rgba(0,0,0,.55); }
+  #caps span.k.on::before, #caps span.k.on::after { content:''; position:absolute; width:16px; height:16px; border-radius:50%; background:#3D8BFF; border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.6); }
+  #caps span.k.on::before { left:-13px; top:-13px; }
+  #caps span.k.on::after { right:-13px; bottom:-13px; }
+  #wm { position:absolute; left:0; right:0; top:1468px; text-align:center; font:700 34px/1 'Barlow Condensed', sans-serif; letter-spacing:.14em;
+        color:rgba(242,239,232,.82); text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  #end img { width:600px; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="fade"></div>
+<div id="vig"></div>
+<div id="end"><img src="logo.svg" alt="Tratado Cero, geopolítica en mapas"></div>
+<div id="caps"></div>
+<div id="wm"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+await document.fonts.load('800 70px Barlow'); await document.fonts.load('700 40px "Barlow Condensed"'); await document.fonts.load('800 40px "Barlow Condensed"');
+await document.fonts.load('600 40px "IBM Plex Mono"'); await document.fonts.load('500 40px "IBM Plex Mono"');
+const CFG = await (await fetch('timeline.json')).json();   // beat times + result text (set from the voice)
+const T = CFG.T;
+
+const HANDLE = new URLSearchParams(location.search).get('h') || '@TRATADOCERO';
+document.getElementById('wm').textContent = HANDLE;
+
+/* ================= Ormuz · minas (atardecer naranja, low-poly) ================= */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>0.5-0.5*Math.cos(Math.PI*clamp(x));
+const eout=x=>Math.sin(Math.PI/2*clamp(x));
+const mix=(a,b,x)=>a+(b-a)*x;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const rnd=(i)=>{ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); };
+
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0xe9905a,80,420);
+const cam=new THREE.PerspectiveCamera(50,1080/1920,0.1,1500);
+const hemi=new THREE.HemisphereLight(0xffd2a8,0x3a2a4a,1.1); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffc48a,2.2); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:260}); sun.shadow.bias=-0.0006; scene.add(sun); scene.add(sun.target);
+const SUNDIR=V(0.35,0.35,0.87).normalize();
+const skyU={top:{value:new THREE.Color(0x3b3a78)},mid:{value:new THREE.Color(0xf08a4b)},bot:{value:new THREE.Color(0xffc27a)}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+  vertexShader:`varying vec3 vd; void main(){ vd=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform vec3 top,mid,bot; varying vec3 vd; void main(){ float y=vd.y; vec3 c= y>0.06? mix(mid,top,smoothstep(0.06,0.55,y)) : mix(bot,mid,smoothstep(-0.05,0.06,y)); gl_FragColor=vec4(c,1.0); }`}));
+scene.add(sky);
+const sunDisc=new THREE.Mesh(new THREE.CircleGeometry(34,40),new THREE.MeshBasicMaterial({color:0xfff0c0,fog:false,toneMapped:false})); scene.add(sunDisc);
+
+const M=(color,o={})=>new THREE.MeshStandardMaterial(Object.assign({color,roughness:0.7,metalness:0.05,flatShading:true},o));
+const shadowAll=o=>{ o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }); return o; };
+const box=(w,h,d,m,x=0,y=0,z=0)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); b.position.set(x,y,z); return b; };
+const cyl=(r1,r2,h,m,x=0,y=0,z=0,seg=10)=>{ const c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m); c.position.set(x,y,z); return c; };
+const glow=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c,toneMapped:false},o));
+const dark=M(0x1d1f26);
+
+function flagTex(kind){ const cv=document.createElement('canvas'); cv.width=190; cv.height=100; const g=cv.getContext('2d');
+  if(kind==='us'){ for(let i=0;i<13;i++){ g.fillStyle=i%2?'#fff':'#b22234'; g.fillRect(0,i*100/13,190,100/13+1); } g.fillStyle='#3c3b6e'; g.fillRect(0,0,76,54); }
+  else if(kind==='ir'){ ['#239f40','#ffffff','#da0000'].forEach((c,i)=>{ g.fillStyle=c; g.fillRect(0,i*33.4,190,34); }); g.fillStyle='#da0000'; g.beginPath(); g.arc(95,50,9,0,7); g.fill(); }
+  else if(kind==='in'){ ['#ff9933','#ffffff','#138808'].forEach((c,i)=>{ g.fillStyle=c; g.fillRect(0,i*33.4,190,34); }); g.strokeStyle='#000080'; g.lineWidth=3; g.beginPath(); g.arc(95,50,12,0,7); g.stroke(); }
+  const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t; }
+const flag=(kind,w=2,h=1.05)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:flagTex(kind),side:THREE.DoubleSide}));
+
+/* canvas label plane (billboard) */
+function label(txt,{size=120,color='#ffffff',bg='rgba(9,18,34,.92)',border='#3D8BFF',font='800 {s}px "Barlow Condensed"',sub=null,subColor='#9fe9ff',dots=true}={}){
+  // the box always wraps both lines with padding; text shrinks to fit, never the box edge
+  const w=1024, h=sub?400:256;
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false,fog:false});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w/h,1),mat); mesh.renderOrder=10;
+  mesh.draw=(t1=txt,s1=sub)=>{ g.clearRect(0,0,w,h); const maxW=w-150;
+    let ms=Math.round(size*1.3); g.font=font.replace('{s}',ms); while(g.measureText(t1).width>maxW && ms>40){ ms-=4; g.font=font.replace('{s}',ms); } const tw=g.measureText(t1).width;
+    let ss=Math.round(ms*0.4), sw=0; if(s1){ g.font='700 '+ss+'px "IBM Plex Mono"'; while(g.measureText(s1).width>maxW && ss>18){ ss-=2; g.font='700 '+ss+'px "IBM Plex Mono"'; } sw=g.measureText(s1).width; }
+    const padX=44, padY=26, gap=s1?14:0;
+    const bw=Math.max(tw,sw)+padX*2, bh=ms*0.92+(s1?gap+ss*1.1:0)+padY*2, x0=(w-bw)/2, y0=(h-bh)/2;
+    if(bg){ g.fillStyle=bg; g.fillRect(x0,y0,bw,bh); g.lineWidth=8; g.strokeStyle=border; g.strokeRect(x0,y0,bw,bh);
+      if(dots){ for(const [dx,dy] of [[x0,y0],[x0+bw,y0+bh]]){ g.beginPath(); g.arc(dx,dy,15,0,7); g.fillStyle='#fff'; g.fill(); g.beginPath(); g.arc(dx,dy,10,0,7); g.fillStyle=border; g.fill(); } } }
+    g.textAlign='center'; g.textBaseline='middle';
+    g.fillStyle=color; g.font=font.replace('{s}',ms); g.fillText(t1,w/2,y0+padY+ms*0.48);
+    if(s1){ g.font='700 '+ss+'px "IBM Plex Mono"'; g.fillStyle=subColor; g.fillText(s1,w/2,y0+padY+ms*0.92+gap+ss*0.55); }
+    tex.needsUpdate=true; };
+  mesh.draw(); scene.add(mesh); return mesh; }
+function bill(m,pos,frac,op){ const d=cam.position.distanceTo(pos); const wv=2*d*Math.tan(cam.fov*Math.PI/360)*cam.aspect;
+  m.position.copy(pos); m.quaternion.copy(cam.quaternion); m.scale.setScalar(Math.max(0.0001,frac*wv/m.geometry.parameters.width)); m.material.opacity=op; m.visible=op>0.005; }
+
+
+
+/* ocean */
+const oceanMat=new THREE.MeshStandardMaterial({color:0x1f5f7a,roughness:0.3,metalness:0.15,flatShading:true});
+const oceanGeo=new THREE.PlaneGeometry(900,900,110,110); oceanGeo.rotateX(-Math.PI/2);
+const OB=oceanGeo.attributes.position.array.slice();
+const ocean=new THREE.Mesh(oceanGeo,oceanMat); ocean.receiveShadow=true; scene.add(ocean);
+const wH=(x,z,t)=>Math.sin(x*0.09+t*1.3)*0.25+Math.cos(z*0.11+t*1.1)*0.22+Math.sin((x+z)*0.05+t*0.7)*0.2;
+function waves(t){ const a=oceanGeo.attributes.position.array; for(let i=0;i<a.length;i+=3) a[i+1]=wH(OB[i]+ocean.position.x,OB[i+2]+ocean.position.z,t); oceanGeo.attributes.position.needsUpdate=true; oceanGeo.computeVertexNormals(); }
+
+/* Musandam mountains (north) + Oman coast */
+function mountains(seed,w,d,hgt,col){ const geo=new THREE.PlaneGeometry(w,d,60,24); geo.rotateX(-Math.PI/2); const p=geo.attributes.position; const cols=[];
+  for(let i=0;i<p.count;i++){ const x=p.getX(i), z=p.getZ(i); const edge=clamp((z+d/2)/d); let h=(Math.sin(x*0.05+seed)*0.5+0.5)*hgt*edge+Math.sin(x*0.17+z*0.2)*3*edge+Math.abs(Math.sin(x*0.031+seed*2))*hgt*0.5*edge-2;
+    p.setY(i,h); const c=new THREE.Color(col).lerp(new THREE.Color(0xf3d2a2),clamp(h/hgt*0.6)); cols.push(c.r,c.g,c.b); }
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3)); geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:0.95})); m.receiveShadow=true; return m; }
+const mtN=mountains(1.1,700,70,34,0xa0603c); mtN.position.set(0,0,-150); mtN.rotation.y=Math.PI; scene.add(mtN);
+const mtS=mountains(2.4,700,60,22,0xb8754a); mtS.position.set(0,0,170); scene.add(mtS);
+
+/* tanker */
+function tanker(hull=0x8a2a24,deck=0x2f3a3f){ const g=new THREE.Group(); const hm=M(hull), dm=M(deck);
+  const s=new THREE.Shape(); s.moveTo(-9,-1.6); s.lineTo(8,-1.6); s.lineTo(10.5,0); s.lineTo(8,1.6); s.lineTo(-9,1.6); s.closePath();
+  const hg=new THREE.ExtrudeGeometry(s,{depth:2.6,bevelEnabled:false}); hg.rotateX(Math.PI/2); hg.translate(0,1.3,0); const h=new THREE.Mesh(hg,hm); g.add(h);
+  g.add(box(18.5,0.15,3.1,dm,-0.2,1.35,0)); g.add(box(19,0.6,3.25,M(0x1b1b1b),0,-0.95,0));
+  for(let i=0;i<5;i++) g.add(cyl(0.18,0.18,0.5,M(0x9aa0a6),-5+i*2.6,1.6,0,6));
+  g.add(box(16,0.18,0.25,M(0x9aa0a6),-0.5,1.9,0));
+  const br=new THREE.Group(); br.add(box(3,3.2,3.0,M(0xf1ede4),0,1.6,0)); br.add(box(3.4,0.6,3.6,M(0xf1ede4),0,3.4,0)); br.add(box(3.2,0.35,3.4,glow(0x1b2a3a),0.2,2.6,0));
+  br.add(cyl(0.45,0.5,2.2,M(0xc23a2a),-0.6,4.6,0,10)); br.position.set(-7.4,1.4,0); g.add(br);
+  const fire=new THREE.Group(); for(let i=0;i<6;i++){ const f=new THREE.Mesh(new THREE.ConeGeometry(0.9+rnd(i)*0.6,3+rnd(i+3)*2.5,6),glow(i%2?0xffb347:0xff5a1f)); f.position.set(-2+i*1.4,2.6+rnd(i)*0.8,(rnd(i+9)-0.5)*1.4); fire.add(f); }
+  const fl=new THREE.PointLight(0xff7a2a,0,40,1.5); fl.position.set(1,5,0); fire.add(fl); fire.visible=false; fire.scale.set(0.8,0.55,0.8); g.add(fire);
+  const smoke=[]; for(let i=0;i<10;i++){ const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x2a2a2e,transparent:true,opacity:0.75,flatShading:true,depthWrite:false})); m.visible=false; g.add(m); smoke.push(m); }
+  g.userData={fire,fl,smoke}; return shadowAll(g); }
+function burn(tk,t,st){ const k=t-st; const on=k>=0; const u=tk.userData; u.fire.visible=on; u.fl.intensity=on?6+Math.sin(t*17)*1.5:0;
+  u.fire.children.forEach((f,i)=>{ if(f.isMesh) f.scale.y=1+Math.sin(t*11+i*1.7)*0.18*(on?1:0); });
+  u.smoke.forEach((s,i)=>{ s.visible=on; if(!on) return; const ph=((k*0.35+i/10)%1); s.position.set(-1+(i%3)*1.2+ph*4, 4+ph*16, (rnd(i)-0.5)*2+ph*2); s.scale.setScalar(1+ph*3.2); s.material.opacity=0.75*(1-ph); }); }
+const TK=[]; const tkPos=[[0,0,0],[-40,0,-30],[16,0,-40],[-20,0,-62],[24,0,-84],[-8,0,-104],[32,0,-124],[-30,0,-136]];
+tkPos.forEach((p,i)=>{ const t=tanker(i%3===1?0x2a4a7a:0x8a2a24); t.position.set(...p); t.rotation.y=0.3+rnd(i)*0.6; scene.add(t); TK.push(t); });
+const hero=TK[0];
+
+/* mine */
+function mine(r=1.6){ const g=new THREE.Group(); g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M(0x2b2f33,{metalness:0.5,roughness:0.45})));
+  const dirs=new THREE.IcosahedronGeometry(1,0).attributes.position; const seen=new Set();
+  for(let i=0;i<dirs.count;i++){ const d=V(dirs.getX(i),dirs.getY(i),dirs.getZ(i)).normalize(); const key=d.toArray().map(v=>v.toFixed(2)).join(); if(seen.has(key)) continue; seen.add(key);
+    const h=new THREE.Mesh(new THREE.CylinderGeometry(0.12*r,0.2*r,0.55*r,6),M(0x8a8f96,{metalness:0.6,roughness:0.3})); h.position.copy(d.clone().multiplyScalar(r*1.08)); h.quaternion.setFromUnitVectors(V(0,1,0),d); g.add(h);
+    const tip=new THREE.Mesh(new THREE.SphereGeometry(0.1*r,6,4),glow(0xff3b2a)); tip.position.copy(d.clone().multiplyScalar(r*1.38)); g.add(tip); }
+  const band=new THREE.Mesh(new THREE.TorusGeometry(r*1.01,0.07*r,6,24),M(0xd4a017)); band.rotation.x=Math.PI/2; g.add(band); return shadowAll(g); }
+const MN=[]; for(let i=0;i<16;i++){ const m=mine(i===0?2.2:1.3); m.position.set(i===0?14:(rnd(i)-0.5)*180, 0, i===0?6:-10-rnd(i+4)*120); scene.add(m); MN.push(m); }
+const bigMine=MN[0];
+const boom=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),glow(0xffa040,{transparent:true,depthWrite:false})); scene.add(boom);
+const splash=new THREE.Mesh(new THREE.ConeGeometry(2.4,9,10,1,true),new THREE.MeshStandardMaterial({color:0xeaf6ff,transparent:true,opacity:0.8,flatShading:true,side:THREE.DoubleSide})); scene.add(splash);
+
+/* zona prohibida: red ring buoys + dashed boundary */
+const zone=new THREE.Group(); scene.add(zone);
+for(let i=0;i<40;i++){ const a=i/40*Math.PI*2; const b=new THREE.Group(); b.add(cyl(0.5,0.7,1.6,M(0xe23b2a),0,0.6,0,8)); b.add(cyl(0.08,0.08,1.6,dark,0,2.0,0,6)); const l=new THREE.Mesh(new THREE.SphereGeometry(0.22,8,6),glow(0xff4a3a)); l.position.y=2.9; b.add(l);
+  b.position.set(Math.cos(a)*48,0,-40+Math.sin(a)*34); zone.add(b); }
+const ringM=glow(0xff4a3a,{transparent:true,opacity:0.0,side:THREE.DoubleSide,depthWrite:false});
+const ring=new THREE.Mesh(new THREE.RingGeometry(0.985,1,96),ringM); ring.rotation.x=-Math.PI/2; ring.scale.set(48,34,1); ring.position.set(0,0.5,-40); zone.add(ring);
+/* AIS transponder icon (on hero bridge) */
+const ais=new THREE.Group(); { const mm=glow(0x3BD5FF,{transparent:true}); ais.add(new THREE.Mesh(new THREE.SphereGeometry(0.35,10,8),mm));
+  for(let k=1;k<=3;k++){ const a=new THREE.Mesh(new THREE.TorusGeometry(0.55*k,0.07,6,24,Math.PI*0.6),mm); a.rotation.z=Math.PI*0.2; a.position.y=0; ais.add(a); } }
+ais.position.set(-7.4,8.6,0); hero.add(ais);
+
+/* ---------- studio (x=+600) ---------- */
+const STU=V(600,0,0);
+const stuU={top:{value:new THREE.Color(0x1b1440)},bot:{value:new THREE.Color(0x5a2a4a)}};
+const stu=new THREE.Mesh(new THREE.SphereGeometry(90,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:stuU,
+  vertexShader:`varying vec3 vd; void main(){ vd=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform vec3 top,bot; varying vec3 vd; void main(){ gl_FragColor=vec4(mix(bot,top,smoothstep(-0.3,0.6,vd.y)),1.0); }`}));
+stu.position.copy(STU); scene.add(stu);
+const grid=new THREE.GridHelper(180,90,0x3D8BFF,0x3a2f6a); grid.position.copy(STU); grid.material.transparent=true; grid.material.opacity=0.4; scene.add(grid);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(90,48),new THREE.MeshStandardMaterial({color:0x150f2a,roughness:0.6})); floor.rotation.x=-Math.PI/2; floor.position.copy(STU).add(V(0,-0.03,0)); floor.receiveShadow=true; scene.add(floor);
+const stuLight=new THREE.PointLight(0xffe6c8,0,80,1.2); scene.add(stuLight);
+
+// A) Bessent: giant "MENTIRA" stamp hitting a podium with US flag
+const BS=STU.clone();
+const podium=new THREE.Group(); podium.position.copy(BS); scene.add(podium);
+podium.add(box(4,4.2,2.6,M(0x2a3350),0,2.1,0)); podium.add(box(4.6,0.3,3,M(0x1b2236),0,4.35,0)); const sealM=new THREE.Mesh(new THREE.CircleGeometry(1.1,24),M(0xd9b44a,{metalness:0.6})); sealM.position.set(0,2.6,1.31); podium.add(sealM);
+const fUS=flag('us',3,1.6); fUS.position.set(-3.6,6.2,-1); podium.add(fUS); podium.add(cyl(0.06,0.06,6.4,dark,-5.15,3.2,-1));
+const fIR=flag('ir',3,1.6); fIR.position.set(3.6,6.2,-1); podium.add(fIR); podium.add(cyl(0.06,0.06,6.4,dark,2.05,3.2,-1));
+function stampTex(txt){ const cv=document.createElement('canvas'); cv.width=1024; cv.height=320; const g=cv.getContext('2d'); g.strokeStyle='#e5402e'; g.lineWidth=22; g.strokeRect(20,20,984,280);
+  g.fillStyle='#e5402e'; g.font='800 210px "Barlow Condensed"'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,512,170); const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t; }
+const stamp=new THREE.Mesh(new THREE.PlaneGeometry(8,2.5),new THREE.MeshBasicMaterial({map:stampTex('«MIENTEN»'),transparent:true,toneMapped:false,depthWrite:false})); scene.add(stamp);
+// B) India tanker small + Oman label scene uses sea; C) barrels 1 of 5
+const BR=STU.clone().add(V(45,0,0)); const barrels=[];
+for(let i=0;i<5;i++){ const b=new THREE.Group(); const c=i===2?0xe5402e:0x3a4256; b.add(cyl(1.6,1.6,4.4,M(c,{metalness:0.3,roughness:0.5}),0,2.2,0,18));
+  for(const y of [0.9,3.5]) b.add(cyl(1.66,1.66,0.18,M(i===2?0xff8a6a:0x5a6680),0,y,0,18)); b.position.copy(BR).add(V(-8+i*4,0,0)); scene.add(shadowAll(b)); barrels.push(b); }
+// D) Hague 1907 treaty book + chart with mine and warning
+const HG=STU.clone().add(V(0,0,-45));
+function docTex(){ const cv=document.createElement('canvas'); cv.width=800; cv.height=1060; const g=cv.getContext('2d');
+  g.fillStyle='#efe6d2'; g.fillRect(0,0,800,1060); g.fillStyle='#1b1a18'; g.textAlign='center'; g.font='600 30px "IBM Plex Mono"'; g.fillText('LA HAYA · 18 OCTUBRE 1907',400,110);
+  g.font='800 70px "Barlow Condensed"'; g.fillText('CONVENIO VIII',400,210); g.font='700 50px "Barlow Condensed"'; g.fillText('MINAS SUBMARINAS',400,280); g.fillText('AUTOMÁTICAS DE CONTACTO',400,340); g.fillRect(80,380,640,4);
+  g.textAlign='left'; g.font='600 28px "IBM Plex Mono"'; g.fillStyle='#4f4a40'; ['Art. 3: tomar todas las','precauciones para la','seguridad de la navegación','pacífica y AVISAR de las','zonas de peligro.'].forEach((l,i)=>g.fillText(l,90,460+i*52));
+  g.strokeStyle='#1b1a18'; g.lineWidth=3; g.beginPath(); g.moveTo(450,880); g.bezierCurveTo(500,830,560,930,690,860); g.stroke();
+  g.fillStyle='rgba(180,40,30,.85)'; g.beginPath(); g.arc(200,880,70,0,7); g.fill(); const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t; }
+const doc=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.05,8.5),[M(0xefe6d2),M(0xefe6d2),new THREE.MeshStandardMaterial({map:docTex(),roughness:0.9}),M(0xefe6d2),M(0xefe6d2),M(0xefe6d2)]);
+doc.position.copy(HG).add(V(0,1.7,0)); scene.add(shadowAll(doc)); const hgPed=box(10,1.6,11,M(0x2a2350),HG.x,0.8,HG.z); scene.add(shadowAll(hgPed));
+const hgMine=mine(1.2); hgMine.position.copy(HG).add(V(4.6,3.2,-2.8)); scene.add(hgMine);
+const warn=new THREE.Group(); { const tri=new THREE.Shape(); tri.moveTo(0,1.6); tri.lineTo(1.4,-0.8); tri.lineTo(-1.4,-0.8); tri.closePath();
+  warn.add(new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.25,bevelEnabled:false}),M(0xf2c230))); const ex=box(0.25,1.0,0.1,dark,0,0.45,0.28); warn.add(ex); const dot=box(0.25,0.25,0.1,dark,0,-0.35,0.28); warn.add(dot); }
+warn.position.copy(HG).add(V(-4.4,3.6,-2.6)); scene.add(shadowAll(warn));
+
+/* ---------- labels ---------- */
+const LB={
+  n14:   label('14 PETROLEROS',{size:130,sub:'EN 2 DÍAS'}),
+  iran:  label('SEGÚN IRÁN',{size:120,sub:'EJÉRCITO IRANÍ'}),
+  zona:  label('ZONA PROHIBIDA',{size:120,border:'#E4502E',sub:'LOCALIZADOR APAGADO'}),
+  bess:  label('SCOTT BESSENT',{size:120,sub:'SECRETARIO DEL TESORO · EE. UU.'}),
+  india: label('FRENTE A OMÁN',{size:120,sub:'3 HERIDOS · 2 DESAPARECIDOS'}),
+  oil:   label('1 DE CADA 5',{size:140,sub:'BARRILES DEL MUNDO'}),
+  hague: label('LA HAYA 1907',{size:130,sub:'CONVENIO SOBRE MINAS'}),
+  avisar:label('HAY QUE AVISAR',{size:120,sub:'DÓNDE ESTÁN LAS MINAS'}),
+};
+
+/* ---------- captions ---------- */
+let CAPS=[]; let capKey='';
+window.setCaptions=c=>{CAPS=c;};
+function drawCaps(t){
+  const el=document.getElementById('caps');
+  const g=CAPS.find(g=>t>=g.s && t<g.e);
+  const k=g?g.s+'|'+g.w.filter(w=>t>=w.s).length:'';
+  if(k===capKey) return; capKey=k;
+  if(!g){ el.innerHTML=''; return; }
+  // consecutive keywords share one box; trailing punctuation stays outside it
+  const parts=[]; let i=0;
+  while(i<g.w.length){
+    const w=g.w[i];
+    if(!w.k){ parts.push(`<span class="${t>=w.s?'on':''}">${w.d}</span>`); i++; continue; }
+    const run=[]; while(i<g.w.length && g.w[i].k){ run.push(g.w[i]); i++; if(/[,.:;?!…»]$/.test(run[run.length-1].d)) break; }
+    let txt=run.map(r=>r.d).join(' '), tail=''; const m=txt.match(/^(.*?)([,.:;?!…»]+)$/); if(m){ txt=m[1]; tail=m[2]; }
+    const lit=t>=run[0].s;
+    parts.push(`<span class="k ${lit?'on':''}">${txt}</span>`+(tail?`<span class="${lit?'on':''}">${tail}</span>`:''));
+  }
+  el.innerHTML='<div>'+parts.join(' ')+'</div>';
+}
+
+
+
+
+/* ---------- beats ---------- */
+const B=CFG.B;
+const ORDER=['hook','iran','zona','bess','india','oil','hague','zona2'];
+const beatOf=t=>{ let k='hook'; for(const n of ORDER) if(t>=B[n]) k=n; return k; };
+const SA=(y,D=20)=>{ const dir=cam.getWorldDirection(V(0,0,0)); const up=V(0,1,0).applyQuaternion(cam.quaternion); return cam.position.clone().add(dir.multiplyScalar(D)).add(up.multiplyScalar(y*D*Math.tan(cam.fov*Math.PI/360))); };
+const fIN=flag('in',1.6,0.85); TK[1].add(fIN); fIN.position.set(-9.6,4.6,0); fIN.rotation.y=Math.PI/2;
+
+window.renderAt=function(t){
+  const bt=beatOf(t); waves(t);
+  const studio=['bess','oil','hague'].includes(bt);
+  stu.visible=grid.visible=floor.visible=studio; sky.visible=sunDisc.visible=ocean.visible=mtN.visible=mtS.visible=!studio;
+  TK.forEach(k=>k.visible=!studio); MN.forEach(m=>m.visible=!studio); zone.visible=!studio&&(bt==='zona'||bt==='zona2');
+  stuLight.intensity=studio?14:0; hemi.intensity=studio?1.6:1.1; scene.fog.near=studio?500:80; scene.fog.far=studio?1200:420;
+  podium.visible=stamp.visible=bt==='bess'; barrels.forEach(b=>b.visible=bt==='oil'); doc.visible=hgPed.visible=hgMine.visible=warn.visible=bt==='hague';
+  for(const k in LB) LB[k].visible=false;
+  const pop=(st,d=0.3)=>eout(lin(t,st,st+d));
+
+  // tankers bob + burn schedule
+  TK.forEach((k,i)=>{ const p=tkPos[i]; k.position.y=wH(p[0],p[2],t)*0.6-0.2; k.rotation.z=Math.sin(t*0.8+i)*0.025; k.rotation.x=Math.sin(t*0.6+i*2)*0.015; });
+  burn(hero,t,1.95); TK.slice(1).forEach((k,i)=> burn(k,t, i===0? 26.0 : (bt==='hook'?99:5.7+i*0.45)));
+  if(t<5.7) TK.slice(2).forEach(k=>burn(k,t,99));
+  // mines bob
+  MN.forEach((m,i)=>{ const p=m.position; p.y=wH(p.x,p.z,t)*0.8+0.3; m.rotation.y=t*0.3+i; });
+  bigMine.visible=bigMine.visible&&t<1.95;
+  // hero approaches the mine and hits at 1.95
+  hero.position.x=mix(-6,0,ease(lin(t,0,1.95)));
+  { const k=t-1.95; const on=k>0&&k<0.9; boom.visible=on; splash.visible=on; if(on){ boom.position.set(12,1.5,4); boom.scale.setScalar(1.2+k*5); boom.material.opacity=1-k/0.9; splash.position.set(12,mix(1,4,eout(k/0.5)),4); splash.scale.set(0.4+k*0.5,0.45+k*0.5,0.4+k*0.5); splash.material.opacity=0.85*(1-k/0.9); } }
+  // zone ring + AIS
+  ringM.opacity=(bt==='zona'||bt==='zona2')?0.9*pop(bt==='zona'?B.zona+0.6:B.zona2):0;
+  ais.visible=(bt==='zona'||bt==='zona2'); const aisOff=bt==='zona2'||t>15.2; ais.children.forEach(c=>c.material.color.set(aisOff?0x555a60:0x3BD5FF)); ais.children.forEach((c,i)=>{ if(i>0) c.visible=!aisOff&&Math.floor(t*3)%3>=i-1; });
+  // stamp
+  { const st=23.0; const k=t-st; stamp.position.copy(BS).add(V(0,mix(14,5.4,eout(lin(t,st,st+0.25))),2.2)); stamp.rotation.set(0,0,-0.12); stamp.material.opacity=t<st?0:1; stamp.scale.setScalar(1+0.25*Math.max(0,1-k*6)*(k>0.25?1:0)); }
+  // barrels: red rises
+  barrels.forEach((b,i)=>{ b.position.y=i===2?2.2*ease(lin(t,33.6,34.2)):0; b.rotation.y=i===2?t*0.6:0; });
+  // hague
+  warn.scale.setScalar(pop(44.4,0.35)); hgMine.rotation.y=t*0.5; hgMine.position.y=3.2+Math.sin(t*1.5)*0.25;
+
+  /* camera */
+  let p,q,fov=50,lightAt;
+  if(bt==='hook'){ const x=ease(lin(t,0,B.iran)); const x1=ease(lin(t,0,1.9)); p=V(mix(17,30,x),mix(2.2,9,x),mix(15,26,x)); q=V(mix(13,4,x1),mix(0.8,2.5,x1),mix(5,0,x1)); fov=mix(44,52,x); lightAt=V(0,0,0); }
+  else if(bt==='iran'){ const x=ease(lin(t,B.iran,B.zona)); p=V(mix(-30,30,x),mix(26,34,x),mix(60,52,x)); q=V(0,0,-50); fov=54; lightAt=V(0,0,-40); }
+  else if(bt==='zona'||bt==='zona2'){ const x=ease(lin(t,B[bt],bt==='zona'?B.bess:B.end)); p=V(mix(-20,20,x),mix(80,72,x),mix(40,34,x)); q=V(0,0,-36); fov=56; lightAt=V(0,0,-40); }
+  else if(bt==='bess'){ const x=ease(lin(t,B.bess,B.india)); p=BS.clone().add(V(mix(-6,5,x),mix(5,6.5,x),mix(19,16,x))); q=BS.clone().add(V(0,4.5,0)); fov=48; lightAt=BS; }
+  else if(bt==='india'){ const x=ease(lin(t,B.india,B.oil)); const c=V(-40,0,-30); const a=mix(0.2,1.1,x); p=c.clone().add(V(Math.sin(a)*mix(30,24,x),mix(7,11,x),Math.cos(a)*mix(30,24,x))); q=c.clone().add(V(0,4,0)); fov=50; lightAt=c; }
+  else if(bt==='oil'){ const x=ease(lin(t,B.oil,B.hague)); p=BR.clone().add(V(mix(-6,6,x),mix(6,9,x),mix(22,19,x))); q=BR.clone().add(V(0,3,0)); fov=50; lightAt=BR; }
+  else { const x=ease(lin(t,B.hague,B.zona2)); p=HG.clone().add(V(mix(-1,1.5,x),mix(15,11,x),mix(5,8,x))); q=HG.clone().add(V(0,1.8,0)); fov=48; lightAt=HG; }
+  p.add(V(Math.sin(t*0.9)*0.1,Math.sin(t*1.3)*0.08,0)); cam.position.copy(p); cam.lookAt(q); cam.fov=fov; cam.updateProjectionMatrix();
+  sun.target.position.copy(lightAt); sun.position.copy(lightAt).add(SUNDIR.clone().multiplyScalar(110)); stuLight.position.copy(lightAt).add(V(-8,18,16));
+  sunDisc.position.copy(cam.position).add(V(-200,70,-700)); sunDisc.lookAt(cam.position);
+  ocean.position.set(Math.round(cam.position.x/50)*50*0,0,0);
+
+  /* labels */
+  if(bt==='hook') bill(LB.n14,SA(0.3),0.9*pop(3.0),pop(3.0,0.2));
+  if(bt==='iran') bill(LB.iran,SA(0.3),0.8*pop(B.iran+0.3),1);
+  if(bt==='zona') bill(LB.zona,SA(0.3),0.9*pop(12.7),pop(12.7,0.2));
+  if(bt==='zona2') bill(LB.zona,SA(0.3),0.9*pop(48.2),pop(48.2,0.2));
+  if(bt==='bess') bill(LB.bess,SA(0.4),0.9*pop(19.8),pop(19.8,0.2));
+  if(bt==='india') bill(LB.india,SA(0.3),0.9*pop(29.3),pop(29.3,0.2));
+  if(bt==='oil') bill(LB.oil,SA(0.36),0.8*pop(33.7),pop(33.7,0.2));
+  if(bt==='hague'){ if(t<44.3) bill(LB.hague,SA(0.42),0.85*pop(39.2),pop(39.2,0.2)); else bill(LB.avisar,SA(0.42),0.9*pop(44.3),1); }
+
+  const endK=ease(lin(t,B.end+0.3,B.end+1.0)); const fade=t>=B.end? ease(lin(t,B.end,B.end+0.45)) : 0;
+  document.getElementById('fade').style.opacity=fade.toFixed(3);
+  document.getElementById('end').style.opacity=endK.toFixed(3);
+  document.getElementById('vig').style.opacity=(1-endK).toFixed(3);
+  renderer.render(scene,cam);
+  drawCaps(t);
+};
+window.READY=true;
+</script>
+</body>
+</html>
