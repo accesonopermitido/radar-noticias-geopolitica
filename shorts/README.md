@@ -24,6 +24,17 @@ Qué copiar de ellos (sin copiar sus personajes ni escenas concretas):
 - Rótulos anclados a la pantalla (zona media-alta, debajo de los subtítulos), nunca cortados por los bordes. Letra GRANDE y legible: el recuadro siempre envuelve el título y el subtítulo con margen (función `label()` de `2026-12-23-cuba-maniobras/scene.html`), y nunca tapa la marca de agua.
 - **Audio: solo voz + efectos puntuales. Sin ruido ni música de fondo** (`marca/mezclar.py` ya no lo añade).
 
+## Calidad de los objetos (obligatorio desde el 25 dic)
+El usuario pidió objetos con la calidad de las referencias. Todas las escenas usan `marca/hq.js` (cópialo junto a `scene.html`):
+- Importmap con `"three/addons/": "./node_modules/three/examples/jsm/"` y `import { HQ, rbox, PM, glowM, noiseTex, Fire, Smoke, windowsTex } from './hq.js'`.
+- `const hq = HQ(renderer, scene, cam, {env:0.55, bloom:0.55, threshold:1.25})` justo después de crear la cámara. En `renderAt`, usa `hq.render()` en vez de `renderer.render`. Los rótulos de `label()` van a `hq.overlay`, que se dibuja después del bloom para que queden nítidos y blancos.
+- Materiales: `PM(color,{r,m,cc,noise,bump})` (físicos, con rugosidad procedural). Nada de `flatShading` en los objetos protagonistas; el low-poly solo en el paisaje del fondo.
+- Geometría: `rbox()` (cajas con bordes redondeados), `LatheGeometry` para objetos de revolución (barriles, relojes de arena) y `ExtrudeGeometry` con bisel. Detalles pequeños que venden el objeto: tornillos, ventanas iluminadas (`windowsTex`), tuberías, etiquetas con texto.
+- Luz: entorno RoomEnvironment (reflejos) y sombras suaves. En el plató, un foco con sombra y una luz de contorno de color.
+- Lo que brilla (luces, neón, fuego) usa `glowM(color, k>1)`: solo eso hace bloom.
+- Fuego y humo: `Fire()` y `Smoke()`, con sprites suaves y `update(t,on,k)`. Prohibido hacerlos con conos o icosaedros planos.
+- Revisa los fotogramas buscando sobreexposición: si algo sale blanco quemado, baja la luz o `heat`. No subas el bloom.
+
 ## Pasos
 1. **Tema**: el «Short de hoy» del radar (`../informes/radar-AAAA-MM-DD.json` → `short_del_dia`).
 2. **Datos**: verificar cada cifra con 2 fuentes; buscar el «tratado cero» (el acuerdo, frontera o promesa del pasado que explica la noticia).
