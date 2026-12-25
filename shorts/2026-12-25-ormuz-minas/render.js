@@ -10,7 +10,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.
   const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   p.on('console',m=>{ if(m.type()==='error') console.log('PAGE',m.text()); }); p.on('pageerror',e=>console.log('ERR',e.message));
   await p.goto('http://localhost:'+(process.env.PORT||8765)+'/scene.html'); await p.waitForFunction('window.READY===true',{timeout:60000});
-  await p.evaluate(c=>window.setCaptions(c), process.env.NOCAPS?[]:JSON.parse(fs.readFileSync(path.join(root,'caps.json'),'utf8'))); if(process.env.NOCAPS||process.env.NOWM) await p.evaluate(()=>{document.getElementById('wm').style.display='none';});
+  await p.evaluate(c=>window.setCaptions(c), process.env.NOCAPS?[]:JSON.parse(fs.readFileSync(path.join(root,'caps.json'),'utf8'))); if(process.env.NOCAPS||process.env.NOWM) await p.evaluate(()=>{document.getElementById('wm').style.display='none';}); if(process.env.NOLAB) await p.evaluate(()=>window.hideLabels&&window.hideLabels());
   let i=Math.round(from/step); const t0=Date.now();
   for(let t=from; t<to-1e-6; t=+(t+step).toFixed(5), i++){
     await p.evaluate(t=>window.renderAt(t), t);
