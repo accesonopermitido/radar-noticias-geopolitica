@@ -1,6 +1,33 @@
-# Título y descripción en 5 idiomas: «¿Por qué fallan las treguas?» (27-12-2026)
+# Título y descripción en 6 idiomas: «¿Por qué fallan las treguas?» (27-12-2026)
 
 Los capítulos tienen los mismos tiempos en todas las versiones, porque los doblajes siguen la línea de tiempo del vídeo.
+
+---
+
+## 🇪🇸 Español (idioma original)
+
+**Título:** ¿Por qué TODAS las TREGUAS FALLAN? De 1914 a UCRANIA 2026
+
+**Descripción:**
+
+Rusia y Ucrania están en tregua por Navidad, la primera de tres pactadas por Estados Unidos. ¿Aguantará? Repasamos la tregua de Navidad de 1914, los acuerdos de Minsk, las treguas de 30 horas de 2025 y el armisticio de Corea, que lleva más de 70 años en pie. ¿Qué separa una tregua que dura dos días de una que dura décadas?
+
+¿Tú qué crees: estas treguas son el principio de la paz o solo una foto? Te leo en los comentarios.
+
+Suscríbete a @tratadoceroYT para entender las noticias a través de los tratados que las explican.
+
+0:00 ¿Aguantará la tregua?
+0:33 La tregua de Navidad de 2026
+2:00 1914: la tregua de los soldados
+3:05 Por qué no se repitió
+3:43 Minsk: el alto el fuego en papel
+5:11 2025: treguas de treinta horas
+6:00 Corea 1953: la tregua que dura 73 años
+7:06 Las 4 claves, y qué esperar
+
+Fuentes: Al Jazeera, NPR, PBS, Kyiv Independent, ABC News, UN News (2026); National Geographic, History.com (1914); informes de la OSCE (Minsk); Fortune (2025); National Archives de EE. UU. (Corea).
+
+#Ucrania #Geopolítica #Historia
 
 ---
 
