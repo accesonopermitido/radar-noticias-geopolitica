@@ -1,0 +1,13 @@
+# Hezbolá: Israel mata a su jefe militar (27-12-2026)
+
+## Guion (voz, 62 s)
+Israel ha matado al jefe militar de Hezbolá. Hezbolá lo ha confirmado: se llamaba Mohammed Ali Sharaf, y lo conocían como Abu Issa. La aviación israelí atacó un apartamento en Doha al-Hoss, en el Monte Líbano, al sur de Beirut. Es el ataque más cercano a la capital desde el alto el fuego de junio. Israel dice que era el jefe del Estado Mayor de Hezbolá desde noviembre de 2025, y el motor de su rearme. Y asegura que es el tercer jefe militar del grupo que mata desde octubre de 2023. Mientras, el Gobierno libanés, respaldado por Estados Unidos, presiona a Hezbolá para que entregue las armas. Y aquí va el tratado cero: la Resolución 1701 de la ONU, de 2006. Puso fin a la guerra de aquel verano y estableció que, al sur del río Litani, solo podía haber armas del ejército libanés y de los cascos azules. También pidió desarmar a todos los grupos armados del Líbano. Veinte años después, Hezbolá sigue armado. Sígueme para ver cómo sigue.
+
+## Fuentes
+- Hezbolá confirma la muerte de «Mohammad Ali Sharaf, conocido como Hajj Abu Issa»; ataque aéreo contra un apartamento en Doha al-Hoss (Monte Líbano), al sur de Beirut, según la agencia libanesa NNA; el Gobierno libanés, respaldado por EE. UU., presiona para el desarme: Arab News / Reuters, https://www.arabnews.pk/middle-east/hezbollah-confirms-death-of-senior-commander-in-israeli-strike-3011152
+- El ataque más cercano a Beirut desde el alto el fuego de junio, mediado por EE. UU.; Israel lo llama «el motor» de los intentos de rearme; Israel mató a sus dos predecesores: Al-Monitor / Reuters, https://www.al-monitor.com/originals/2026/12/israeli-military-kills-hezbollah-commander-group-says
+- Jefe del Estado Mayor desde noviembre de 2025, sustituyendo a Haytham Ali Tabatabai: Euronews / AP, https://www.euronews.com/2026/12/27/senior-hezbollah-commander-killed-in-israeli-strike-on-lebanon
+- Tercer jefe militar muerto desde octubre de 2023, según Israel: Türkiye Today, https://www.turkiyetoday.com/region/hezbollah-says-senior-military-chief-killed-in-israeli-strike-near-beirut-3235321
+- Resolución 1701 del Consejo de Seguridad de la ONU (11-08-2006): cese de hostilidades de la guerra de 2006 (12 de julio – 14 de agosto, 34 días); zona entre la Línea Azul y el río Litani libre de armas que no sean del Gobierno libanés y de la FINUL; pide el desarme de todos los grupos armados del Líbano. Texto: https://undocs.org/S/RES/1701(2006)
+
+Notas: el apellido aparece como Sharaf (comunicado de Hezbolá vía Reuters) y Sharf (Al-Monitor); se usa Sharaf. El curso del Litani y la zona del mapa son aproximados. Las siluetas son genéricas, no retratos.
