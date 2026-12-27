@@ -17,12 +17,27 @@ Base: el Short de Cuba rehecho (`2026-12-23-cuba-maniobras/`), que gustó. Inspi
 Qué copiar de ellos (sin copiar sus personajes ni escenas concretas):
 - **Gancho en 0–3 s con la noticia**, no con la anécdota. El primer plano ya muestra el objeto de la noticia en movimiento (barcos, tanques, misiles, líderes en sala sin caras...).
 - **La noticia primero**, el «tratado cero» después y rápido (10–15 s), como dato curioso.
-- **3D low-poly con colores vivos** (atardeceres, luz cálida, sombras largas) o sets de estudio con fondo degradado y rejilla de neón.
+- **3D con colores vivos y aspecto realista** (atardeceres, luz cálida, sombras largas). El estudio con degradado y rejilla de neón queda solo como recurso puntual (ver «Realismo de las escenas»).
 - **Cámara siempre en movimiento**: travelling, órbitas, persecuciones; cortes en cada frase.
 - **Un objeto protagonista por frase**, grande en pantalla: objetos cotidianos para explicar cifras (reloj de arena, calendario, cheque, montones, monedas).
 - **Cifras como objetos 3D** o rótulos flotantes con recuadro azul y puntos (contadores que suben, porcentajes grandes); nada de pantallas llenas de texto.
 - Rótulos anclados a la pantalla (zona media-alta, debajo de los subtítulos), nunca cortados por los bordes. Letra GRANDE y legible: el recuadro siempre envuelve el título y el subtítulo con margen (función `label()` de `2026-12-23-cuba-maniobras/scene.html`), y nunca tapa la marca de agua.
 - **Audio: solo voz + efectos puntuales. Sin ruido ni música de fondo** (`marca/mezclar.py` ya no lo añade).
+
+## Realismo de las escenas (obligatorio desde el 27 dic)
+El usuario pidió escenas más realistas, porque en el Short de Hezbolá varias escenas eran «negro, gris y bloques sin sentido»: la pirámide de cubos, los bustos genéricos con aspas sobre pedestales, el edificio sobre un suelo vacío y las cajas en el vacío.
+
+- **Lugares reales, no metáforas abstractas.** Cada frase ocurre en un sitio que existe o podría existir: una calle, un edificio con su entorno, un despacho, un búnker, un puerto, un paisaje o un vehículo. Si hace falta una idea abstracta (cargo, rearme, desarme, presión...), se cuenta con un objeto real en su contexto, por ejemplo:
+  - Cargo militar: una sala de mando con mapas en la pared, pantallas, radios y una mesa con documentos.
+  - «El tercero que matan»: un tablón de inteligencia con tres fotos-silueta enmarcadas, chinchetas, hilos rojos y una tachada.
+  - Gobierno: el edificio real con su calle (coches, palmeras, farolas, banderas, gente en silueta), no un templo suelto.
+  - «Sigue armado»: un depósito oculto o un túnel con cajas, focos colgados, cables y humedad.
+- **Nada de suelos negros o grises vacíos ni fondos en negro.** Siempre hay un fondo con sentido: cielo, horizonte, ciudad, paredes de la sala o un mapa. Cada plano tiene tres capas (primer término, objeto protagonista y fondo).
+- **El estudio de degradado y neón** solo vale como transición breve (como mucho 1 frase por vídeo) y siempre bien vestido: mesa, pantallas y objetos con detalle. Nunca pedestales sueltos con figuras geométricas.
+- **Materiales con textura y desgaste:** `PM()` con `noise`/`bump`, suciedad, metal rayado, asfalto, hormigón y madera. Luz de ambiente con `hq.setEnv`, sombras de contacto, niebla o atmósfera, y la hora del día coherente con la noticia.
+- **Escala humana:** figuras de personas estilizadas (sin caras reconocibles), coches, farolas o puertas, para que se entienda el tamaño.
+- **Detalle pequeño en cada plano:** carteles, cables, antenas, ventanas iluminadas, charcos, señales, papeles y luces.
+- **Revisión de fotogramas:** si un plano es sobre todo negro o gris plano, o solo muestra primitivas sin contexto (cubos, esferas, aspas), se rehace antes del render final.
 
 ## Calidad de los objetos (obligatorio desde el 25 dic)
 El usuario pidió objetos con la calidad de las referencias. Todas las escenas usan `marca/hq.js` (cópialo junto a `scene.html`):
