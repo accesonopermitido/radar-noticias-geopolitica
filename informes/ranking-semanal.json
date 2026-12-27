@@ -1,31 +1,43 @@
 {
  "dias": 6,
- "desde": "2026-12-20",
- "hasta": "2026-12-26",
+ "desde": "2026-12-21",
+ "hasta": "2026-12-27",
  "recomendado": {
   "id": "ucrania-rusia",
   "nombre": "Ucrania – Rusia",
-  "nota": 24.17,
-  "media": 22.7,
+  "nota": 24.33,
+  "media": 22.8,
   "dias_con_noticias": 6,
   "dias_video_largo": 6,
   "tendencia": 0,
   "carril_hoy": "VÍDEO LARGO",
   "total_hoy": 23,
-  "menciones_semana": 611
+  "menciones_semana": 560
  },
  "shorts": [
   {
    "id": "cuba-eeuu",
    "nombre": "Cuba – EE. UU.",
-   "nota": 23.17,
-   "media": 21.7,
+   "nota": 23.75,
+   "media": 22,
    "dias_con_noticias": 6,
-   "dias_video_largo": 3,
-   "tendencia": 1.25,
+   "dias_video_largo": 4,
+   "tendencia": 1.5,
    "carril_hoy": "VÍDEO LARGO",
    "total_hoy": 23,
-   "menciones_semana": 187
+   "menciones_semana": 262
+  },
+  {
+   "id": "israel-gaza-libano",
+   "nombre": "Israel – Gaza – Líbano",
+   "nota": 21.27,
+   "media": 19.8,
+   "dias_con_noticias": 6,
+   "dias_video_largo": 5,
+   "tendencia": 0.25,
+   "carril_hoy": "VÍDEO LARGO",
+   "total_hoy": 21,
+   "menciones_semana": 359
   },
   {
    "id": "iran-golfo",
@@ -36,46 +48,46 @@
    "dias_video_largo": 3,
    "tendencia": -1,
    "carril_hoy": "vertical reactivo",
-   "total_hoy": 21,
-   "menciones_semana": 219
-  },
-  {
-   "id": "israel-gaza-libano",
-   "nombre": "Israel – Gaza – Líbano",
-   "nota": 20.33,
-   "media": 19.8,
-   "dias_con_noticias": 6,
-   "dias_video_largo": 5,
-   "tendencia": -1.25,
-   "carril_hoy": "VÍDEO LARGO",
-   "total_hoy": 19,
-   "menciones_semana": 361
+   "total_hoy": 20,
+   "menciones_semana": 192
   }
  ],
  "ranking": [
   {
    "id": "ucrania-rusia",
    "nombre": "Ucrania – Rusia",
-   "nota": 24.17,
-   "media": 22.7,
+   "nota": 24.33,
+   "media": 22.8,
    "dias_con_noticias": 6,
    "dias_video_largo": 6,
    "tendencia": 0,
    "carril_hoy": "VÍDEO LARGO",
    "total_hoy": 23,
-   "menciones_semana": 611
+   "menciones_semana": 560
   },
   {
    "id": "cuba-eeuu",
    "nombre": "Cuba – EE. UU.",
-   "nota": 23.17,
-   "media": 21.7,
+   "nota": 23.75,
+   "media": 22,
    "dias_con_noticias": 6,
-   "dias_video_largo": 3,
-   "tendencia": 1.25,
+   "dias_video_largo": 4,
+   "tendencia": 1.5,
    "carril_hoy": "VÍDEO LARGO",
    "total_hoy": 23,
-   "menciones_semana": 187
+   "menciones_semana": 262
+  },
+  {
+   "id": "israel-gaza-libano",
+   "nombre": "Israel – Gaza – Líbano",
+   "nota": 21.27,
+   "media": 19.8,
+   "dias_con_noticias": 6,
+   "dias_video_largo": 5,
+   "tendencia": 0.25,
+   "carril_hoy": "VÍDEO LARGO",
+   "total_hoy": 21,
+   "menciones_semana": 359
   },
   {
    "id": "iran-golfo",
@@ -86,44 +98,32 @@
    "dias_video_largo": 3,
    "tendencia": -1,
    "carril_hoy": "vertical reactivo",
-   "total_hoy": 21,
-   "menciones_semana": 219
-  },
-  {
-   "id": "israel-gaza-libano",
-   "nombre": "Israel – Gaza – Líbano",
-   "nota": 20.33,
-   "media": 19.8,
-   "dias_con_noticias": 6,
-   "dias_video_largo": 5,
-   "tendencia": -1.25,
-   "carril_hoy": "VÍDEO LARGO",
-   "total_hoy": 19,
-   "menciones_semana": 361
+   "total_hoy": 20,
+   "menciones_semana": 192
   },
   {
    "id": "artico",
    "nombre": "Ártico – Groenlandia",
-   "nota": 18.65,
-   "media": 18.8,
+   "nota": 18.62,
+   "media": 19,
    "dias_con_noticias": 6,
    "dias_video_largo": 0,
-   "tendencia": -0.25,
-   "carril_hoy": "vigilar",
-   "total_hoy": 18,
-   "menciones_semana": 24
+   "tendencia": -0.5,
+   "carril_hoy": "vertical reactivo",
+   "total_hoy": 19,
+   "menciones_semana": 23
   },
   {
    "id": "mar-rojo",
    "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
-   "nota": 18.38,
-   "media": 18,
+   "nota": 18.35,
+   "media": 18.2,
    "dias_con_noticias": 6,
    "dias_video_largo": 0,
-   "tendencia": 0.5,
+   "tendencia": 0.25,
    "carril_hoy": "vertical reactivo",
-   "total_hoy": 18,
-   "menciones_semana": 36
+   "total_hoy": 19,
+   "menciones_semana": 37
   },
   {
    "id": "china-taiwan",
@@ -135,19 +135,19 @@
    "tendencia": -0.5,
    "carril_hoy": "vigilar",
    "total_hoy": 18,
-   "menciones_semana": 36
+   "menciones_semana": 35
   },
   {
    "id": "guerra-comercial",
    "nombre": "Guerra comercial – aranceles – tierras raras",
-   "nota": 17.71,
+   "nota": 17.15,
    "media": 17.3,
    "dias_con_noticias": 6,
    "dias_video_largo": 0,
-   "tendencia": 0.5,
-   "carril_hoy": "vertical reactivo",
-   "total_hoy": 18,
-   "menciones_semana": 63
+   "tendencia": -0.25,
+   "carril_hoy": "vigilar",
+   "total_hoy": 16,
+   "menciones_semana": 62
   },
   {
    "id": "india-pakistan",
@@ -157,21 +157,21 @@
    "dias_con_noticias": 6,
    "dias_video_largo": 0,
    "tendencia": -0.75,
-   "carril_hoy": "vigilar",
-   "total_hoy": 16,
-   "menciones_semana": 82
+   "carril_hoy": "vertical reactivo",
+   "total_hoy": 17,
+   "menciones_semana": 77
   },
   {
-   "id": "venezuela-caribe",
-   "nombre": "Venezuela – Caribe – EE. UU.",
-   "nota": 16.25,
-   "media": 17,
+   "id": "corea",
+   "nombre": "Península de Corea",
+   "nota": 16.69,
+   "media": 16.5,
    "dias_con_noticias": 6,
    "dias_video_largo": 0,
-   "tendencia": -1.75,
-   "carril_hoy": "vigilar",
-   "total_hoy": 15,
-   "menciones_semana": 77
+   "tendencia": 0.25,
+   "carril_hoy": "vertical reactivo",
+   "total_hoy": 19,
+   "menciones_semana": 30
   }
  ]
 }
