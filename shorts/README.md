@@ -39,6 +39,26 @@ El usuario pidió escenas más realistas, porque en el Short de Hezbolá varias 
 - **Detalle pequeño en cada plano:** carteles, cables, antenas, ventanas iluminadas, charcos, señales, papeles y luces.
 - **Revisión de fotogramas:** si un plano es sobre todo negro o gris plano, o solo muestra primitivas sin contexto (cubos, esferas, aspas), se rehace antes del render final.
 
+## Acabado: brillos, superposiciones, objetos flotando y sonido (obligatorio desde el 27 dic)
+Revisión del usuario al Short de Hezbolá rehecho: «me gusta, hay que seguir mejorando: algunos brillos, cosas que se superponen, cosas que vuelan, quitar los sonidos del fondo».
+
+- **Brillos:** nada quemado en blanco.
+  - `glowM` solo para bombillas, pantallas y luces pequeñas, con intensidad ≤ 1,5. Nunca para chinchetas, textos o rutas de mapas: esos van en `PM()` mate con un `emissive` suave (`ei` ≤ 0,4).
+  - Los colores claros no pasan de 0xe8 en ningún canal; el papel y los países blancos van en tono crema o gris claro.
+  - Ninguna luz apunta de lleno a un papel o una superficie blanca cerca de cámara.
+  - Antes del render final, pasa `python3 marca/revisar_quemados.py <carpeta_de_stills> 1.0`: tiene que decir OK.
+- **Superposiciones:**
+  - Ningún objeto atraviesa a otro (notas sobre fotos, cajas dentro de estanterías, figuras dentro de mesas).
+  - Los planos coplanarios se separan al menos 0,02 unidades, para que no parpadeen (z-fighting).
+  - Ningún elemento de primer término (postes, estantes, columnas) tapa al protagonista del plano: mueve la cámara o el objeto.
+  - Los objetos 3D no se meten detrás de los rótulos.
+- **Nada flota:** cada objeto apoya en algo (documentos y papeles sobre la mesa, cajas en el suelo o la estantería, calendarios colgados de un clavo).
+  - En los decorados realistas no hay números 3D flotando: las cifras van en el rótulo, en una pantalla o en un cartel del propio decorado.
+  - Lo único que vuela es lo que vuela de verdad: aviones, misiles, cascotes de una explosión o pájaros.
+- **Sonido:** solo voz y como mucho 6–8 efectos puntuales en los momentos clave (el impacto del gancho, la entrada del «tratado cero», un golpe o sello importante y el final).
+  - Nada de swish en cada cambio de plano, ni ticks, taps o zips seguidos.
+  - Volumen de los efectos ≤ 0,35, salvo el impacto del gancho (≤ 0,6).
+
 ## Calidad de los objetos (obligatorio desde el 25 dic)
 El usuario pidió objetos con la calidad de las referencias. Todas las escenas usan `marca/hq.js` (cópialo junto a `scene.html`):
 - Importmap con `"three/addons/": "./node_modules/three/examples/jsm/"` y `import { HQ, rbox, PM, glowM, noiseTex, Fire, Smoke, windowsTex } from './hq.js'`.
