@@ -1,0 +1,16 @@
+# Cuba: más de 20 aviones militares de EE. UU. en Florida (28-12-2026)
+
+## Guion (voz, 60 s)
+Estados Unidos ha llevado más de veinte aviones militares a Florida, a las puertas de Cuba. Según datos de vuelo analizados por la AFP, la mayoría son aviones cisterna: los que repostan en el aire a cazas y bombarderos. Han aterrizado en la base de MacDill, en Tampa, y en Jacksonville. Además, tres aviones de búsqueda y rescate han volado hacia los Cayos, y un buque de guerra con helicópteros sigue frente a la costa cubana. Washington no confirma ninguna operación, pero Trump no la descarta. Desde La Habana, Díaz-Canel ha respondido: Cuba no quiere la guerra, pero no la teme. Y aquí va el tratado cero: el pacto de Kennedy y Jrushchov de 1962. Para cerrar la crisis de los misiles, la Unión Soviética sacó sus misiles de Cuba, y Estados Unidos se comprometió a no invadir la isla. Nunca fue un tratado firmado: fueron cartas. Sesenta y cuatro años después, esa promesa vuelve a estar en duda. Sígueme para ver cómo sigue.
+
+## Fuentes
+- Más de 20 aeronaves movilizadas hacia Florida: France 24, https://www.france24.com/es/am%C3%A9rica-latina/20261227-estados-unidos-moviliza-m%C3%A1s-de-20-aeronaves-cerca-de-cuba-y-aumenta-la-tensi%C3%B3n-en-el-caribe
+- Análisis de datos de vuelo de la AFP: aviones cisterna KC-135 Stratotanker y KC-46A Pegasus, aterrizajes en MacDill (Tampa) y en el aeropuerto Cecil (Jacksonville), tres aviones de búsqueda y rescate hacia los Cayos: swissinfo (EFE/AFP), https://www.swissinfo.ch/spa/eeuu-moviliza-aviones-militares-cerca-de-cuba,-que-advierte-que-no-se-rendir%C3%A1-ante-una-agresi%C3%B3n/92600200 y La República, https://larepublica.pe/mundo/2026/12/27/estados-unidos-despliega-22-aviones-cisterna-en-florida-en-medio-de-las-tensiones-por-una-posible-intervencion-en-cuba-2198799
+- Despliegue completo (C-17, buque USS Hershel «Woody» Williams con helicópteros): Infobae, https://www.infobae.com/estados-unidos/2026/12/27/como-es-el-despliegue-militar-de-eeuu-cerca-de-cuba-que-incluye-a-las-fuerzas-especiales-que-capturaron-a-nicolas-maduro/
+- Díaz-Canel, «No queremos la guerra, pero no la tememos» (mensajes en X, 27-12): La Tercera, https://www.latercera.com/mundo/noticia/diaz-canel-ante-una-eventual-ofensiva-de-eeuu-contra-cuba-no-queremos-la-guerra-pero-no-la-tememos/ y Telemundo, https://www.telemundo51.com/noticias/local/diaz-canel-a-eeuu-no-queremos-la-guerra-pero-no-la-tememos/2864037/
+- Tratado cero: final de la crisis de los misiles. Carta de Kennedy a Jrushchov del 27-10-1962 (garantías de no invadir Cuba a cambio de retirar los misiles) y respuesta de Jrushchov del 28-10-1962 (anuncia la retirada). No hubo un tratado formal; el compromiso quedó en esa correspondencia. Office of the Historian (Departamento de Estado), Foreign Relations of the United States 1961–1963, vol. VI y XI.
+
+## Notas
+- Cifras: unas fuentes hablan de «más de 20 aeronaves» y otras de «al menos 22 aviones cisterna». En el vídeo se dice «más de veinte» y «la mayoría, cisterna».
+- «150 km» es la distancia aproximada entre Cayo Hueso y La Habana (unas 90 millas).
+- La escena del despacho de 1962 y el puerto con el carguero son recreaciones genéricas. Las cartas muestran solo fecha, remitente y destinatario, sin citar su texto.

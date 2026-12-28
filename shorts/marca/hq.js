@@ -16,6 +16,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 export { RoundedBoxGeometry };
 
@@ -32,6 +33,9 @@ export function HQ(renderer, scene, cam, { env = 0.9, bloom = 0.55, bloomRadius 
   const rp = new RenderPass(scene, cam); composer.addPass(rp);
   let gtao = null;
   if (ao) { gtao = new GTAOPass(scene, cam, w, h); gtao.blendIntensity = 0.8; gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1 }); composer.addPass(gtao); }
+  // SANITIZE: a NaN/Inf pixel (degenerate normal, specular at a grazing angle) would be spread by the bloom into a big white blob.
+  const san = new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); bvec4 bad=bvec4(c.r!=c.r||c.r>1e4, c.g!=c.g||c.g>1e4, c.b!=c.b||c.b>1e4, c.a!=c.a); if(any(bad)) c=vec4(0.0,0.0,0.0,1.0); gl_FragColor=vec4(min(c.rgb,vec3(12.0)),c.a); }' }); composer.addPass(san);
   const bp = new UnrealBloomPass(new THREE.Vector2(w, h), bloom, bloomRadius, threshold); composer.addPass(bp);
   composer.addPass(new OutputPass());
   /* overlay scene for floating labels: drawn AFTER bloom/tone mapping so they stay crisp and pure white */

@@ -55,6 +55,7 @@ Revisión del usuario al Short de Hezbolá rehecho: «me gusta, hay que seguir m
 - **Nada flota:** cada objeto apoya en algo (documentos y papeles sobre la mesa, cajas en el suelo o la estantería, calendarios colgados de un clavo).
   - En los decorados realistas no hay números 3D flotando: las cifras van en el rótulo, en una pantalla o en un cartel del propio decorado.
   - Lo único que vuela es lo que vuela de verdad: aviones, misiles, cascotes de una explosión o pájaros.
+- **Bloom y NaN:** `hq.js` limpia los píxeles NaN/Inf antes del bloom (pase SANITIZE). Sin él, un solo píxel inválido salía como una mancha blanca enorme en fotogramas sueltos. Tras el render, compara cada fotograma con sus vecinos para cazar fotogramas sueltos con fallos.
 - **Sonido:** solo voz y como mucho 6–8 efectos puntuales en los momentos clave (el impacto del gancho, la entrada del «tratado cero», un golpe o sello importante y el final).
   - Nada de swish en cada cambio de plano, ni ticks, taps o zips seguidos.
   - Volumen de los efectos ≤ 0,35, salvo el impacto del gancho (≤ 0,6).
