@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="gl"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { HQ } from './hq.js';
+import * as MD from './models.js';
+await document.fonts.load('800 70px "Barlow Condensed"'); await document.fonts.load('600 40px "IBM Plex Mono"');
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true}); renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
+const scene=new THREE.Scene(); const cam=new THREE.PerspectiveCamera(40,1080/1920,0.01,3000);
+const hq=HQ(renderer,scene,cam,{env:0.6,bloom:0.45,bloomRadius:0.45,threshold:1.3});
+scene.background=new THREE.Color(0x9fb4c8); scene.fog=new THREE.Fog(0x9fb4c8,200,1200);
+scene.add(new THREE.HemisphereLight(0xdfeaff,0x40464c,1.0));
+const sun=new THREE.DirectionalLight(0xfff0dc,2.4); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.02; scene.add(sun,sun.target);
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshPhysicalMaterial({color:0x1f4a60,roughness:0.15,metalness:0.1,clearcoat:1})); sea.rotation.x=-Math.PI/2; sea.receiveShadow=true; scene.add(sea);
+const M={ heli:MD.blackHawk(), esb:MD.seaBase(), cruise:MD.cruiseShip(), phone:MD.phoneRig() };
+M.heli.position.y=-M.heli.userData.floor; // wheels on y=0
+for(const k in M){ scene.add(M[k]); M[k].visible=false; }
+window.show=(k,shadowBox=60,c=[0,0,0])=>{ for(const j in M) M[j].visible=j===k; sea.material.color.set(k==='heli'||k==='phone'?0x6c7378:0x1f4a60); sea.material.clearcoat=k==='heli'?0:1; sea.material.roughness=k==='heli'?0.8:0.15;
+  Object.assign(sun.shadow.camera,{left:-shadowBox,right:shadowBox,top:shadowBox,bottom:-shadowBox,near:0.01,far:shadowBox*8}); sun.shadow.camera.updateProjectionMatrix();
+  sun.target.position.set(...c); sun.position.set(c[0]+shadowBox*1.6,c[1]+shadowBox*2.2,c[2]+shadowBox*1.2); };
+window.shot=(p,t,fov=40)=>{ cam.fov=fov; cam.near=Math.max(0.005,cam.position.distanceTo(new THREE.Vector3(...t))*0.0); cam.position.set(...p); cam.lookAt(...t); cam.updateProjectionMatrix(); hq.render(); };
+/* collision audit: top-level parts of each model; report pairs whose AABB overlap exceeds 25% of the smaller box (touching is fine) */
+window.audit=()=>{ const out={}; for(const k in M){ const g=M[k]; g.visible=true; g.updateMatrixWorld(true); const parts=g.children.map((c,i)=>({i,name:c.type+(c.geometry?':'+c.geometry.type:''),b:new THREE.Box3().setFromObject(c)})).filter(p=>!p.b.isEmpty());
+  const vol=b=>{const s=b.getSize(new THREE.Vector3()); return Math.max(s.x,1e-4)*Math.max(s.y,1e-4)*Math.max(s.z,1e-4);}; const L=[];
+  for(let a=0;a<parts.length;a++) for(let b=a+1;b<parts.length;b++){ const A=parts[a].b,B=parts[b].b; if(!A.intersectsBox(B)) continue; const I=A.clone().intersect(B); const r=vol(I)/Math.min(vol(A),vol(B)); if(r>0.25) L.push([parts[a].i,parts[a].name,parts[b].i,parts[b].name,+r.toFixed(2)]); }
+  out[k]=L; g.visible=false; } return out; };
+window.M=M; window.READY=true;
+</script></body></html>

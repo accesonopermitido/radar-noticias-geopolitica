@@ -71,6 +71,16 @@ El usuario pidió objetos con la calidad de las referencias. Todas las escenas u
 - Fuego y humo: `Fire()` y `Smoke()`, con sprites suaves y `update(t,on,k)`. Prohibido hacerlos con conos o icosaedros planos.
 - Revisa los fotogramas buscando sobreexposición: si algo sale blanco quemado, baja la luz o `heat`. No subas el bloom.
 
+## Objetos realistas y sin fallos (obligatorio desde el 28 dic)
+El usuario quiere objetos al nivel de sus vídeos de referencia (SSD/chips, cargador/enchufes, autopista): con forma de producto real, limpios y sin fallos. La biblioteca está en `marca/modelos/models.js`. Cópiala junto a `scene.html` e impórtala con `import * as MD from './models.js'`.
+- **Forma real, no cajas:** cascos y fuselajes por secciones (`loftGeo`, `hullSpec`/`hullMesh`). Incluye cubiertas, barandillas (`railing`), ventanas con marco (`windowBand`), biseles (`rb`) y detalles que venden el objeto: luces de navegación sobre su soporte, botes en sus calzos, ruedas, antenas y radares.
+- **Modelos listos:** `blackHawk()`, `seaBase()` (buque base con helipuerto y 4 helicópteros con las ruedas sobre la cubierta), `cruiseShip()` y `phoneRig()`. Para un objeto nuevo, sigue el mismo método y añádelo a la biblioteca.
+- **Cada pieza se apoya en la cota de la de abajo.** Calcula la `y` a partir de la superficie (p. ej. `deckTop - floor*escala`); nunca a ojo. Si algo tiene ruedas o patas, deben tocar el suelo.
+- **Nada atraviesa nada:** ni objetos entre sí ni contra paredes, suelos o el agua. Los detalles pegados a una superficie (números, ventanas, ojos de buey) van a 6–12 mm de ella, con `polygonOffset` si hace falta.
+- **Colores de pintura reales:** blanco ≤ `#dcdad4` y claridad del material ≤ 0,5. Así el blanco no se quema.
+- **Banco de pruebas antes de montar el vídeo:** con `node sr.js trabajos.json` (`showroom.html`), renderiza cada modelo nuevo de cerca y de lejos y ejecuta `audit()`. `audit()` lista las piezas cuyas cajas se solapan más de un 25 %: revisa una a una que sean uniones a propósito (soporte + luz, mástil + plataforma). Luego pasa `revisar_quemados.py`.
+- La prueba del 26 dic (olas Gerstner, reflejos, luz volumetrica, gradación) **no** es el estilo por defecto. Úsala solo si el usuario lo pide.
+
 ## Pasos
 1. **Tema**: el «Short de hoy» del radar (`../informes/radar-AAAA-MM-DD.json` → `short_del_dia`).
 2. **Datos**: verificar cada cifra con 2 fuentes; buscar el «tratado cero» (el acuerdo, frontera o promesa del pasado que explica la noticia).
