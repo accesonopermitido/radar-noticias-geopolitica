@@ -76,6 +76,11 @@ El usuario quiere objetos al nivel de sus vídeos de referencia (SSD/chips, carg
 - **Forma real, no cajas:** cascos y fuselajes por secciones (`loftGeo`, `hullSpec`/`hullMesh`). Incluye cubiertas, barandillas (`railing`), ventanas con marco (`windowBand`), biseles (`rb`) y detalles que venden el objeto: luces de navegación sobre su soporte, botes en sus calzos, ruedas, antenas y radares.
 - **Modelos listos:** `blackHawk()`, `seaBase()` (buque base con helipuerto y 4 helicópteros con las ruedas sobre la cubierta), `cruiseShip()` y `phoneRig()`. Para un objeto nuevo, sigue el mismo método y añádelo a la biblioteca.
 - **Cada pieza se apoya en la cota de la de abajo.** Calcula la `y` a partir de la superficie (p. ej. `deckTop - floor*escala`); nunca a ojo. Si algo tiene ruedas o patas, deben tocar el suelo.
+- **Uniones mecánicas completas:** cada pieza se une a otra con su pieza de unión real; nunca un palo suelto que toca una rueda «de lado».
+  - Las ruedas llevan eje, buje y horquilla o brazos a ambos lados.
+  - Los amortiguadores son de dos tramos (funda oscura y vástago cromado) y nacen de un soporte o placa anclado al cuerpo.
+  - Las luces van sobre su soporte; las antenas, sobre su base.
+  - Revisa siempre las uniones con un plano muy cercano en el banco de pruebas (ver `marca/modelos/uniones.jpg`).
 - **Nada atraviesa nada:** ni objetos entre sí ni contra paredes, suelos o el agua. Los detalles pegados a una superficie (números, ventanas, ojos de buey) van a 6–12 mm de ella, con `polygonOffset` si hace falta.
 - **Colores de pintura reales:** blanco ≤ `#dcdad4` y claridad del material ≤ 0,5. Así el blanco no se quema.
 - **Banco de pruebas antes de montar el vídeo:** con `node sr.js trabajos.json` (`showroom.html`), renderiza cada modelo nuevo de cerca y de lejos y ejecuta `audit()`. `audit()` lista las piezas cuyas cajas se solapan más de un 25 %: revisa una a una que sean uniones a propósito (soporte + luz, mástil + plataforma). Luego pasa `revisar_quemados.py`.

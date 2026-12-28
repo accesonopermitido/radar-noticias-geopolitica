@@ -103,15 +103,34 @@ export function blackHawk({ color = 0x3a3f36 } = {}) {
   const tr = new THREE.Group(); tr.position.set(-4.2, 1.36, -0.1); g.add(tr);
   for (let i = 0; i < 4; i++) { const p = new THREE.Group(); p.rotation.z = i * Math.PI / 2; const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.012), dark); b.position.y = 0.31; p.add(b); tr.add(p); }
   tr.add(cy(0.05, 0.05, 0.06, dark, 0, 0, 0.0).rotateX(Math.PI / 2));
-  // landing gear: main wheels on struts, tail wheel; WHEEL BOTTOM = y -0.82 (model floor)
-  const wheel = () => { const w = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.06, 10, 20), mat(0x111111, { roughness: 0.85 })); w.add(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 14), mat(0x8a8e92, { metalness: 0.7, roughness: 0.4 })).rotateX(Math.PI / 2)); return w; };
-  for (const sd of [1, -1]) { const st = cy(0.03, 0.03, 0.5, dark, 1.0, -0.5, sd * 0.62); st.rotation.x = sd * 0.5; g.add(st); const w = wheel(); w.position.set(1.0, -0.65, sd * 0.78); g.add(w); }
-  const tw = wheel(); tw.scale.setScalar(0.7); tw.position.set(-3.55, 0, 0); g.add(tw);
-  // tail wheel must also touch the floor: lower it on a strut so its bottom is at -0.82
-  tw.position.y = -0.82 + 0.17 * 0.7 + 0.0; const ts = cy(0.025, 0.025, (0.3 - tw.position.y), dark, -3.55, (0.3 + tw.position.y) / 2, 0); g.add(ts);
+  // landing gear (real layout): sponson faired into the fuselage -> oleo strut (sleeve + chrome piston) -> axle through the hub; drag brace back to the sponson.
+  // WHEEL BOTTOM = y -0.82 (model floor)
+  const chrome = mat(0xb9bec4, { metalness: 0.95, roughness: 0.22 }), hubM = mat(0x8a8e92, { metalness: 0.7, roughness: 0.4 });
+  const link = (a, b, r, m, r2 = r) => { const L = a.distanceTo(b); const c = new THREE.Mesh(new THREE.CylinderGeometry(r2, r, L, 14), m); c.position.copy(a).add(b).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); return c; };
+  const joint = (p, r, m = dark) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m); s.position.copy(p); return s; };
+  const wheel = (R = 0.17, W = 0.12) => { const w = new THREE.Group(); const tyre = new THREE.Mesh(new THREE.TorusGeometry(R - W / 2, W / 2, 14, 28), mat(0x151515, { roughness: 0.9 })); w.add(tyre);
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(R - W * 0.55, R - W * 0.55, W * 0.82, 24), hubM); rim.rotation.x = Math.PI / 2; w.add(rim);
+    for (const f of [1, -1]) { const cap = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.22, R * 0.26, 0.012, 16), chrome); cap.rotation.x = Math.PI / 2; cap.position.z = f * W * 0.42; w.add(cap); } return w; };
+  for (const sd of [1, -1]) {
+    const C = V(1.0, -0.9 + 0.16, sd * 0.78), W = 0.12, pz = W / 2 + 0.022;
+    g.add(rb(0.62, 0.15, 0.5, 0.06, body, 1.0, -0.42, sd * 0.655));               // sponson: inner end buried in the skin (z≈0.48), outer end right above the wheel
+    const w = wheel(0.16, W); w.position.copy(C); g.add(w);
+    for (const f of [-1, 1]) { const z = C.z + f * pz;                               // fork legs either side of the tyre, from the sponson underside to the axle
+      g.add(rb(0.09, 0.012, 0.05, 0.004, dark, C.x, -0.496, z));                      // mounting plate flush under the sponson
+      g.add(link(V(C.x, -0.5, z), V(C.x, -0.6, z), 0.026, dark, 0.026));              // oleo sleeve
+      g.add(link(V(C.x, -0.6, z), V(C.x, C.y + 0.03, z), 0.017, chrome));             // piston
+      g.add(rb(0.06, 0.07, 0.03, 0.01, dark, C.x, C.y + 0.01, z)); }                  // axle lug
+    g.add(link(V(C.x, C.y, C.z - pz - 0.02), V(C.x, C.y, C.z + pz + 0.02), 0.014, chrome)); // axle
+  }
+  // tail wheel: fork with two plates either side of the tyre, axle, crown and a strut into the boom
+  { const R = 0.12, W = 0.085, C = V(-3.55, -0.9 + R, 0); const tw = wheel(R, W); tw.position.copy(C); g.add(tw);
+    for (const f of [1, -1]) g.add(rb(0.07, 0.2, 0.02, 0.008, dark, C.x, C.y + 0.08, f * (W / 2 + 0.018)));
+    g.add(link(V(C.x, C.y, -(W / 2 + 0.03)), V(C.x, C.y, W / 2 + 0.03), 0.014, chrome));
+    g.add(rb(0.08, 0.04, W + 0.08, 0.012, dark, C.x, C.y + 0.19, 0));
+    const top = V(C.x, 0.31, 0), bot = V(C.x, C.y + 0.21, 0); g.add(link(bot, top.clone().lerp(bot, 0.78), 0.02, chrome), link(top.clone().lerp(bot, 0.78), top, 0.03, dark, 0.034)); }
   // beacon light under the tail boom (mounted on the skin)
   const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), glowMat(0xff2a1a, 3)); beacon.position.set(-1.8, 0.67, 0); g.add(beacon);
-  g.userData = { rot, tr, beacon, floor: -0.82 };
+  g.userData = { rot, tr, beacon, floor: -0.9 };
   return shadows(g);
 }
 
