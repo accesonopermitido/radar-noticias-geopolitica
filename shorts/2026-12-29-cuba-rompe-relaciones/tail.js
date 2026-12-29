@@ -68,7 +68,7 @@ window.renderAt=function(t){
   else if(bt==='dipl'){ const x=ease(lin(t,B.dipl,B.emb)); p=V(EM.gateX+mix(17,12,x),mix(1.7,1.6,x),mix(33,29,x)); q=V(EM.gateX+mix(-2,0,x),1.8,mix(18,22,x)); sunOff=V(220,150,200); }
   else if(bt==='emb'){ const x=ease(lin(t,B.emb,B.vuel)); const B0=EM.B; const dz=B0.z+B0.d/2-2.5; p=V(mix(6.5,2.6,x),mix(2.6,1.9,x),dz+mix(13,5.2,x)); q=V(mix(-1,0.6,x),mix(3,1.8,x),dz); sunOff=V(160,200,220); }
   else if(bt==='vuel'){ const x=ease(lin(t,B.vuel,B.onu)); p=AIR.clone().add(V(mix(10,4,x),mix(3.6,3.0,x),mix(12,6,x))); q=AIR.clone().add(V(mix(-20,-24,x),mix(4,4.4,x),mix(-20,-26,x))); la=AIR.clone().add(V(0,0,-30)); sunOff=V(220,180,160); }
-  else if(bt==='onu'){ const x=ease(lin(t,B.onu,B.trump)); p=ONU.clone().add(V(mix(-2,2,x),mix(4.6,4.0,x),mix(14.5,11.5,x))); q=ONU.clone().add(V(0,mix(2.2,2.4,x),-3)); la=ONU.clone();
+  else if(bt==='onu'){ const x=ease(lin(t,B.onu,B.trump)); p=ONU.clone().add(V(mix(-2.6,1.2,x),mix(2.1,1.8,x),mix(-0.5,-2.2,x))); q=ONU.clone().add(V(mix(-1,0.6,x),mix(1.5,1.4,x),-7)); la=ONU.clone();
     inL.forEach((l,i)=>{ l.intensity=40; l.distance=50; l.position.copy(ONU).add(V(-10+i*10,9.5,2)); }); }
   else if(bt==='trump'){ const x=ease(lin(t,B.trump,B.cero)); const c=PH.position.clone(); p=c.clone().add(V(mix(0.32,0.2,x),mix(0.62,0.46,x),mix(0.42,0.28,x))); q=c.clone().add(V(-0.025,0.15,-0.155)); la=MIN.clone(); fov=40;
     inL.forEach((l,i)=>{ l.intensity=10; l.position.copy(MIN).add(V(2+i*2,4.6,-2)); }); key.intensity=14; key.position.copy(c).add(V(-1.2,2.4,1.4)); key.target.position.copy(c); }
@@ -76,7 +76,7 @@ window.renderAt=function(t){
   else if(bt==='cero'){ const x=ease(lin(t,40.19,B.reab)); p=V(mix(-21,-19.5,x),mix(2.2,2.4,x),mix(16.5,15.2,x)); q=V(-12,mix(9.5,6,x),8); sunOff=V(240,160,200); }
   else if(bt==='reab'){ const x=ease(lin(t,B.reab,B.fin)); p=V(mix(-1,-5,x),mix(2.4,2.2,x),mix(18.2,16.6,x)); q=V(-12,mix(6,9.5,x),8); sunOff=V(200,200,260); }
   else { const x=ease(lin(t,B.fin,B.end+1)); p=V(EM.gateX+mix(7,4,x),mix(2.0,1.8,x),mix(31,27,x)); q=V(EM.gateX-1,mix(2.4,2.0,x),19); sunOff=V(-260,50,180); }
-  p.add(V(Math.sin(t*0.9)*0.03,Math.sin(t*1.3)*0.025,0)); cam.position.copy(p); cam.lookAt(q); cam.fov=fov; cam.near=bt==='trump'?0.02:0.1; cam.updateProjectionMatrix();
+  p.add(V(Math.sin(t*0.9)*0.03,Math.sin(t*1.3)*0.025,0)); cam.position.copy(p); cam.lookAt(q); cam.fov=fov; cam.near=bt==='trump'?0.02:0.1; cam.updateProjectionMatrix(); if(window.DBG){ cam.position.set(...window.DBG.p); cam.lookAt(...window.DBG.q); cam.fov=window.DBG.fov||40; cam.near=0.02; cam.updateProjectionMatrix(); }
   sun.target.position.copy(la); sun.position.copy(la).add(sunOff);
   sky.position.copy(cam.position); const sd=sunOff.clone().normalize(); sunDisc.position.copy(cam.position).add(sd.multiplyScalar(700)); sunDisc.lookAt(cam.position);
 

@@ -96,8 +96,8 @@ const EM={};
   EM.old=[]; for(let i=0;i<8;i++){ const c=MD.classicCar({color:[0x2f6f9a,0xb83a3a,0x3a8a5a,0xd8a840,0x1a1a1a,0x6a3a5a][i%6],roof:[0xcfc8b8,0x1a1a1a][i%2]}); c.userData.lane=i%2; c.userData.x0=-170+i*46; c.userData.v=(i%2?-1:1)*(7+rnd(i+5)*3); embG.add(c); EM.old.push(c); }
   EM.suvs=[0,1,2].map(i=>{ const s=MD.suv({color:0x0c0d0f,plate:'CD 10'+(i+1)}); embG.add(s); return s; });
   // people: 1961 queue at the gate (visa applicants), 2015 crowd at the flag raising, three marines at the pole
-  EM.queue=[]; for(let i=0;i<26;i++){ const p=person([0xd8d0c0,0x3a4a5a,0x8a6a4a,0xc8b8a0,0x5a3a2a][i%5],0.95,{skin:[0x8a6a52,0xa07a5a,0x6a4a3a][i%3]}); p.position.set(gateX+gateW/2+2+i*1.1+rnd(i)*0.3,0,fenceZ+2.2+rnd(i+4)*0.6); p.rotation.y=-Math.PI/2; embG.add(p); EM.queue.push(p); }
-  EM.crowd=[]; for(let i=0;i<34;i++){ const p=person([0xe0dcd2,0x3a5a8a,0xc84a3a,0x2a2a2a,0xd8c8a0][i%5],0.95,{skin:[0x8a6a52,0xa07a5a,0x6a4a3a][i%3]}); p.position.set(-24+(i%12)*1.4+rnd(i)*0.4,0.02,3+Math.floor(i/12)*1.5+rnd(i+2)*0.4); p.rotation.y=Math.atan2(-12-p.position.x,8-p.position.z); embG.add(p); EM.crowd.push(p); }
+  EM.queue=[]; for(let i=0;i<26;i++){ const p=person([0xd8d0c0,0x3a4a5a,0x8a6a4a,0xc8b8a0,0x5a3a2a][i%5],0.95,{skin:[0x8a6a52,0xa07a5a,0x6a4a3a][i%3]}); p.position.set(gateX+gateW/2+2+i*1.1+rnd(i)*0.3,0.3,fenceZ+2.6+rnd(i+4)*0.5); p.rotation.y=-Math.PI/2; embG.add(p); EM.queue.push(p); }
+  EM.crowd=[]; for(let i=0;i<34;i++){ const p=person([0xe0dcd2,0x3a5a8a,0xc84a3a,0x2a2a2a,0xd8c8a0][i%5],0.95,{skin:[0x8a6a52,0xa07a5a,0x6a4a3a][i%3]}); p.position.set(-24+(i%12)*1.4+(Math.floor(i/12)%2)*0.7+(rnd(i)-0.5)*0.25,0.02,3+Math.floor(i/12)*1.6+(rnd(i+2)-0.5)*0.2); p.rotation.y=Math.atan2(-12-p.position.x,8-p.position.z); embG.add(p); EM.crowd.push(p); }
   EM.marines=[0,1,2].map(i=>{ const p=person(0x1c2230,1.0,{skin:[0x8a6a52,0x6a4a3a,0xa07a5a][i]}); const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.118,0.112,0.07,20),PM(0xe8e6e0,{r:0.5})); cap.position.set(0,1.79,0.0); p.add(cap); p.position.set(-12.9+i*0.0,0.02,9.2+i*0.9); p.rotation.y=-Math.PI/2; embG.add(p); return p; });
 }
 const ocean2=ocean; // the shared animated ocean is moved under the active set
@@ -117,9 +117,7 @@ const MIN=V(-3000,0,-3000); const minG=new THREE.Group(); minG.position.copy(MIN
   for(const x of [-2.4,2.4]){ const f=poleFlag('cu',3.3,1.4); f.position.set(x,0,-6.4); minG.add(f); f.userData.f.rotation.y=x<0?0.3:-0.3; }
   // journalists on chairs (each chair: seat, back, four legs on the floor), TV cameras on tripods
   const chairM=PM(0x2a2c30,{r:0.5,m:0.3}), seatM=PM(0x3a4a6a,{r:0.7});
-  for(let r=0;r<3;r++) for(let i=0;i<6;i++){ const x=-5+i*2, z=0.5+r*1.9; const ch=new THREE.Group(); ch.add(rbox(0.5,0.08,0.5,0.03,seatM).translateY(0.46)); ch.add(rbox(0.5,0.5,0.06,0.03,seatM).translateY(0.74).translateZ(0.24));
-    for(const [a,b] of [[-0.21,-0.21],[0.21,-0.21],[-0.21,0.21],[0.21,0.21]]) ch.add(cyl(0.018,0.018,0.42,chairM,a,0.21,b,6)); ch.position.set(x,0,z); minG.add(shadowAll(ch));
-    if(rnd(r*7+i)<0.8){ const p=person([0x3a4a5a,0xd8d0c0,0x5a3a2a,0x2a2a2a][(r+i)%4],0.95,{sit:true,skin:[0x8a6a52,0xa07a5a,0x6a4a3a][i%3]}); p.position.set(x,0.08,z-0.1); p.rotation.y=Math.PI; minG.add(p); } }
+  for(let r=0;r<3;r++) for(let i=0;i<6;i++){ const x=-5+i*2, z=0.5+r*1.9; const sit=rnd(r*7+i)<0.8; const o=sit?MD.seated({chairOpts:{style:'stack',color:0x3a4a6a},humanOpts:{seed:40+r*6+i,outfit:(r+i)%2?'casual':'suit',top:[0x3a4a5a,0xd8d0c0,0x5a3a2a,0x2a2a2a][(r+i)%4]}}):MD.chair({style:'stack',color:0x3a4a6a}); o.position.set(x,0,z); o.rotation.y=Math.PI; minG.add(o); }
   for(const x of [-6,6]){ const tg=new THREE.Group(); const head=V(0,1.55,0); for(let k=0;k<3;k++){ const a=k/3*Math.PI*2; tg.add(link(head,V(Math.cos(a)*0.55,0,Math.sin(a)*0.55),0.02,chairM)); }
     tg.add(rbox(0.5,0.32,0.26,0.05,PM(0x1a1a1c,{r:0.4})).translateY(1.55+0.16+0.02)); const lens=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.1,0.32,18),PM(0x101010,{r:0.3})); lens.rotation.x=Math.PI/2; lens.position.set(0,1.75,-0.28); tg.add(lens);
     const rec=new THREE.Mesh(new THREE.SphereGeometry(0.015,8,6),glowM(0xff2010,1.2)); rec.position.set(0.18,1.85,-0.13); tg.add(rec); tg.position.set(x,0,4.8); tg.lookAt(MIN.clone().add(V(0,1.5,-4))); tg.rotation.x=0; tg.rotation.z=0; minG.add(shadowAll(tg)); }
@@ -205,23 +203,25 @@ const ONU=V(3000,0,3000); const onuG=new THREE.Group(); onuG.position.copy(ONU);
   mural.position.set(0,6.4,-D/2+0.012); onuG.add(mural); const back=new THREE.Mesh(new THREE.PlaneGeometry(W,H),PM(0x2a3a5a,{r:0.85})); back.position.set(0,H/2,-D/2); onuG.add(back);
   for(const s of [-1,1]){ const sw=new THREE.Mesh(new THREE.PlaneGeometry(D,H),PM(0xc8b890,{r:0.8,noise:402,rep:4,bump:0.3})); sw.rotation.y=-s*Math.PI/2; sw.position.set(s*W/2,H/2,0); onuG.add(sw); }
   const ce=new THREE.Mesh(new THREE.PlaneGeometry(W,D),PM(0xd8d0c0,{r:0.9})); ce.rotation.x=Math.PI/2; ce.position.y=H; onuG.add(ce);
-  // horseshoe table: an annulus sector extruded upward (solid front panel), wood top with a lip
-  const R1=9.2,R0=7.6, a0=-Math.PI*0.08, a1=Math.PI*1.08; const sh=new THREE.Shape(); sh.absarc(0,0,R1,a0,a1,false); sh.absarc(0,0,R0,a1,a0,true); sh.closePath();
-  const tbl=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.72,bevelEnabled:false,curveSegments:64}),PM(0xe0dcd0,{r:0.7})); tbl.rotation.x=-Math.PI/2; tbl.position.set(0,0,2); onuG.add(tbl);
-  const topM=PM(0x6a4a2a,{r:0.4,cc:0.5}); const tp=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.05,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.05,bevelSegments:2,curveSegments:64}),topM); tp.rotation.x=-Math.PI/2; tp.position.set(0,0.72+0.02,2); onuG.add(tp);
-  const cM=PM(0x2a3a5a,{r:0.6}), legM=PM(0x2a2c30,{r:0.4,m:0.7});
-  for(let i=0;i<15;i++){ const a=mix(a0+0.12,a1-0.12,i/14); const x=Math.cos(a)*(R1+0.8), z=2-Math.sin(a)*(R1+0.8); const ch=new THREE.Group();
-    ch.add(rbox(0.6,0.12,0.6,0.05,cM).translateY(0.5)); ch.add(rbox(0.6,0.8,0.1,0.05,cM).translateY(0.95).translateZ(0.28)); ch.add(cyl(0.04,0.04,0.38,legM,0,0.25,0,8));
-    for(let k=0;k<5;k++){ const b=k/5*Math.PI*2; ch.add(link(V(0,0.08,0),V(Math.cos(b)*0.32,0.04,Math.sin(b)*0.32),0.025,legM)); const cw=new THREE.Mesh(new THREE.SphereGeometry(0.04,8,6),legM); cw.position.set(Math.cos(b)*0.32,0.04,Math.sin(b)*0.32); ch.add(cw); }
-    ch.position.set(x,0,z); ch.rotation.y=Math.atan2(x,z-2)+Math.PI; onuG.add(shadowAll(ch));
-    const p=person([0x1e222a,0x2a2e3a,0x3a2a2a][i%3],0.95,{sit:true,skin:[0x8a6a52,0xa07a5a,0x6a4a3a,0xc89a7a][i%4]}); p.position.set(x*0.985,0.1,2-(2-z)*0.985); p.rotation.y=Math.atan2(-x,-(z-2)); onuG.add(p);
-    const np=texPlane(canvasTex(256,64,(g)=>{ g.fillStyle='#e8e4d8'; g.fillRect(0,0,256,64); g.fillStyle='#1a1a1a'; g.font='700 30px "Barlow Condensed"'; g.textAlign='center'; g.fillText(['Cuba','United States','China','France','Russian Federation','United Kingdom','Panama','Denmark','Greece','Pakistan','Somalia','Bahrain','Colombia','Liberia','Latvia'][i],128,42); }),0.5,0.13);
-    const nx=Math.cos(a)*(R1-0.25), nz=2-Math.sin(a)*(R1-0.25); np.position.set(nx,0.79+0.065,nz); np.rotation.y=Math.atan2(nx,nz-2); onuG.add(np); }
-  const it=new THREE.Group(); it.add(rbox(7,0.06,1.4,0.02,topM).translateY(0.74)); it.add(rbox(6.8,0.7,1.2,0.04,PM(0xe0dcd0,{r:0.7})).translateY(0.36)); it.position.set(0,0,2.5); onuG.add(shadowAll(it));
-  for(let i=0;i<4;i++){ const p=person(0x2a2e3a,0.95,{sit:true}); p.position.set(-2.4+i*1.6,0.1,1.1); onuG.add(p); }
+  // horseshoe table (centre (0,2), opening toward +z): thin wood top at y 0.76 on legs, modesty panel set back near the inner edge,
+  // so the delegates' knees go under the top; delegates sit on swivel chairs outside the outer edge, facing the centre
+  const R1=8.8,R0=7.8, a0=-Math.PI*0.06, a1=Math.PI*1.06, C=V(0,0,2);
+  const sh=new THREE.Shape(); sh.absarc(0,0,R1,a0,a1,false); sh.absarc(0,0,R0,a1,a0,true); sh.closePath();
+  const topM=PM(0x6a4a2a,{r:0.4,cc:0.5}); const tp=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.05,bevelEnabled:false,curveSegments:96}),topM); tp.rotation.x=-Math.PI/2; tp.position.set(0,0.71,2); tp.castShadow=tp.receiveShadow=true; onuG.add(tp);
+  const edge=new THREE.Mesh(new THREE.CylinderGeometry(R1,R1,0.05,128,1,true,a0+Math.PI/2,a1-a0),PM(0x4a3018,{r:0.45,side:THREE.DoubleSide})); edge.position.set(0,0.735,2); onuG.add(edge);
+  const pnl=new THREE.Mesh(new THREE.CylinderGeometry(R0+0.1,R0+0.1,0.6,128,1,true,a0+Math.PI/2,a1-a0),PM(0xd0ccc0,{r:0.75,side:THREE.DoubleSide})); pnl.position.set(0,0.4,2); pnl.receiveShadow=true; onuG.add(pnl);
+  const legM=PM(0x2a2c30,{r:0.4,m:0.7});
+  for(let k=0;k<=10;k++){ const a=mix(a0+0.02,a1-0.02,k/10); for(const rr of [R0+0.16,R1-0.12]){ if(rr>R1-0.2 && k%5) continue; onuG.add(cyl(0.035,0.035,0.7,legM,Math.cos(a)*rr,0.355,2-Math.sin(a)*rr,10)); } }
+  const names=['Cuba','United States','China','France','Russian Federation','United Kingdom','Panama','Denmark','Greece','Pakistan','Somalia','Bahrain','Colombia','Latvia','Liberia'];
+  for(let i=0;i<15;i++){ const a=mix(a0+0.1,a1-0.1,i/14); const ca=Math.cos(a), sa=Math.sin(a); const d=V(-ca,0,sa); const yaw=Math.atan2(d.x,d.z);
+    const Rs=R1+0.34; const s=MD.seated({chairOpts:{style:'conference',color:0x2a3a5a},humanOpts:{seed:i+20,top:[0x1e222a,0x2a2e3a,0x3a2a2a,0x22262e][i%4],hands:'table',tableY:0.76,female:i%4===1}});
+    s.position.set(ca*Rs,0,2-sa*Rs); s.rotation.y=yaw; onuG.add(s);
+    const mic=MD.deskMic(); const Rm=R1-0.5; mic.position.set(ca*Rm+(-sa)*0.18*0,0.76,2-sa*Rm); mic.rotation.y=yaw+Math.PI; mic.position.x+=Math.cos(a+Math.PI/2)*0.25; mic.position.z-=Math.sin(a+Math.PI/2)*0.25; onuG.add(mic);
+    const tc=MD.tentCard(names[i],0.34); const Rt=R0+0.14; tc.position.set(ca*Rt,0.76,2-sa*Rt); tc.rotation.y=yaw; onuG.add(tc);
+    const pap=new THREE.Mesh(new THREE.PlaneGeometry(0.21,0.297),PM(0xdcd8cc,{r:0.8})); pap.rotation.x=-Math.PI/2; pap.rotation.z=-yaw+0.1*(i%2?1:-1); const Rp=R1-0.28; pap.position.set(ca*Rp,0.762,2-sa*Rp); onuG.add(pap); }
   const uf=poleFlag('un',4.5,1.8); uf.position.set(-13,0,-12); onuG.add(uf);
   for(let i=0;i<4;i++){ const pn=new THREE.Mesh(new THREE.PlaneGeometry(6,1.2),glowM(0xfff4e0,1.0)); pn.rotation.x=Math.PI/2; pn.position.set(-12+i*8,H-0.01,0); onuG.add(pn); }
-  for(let i=0;i<12;i++){ const ch=rbox(0.6,0.9,0.6,0.08,cM); ch.position.set(-14+i*2.5,0.45,13); onuG.add(ch); }
+  for(let i=0;i<14;i++){ const ch=MD.chair({style:'stack',color:0x2a3a5a}); ch.position.set(-13+i*2,0,16.5); ch.rotation.y=Math.PI; onuG.add(ch); }
 }
 
 /* ---------------------------------------------------------------- FX list */
