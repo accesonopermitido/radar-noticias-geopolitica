@@ -80,6 +80,13 @@ El usuario quiere objetos al nivel de sus vídeos de referencia (SSD/chips, carg
   - Las ruedas llevan eje, buje y horquilla o brazos a ambos lados.
   - Los amortiguadores son de dos tramos (funda oscura y vástago cromado) y nacen de un soporte o placa anclado al cuerpo.
   - Las luces van sobre su soporte; las antenas, sobre su base.
+- **Coches:** llanta con radios que van del buje al aro, sin salirse al neumático. Disco y pinza detrás. El paso de rueda tiene forro oscuro (`wheelWell`). Ninguna moldura ni barra cruza por delante de la rueda.
+- **Personas:** usa siempre `MD.human()`, nunca muñecos de cápsula sin cara.
+  - Lleva cara (nariz, ojos, cejas, orejas), pelo o calva, cuello, chaqueta o camiseta, manos y zapatos.
+  - Las articulaciones son esferas del mismo radio que el miembro.
+  - Tiene las poses `stand`, `sit` (asiento a 0,5 m) y `walk`.
+- **Vegetación:** usa `MD.palm()` (tronco anillado y curvo, hojas pinnadas, cocos) y `MD.tree()` (ramas con copa irregular). Nunca hojas hechas con cajas ni árboles de tres esferas.
+- **Recorridos de vehículos:** si un coche cruza una acera, la acera lleva vado a ras de calzada. Ninguna rueda se hunde en un bordillo ni en el suelo.
   - Revisa siempre las uniones con un plano muy cercano en el banco de pruebas (ver `marca/modelos/uniones.jpg`).
 - **Nada atraviesa nada:** ni objetos entre sí ni contra paredes, suelos o el agua. Los detalles pegados a una superficie (números, ventanas, ojos de buey) van a 6–12 mm de ella, con `polygonOffset` si hace falta.
 - **Colores de pintura reales:** blanco ≤ `#dcdad4` y claridad del material ≤ 0,5. Así el blanco no se quema.
