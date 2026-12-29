@@ -276,3 +276,128 @@ export function phoneRig() {
   g.userData = { screen: scrM, H, legLen: 0.06 * 0.95 + 0.04 };
   return g;
 }
+
+/* ======================= cars (side profile extruded across the width; wheels sit inside real arches) ======================= */
+function profileShape(pts) { const s = new THREE.Shape(); pts.forEach((p, i) => { if (p.arc) s.absarc(p.arc[0], p.arc[1], p.arc[2], 0, Math.PI, false); else i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]); }); s.closePath(); return s; }
+function extrudeX(shape, width, m, bevel = 0.05) { const g = new THREE.ExtrudeGeometry(shape, { depth: width - bevel * 2, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 20 }); g.translate(0, 0, -(width - bevel * 2) / 2); return new THREE.Mesh(g, m); }
+const glassCar = () => new THREE.MeshPhysicalMaterial({ color: 0x0a0f14, roughness: 0.14, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.12, envMapIntensity: 0.55 });
+export function carWheel(R = 0.37, W = 0.24, { rim = 0xb8bcc0, spokes = 5 } = {}) {
+  const w = new THREE.Group(); const tyre = new THREE.Mesh(new THREE.TorusGeometry(R - W * 0.42, W * 0.42, 14, 32), mat(0x141414, { roughness: 0.92 })); tyre.scale.z = W / (W * 0.84); w.add(tyre);
+  const rimM = mat(rim, { metalness: 0.85, roughness: 0.3 });
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.6, R * 0.6, W * 0.7, 28), mat(0x2a2c2f, { metalness: 0.6, roughness: 0.5 })); disc.rotation.x = Math.PI / 2; w.add(disc);
+  for (let i = 0; i < spokes; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(R * 0.11, R * 1.12, 0.03), rimM); s.rotation.z = i / spokes * Math.PI * 2; s.position.z = W * 0.36; w.add(s); }
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.16, R * 0.16, 0.05, 16), rimM); hub.rotation.x = Math.PI / 2; hub.position.z = W * 0.37; w.add(hub);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(R * 0.6, 0.018, 8, 32), rimM); lip.position.z = W * 0.35; w.add(lip);
+  return w;
+}
+/* modern SUV: 5.1 m long, 2.0 m wide; wheels touch y = 0; front = +x */
+export function suv({ color = 0x0f1012, plate = 'CD 1234' } = {}) {
+  const g = new THREE.Group(); const paint = mat(color, { roughness: 0.28, metalness: 0.55, clearcoat: 1, clearcoatRoughness: 0.08 }); const trim = mat(0x18191b, { roughness: 0.55 }), chrome = mat(0xc8ccd0, { metalness: 1, roughness: 0.15 });
+  const R = 0.38, fx = 1.58, rx = -1.48, ar = R + 0.07;
+  const lower = profileShape([[-2.5, 0.42], [-2.55, 0.92], [-2.45, 1.16], [1.5, 1.14], [2.38, 1.02], [2.56, 0.82], [2.52, 0.42], [fx + ar, 0.42], { arc: [fx, R, ar] }, [rx + ar, 0.42], { arc: [rx, R, ar] }]);
+  g.add(extrudeX(lower, 2.0, paint, 0.07));
+  const gh = profileShape([[-2.42, 1.12], [-2.28, 1.76], [-2.05, 1.82], [0.45, 1.82], [0.7, 1.76], [1.52, 1.12]]); const cab = extrudeX(gh, 1.74, paint, 0.06); g.add(cab);
+  // windows: one panel per side split by B and C pillars (thin dark strips on top of the glass); windshield + rear glass on the sloped faces
+  const sideWin = profileShape([[-2.2, 1.2], [-2.1, 1.7], [0.55, 1.7], [1.3, 1.2]]);
+  for (const sd of [1, -1]) { const wm = new THREE.Mesh(new THREE.ShapeGeometry(sideWin), glassCar()); wm.position.z = sd * (0.87 + 0.007); if (sd < 0) wm.rotation.y = Math.PI, wm.scale.x = -1; g.add(wm);
+    for (const px of [-0.95, 0.15]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.52), trim); p.position.set(px, 1.45, sd * (0.87 + 0.011)); if (sd < 0) p.rotation.y = Math.PI; g.add(p); }
+    const mir = rb(0.22, 0.14, 0.2, 0.05, paint, 1.2, 1.22, sd * 1.06); g.add(mir); g.add(rb(0.06, 0.05, 0.08, 0.02, trim, 1.22, 1.2, sd * 0.985));
+    for (const hx of [-0.6, 0.55]) g.add(rb(0.24, 0.04, 0.03, 0.012, chrome, hx, 1.06, sd * 1.012));
+    g.add(rb(4.0, 0.12, 0.03, 0.02, trim, 0.0, 0.52, sd * 1.008)); }
+  const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.62, Math.hypot(0.82, 0.64) * 0.92), glassCar()); ws.position.set(1.12 + 0.045, 1.43 + 0.057, 0); ws.rotation.set(0, Math.PI / 2, 0); ws.rotateX(-Math.atan2(0.82, 0.64)); g.add(ws);
+  const rw = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 0.5), glassCar()); rw.position.set(-2.414, 1.475, 0); rw.rotation.set(0, -Math.PI / 2, 0); rw.rotateX(-0.21); g.add(rw);
+  // front: grille, headlights, bumper; rear: tail lights, plate
+  g.add(rb(0.05, 0.32, 1.1, 0.03, trim, 2.565, 0.74, 0)); for (let i = 0; i < 4; i++) g.add(rb(0.02, 0.025, 1.04, 0.01, chrome, 2.585, 0.62 + i * 0.08, 0));
+  for (const sd of [1, -1]) { const hl = rb(0.06, 0.12, 0.36, 0.04, glowMat(0xf2efe6, 1.3), 2.47, 0.96, sd * 0.68); hl.rotation.z = -0.5; g.add(hl);
+    g.add(rb(0.06, 0.2, 0.12, 0.03, glowMat(0xff2018, 1.0), -2.55, 1.0, sd * 0.88)); }
+  g.add(rb(0.12, 0.2, 2.0, 0.06, trim, 2.56, 0.5, 0)); g.add(rb(0.12, 0.2, 2.0, 0.06, trim, -2.56, 0.5, 0));
+  const pt = canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#e8e4d8'; c.fillRect(0, 0, w, h); c.strokeStyle = '#222'; c.lineWidth = 4; c.strokeRect(3, 3, w - 6, h - 6); c.fillStyle = '#1a1a1a'; c.font = '700 40px "IBM Plex Mono"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(plate, w / 2, h / 2 + 2); });
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.13), new THREE.MeshStandardMaterial({ map: pt, roughness: 0.5 })); pl.position.set(-2.585, 0.74, 0); pl.rotation.y = -Math.PI / 2; g.add(pl);
+  const wheels = []; for (const x of [fx, rx]) for (const sd of [1, -1]) { const w = carWheel(R, 0.25); w.position.set(x, R, sd * 0.84); if (sd < 0) w.rotation.y = Math.PI; g.add(w); wheels.push(w); }
+  g.userData = { wheels, R, len: 5.1 };
+  return shadows(g);
+}
+/* 1950s sedan (Havana classic): long hood, fins, chrome; wheels touch y = 0 */
+export function classicCar({ color = 0x2f6f9a, roof = 0xcfc8b8 } = {}) {
+  const g = new THREE.Group(); const paint = mat(color, { roughness: 0.3, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1 }), roofM = mat(roof, { roughness: 0.35, clearcoat: 1 }), chrome = mat(0xd0d4d8, { metalness: 1, roughness: 0.12 }), trim = mat(0x1a1a1a, { roughness: 0.6 });
+  const R = 0.36, fx = 1.62, rx = -1.55, ar = R + 0.06;
+  const lower = profileShape([[-2.75, 0.4], [-2.8, 0.82], [-2.7, 1.02], [-1.9, 1.06], [2.5, 1.0], [2.72, 0.86], [2.74, 0.4], [fx + ar, 0.4], { arc: [fx, R, ar] }, [rx + ar, 0.4], { arc: [rx, R, ar] }]);
+  g.add(extrudeX(lower, 1.98, paint, 0.08));
+  for (const sd of [1, -1]) { const fin = profileShape([[-2.78, 0.98], [-2.6, 1.22], [-1.6, 1.04]]); const f = extrudeX(fin, 0.12, paint, 0.03); f.position.z = sd * 0.86; g.add(f); g.add(rb(0.05, 0.12, 0.1, 0.03, glowMat(0xff2018, 1.0), -2.79, 1.0, sd * 0.86)); }
+  const gh = profileShape([[-1.5, 1.04], [-1.2, 1.56], [0.55, 1.58], [1.05, 1.04]]); g.add(extrudeX(gh, 1.62, roofM, 0.07));
+  const sideWin = profileShape([[-1.3, 1.1], [-1.1, 1.5], [0.5, 1.52], [0.92, 1.1]]);
+  for (const sd of [1, -1]) { const wm = new THREE.Mesh(new THREE.ShapeGeometry(sideWin), glassCar()); wm.position.z = sd * (0.81 + 0.006); if (sd < 0) wm.rotation.y = Math.PI, wm.scale.x = -1; g.add(wm);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 0.42), roofM); p.position.set(-0.3, 1.3, sd * (0.81 + 0.01)); if (sd < 0) p.rotation.y = Math.PI; g.add(p);
+    g.add(rb(4.6, 0.04, 0.03, 0.015, chrome, 0, 0.78, sd * 1.0)); }
+  const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.5, Math.hypot(0.5, 0.54)), glassCar()); ws.position.set(0.808 + 0.059, 1.30 + 0.055, 0); ws.rotation.set(0, Math.PI / 2, 0); ws.rotateX(-Math.atan2(0.5, 0.54)); g.add(ws);
+  g.add(rb(0.16, 0.18, 2.06, 0.07, chrome, 2.76, 0.5, 0)); g.add(rb(0.16, 0.18, 2.06, 0.07, chrome, -2.82, 0.5, 0));
+  g.add(rb(0.04, 0.22, 1.3, 0.03, chrome, 2.755, 0.74, 0));
+  for (const sd of [1, -1]) { const hl = new THREE.Mesh(new THREE.CircleGeometry(0.13, 20), glowMat(0xfff2d0, 1.2)); hl.position.set(2.745, 0.86, sd * 0.72); hl.rotation.y = Math.PI / 2; g.add(hl); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.02, 8, 24), chrome); ring.position.copy(hl.position); ring.rotation.y = Math.PI / 2; g.add(ring); }
+  const wheels = []; for (const x of [fx, rx]) for (const sd of [1, -1]) { const w = carWheel(R, 0.23, { rim: 0xe8e8e8, spokes: 0 }); const ww = new THREE.Mesh(new THREE.RingGeometry(R * 0.5, R * 0.75, 24), mat(0xece8de, { roughness: 0.5 })); ww.position.z = 0.118; w.add(ww); w.position.set(x, R, sd * 0.83); if (sd < 0) w.rotation.y = Math.PI; g.add(w); wheels.push(w); }
+  g.userData = { wheels, R, len: 5.6 };
+  return shadows(g);
+}
+
+/* ======================= narrow-body airliner (≈38 m), gear resting on y = 0, nose = +x ======================= */
+export function airliner({ livery = 0x1f4f8a, name = '' } = {}) {
+  const g = new THREE.Group(); const white = mat(0xd8dadc, { roughness: 0.35, metalness: 0.2, clearcoat: 0.6 }), belly = mat(0xa9adb2, { roughness: 0.4, metalness: 0.3 }), liv = mat(livery, { roughness: 0.35, clearcoat: 0.6 }), dark = mat(0x1d1f22, { roughness: 0.5, metalness: 0.4 }), chrome = mat(0xc0c4c8, { metalness: 0.95, roughness: 0.2 });
+  const L = 38, Rf = 1.9, cyY = 3.75; // fuselage axis height: belly at cyY - Rf = 1.85
+  const rr = u => u > 0.86 ? Rf * Math.pow(Math.max(0, 1 - (u - 0.86) / 0.14), 0.5) * 0.98 + 0.03 : (u < 0.2 ? Rf * (0.35 + 0.65 * Math.pow(u / 0.2, 0.45)) : Rf);
+  const yo = u => u < 0.2 ? Rf * 0.62 * Math.pow(1 - u / 0.2, 1.6) : 0;
+  const fus = loftGeo(90, 40, (u, v) => { const th = v * Math.PI * 2, r = rr(u); return V(mix(-L / 2, L / 2, u), cyY + yo(u) + Math.sin(th) * r * 1.03, Math.cos(th) * r); }, { closed: true, capStart: true, capEnd: true });
+  { const p = fus.attributes.position, c = []; const W = new THREE.Color(0xd8dadc), Lc = new THREE.Color(livery), Bc = new THREE.Color(0xa9adb2); for (let i = 0; i < p.count; i++) { const y = p.getY(i) - cyY, x = p.getX(i); const col = y < -0.55 ? Bc : (y < -0.25 && x > -L / 2 + 6 ? Lc : W); c.push(col.r, col.g, col.b); } fus.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); }
+  g.add(new THREE.Mesh(fus, mat(0xffffff, { vertexColors: true, roughness: 0.35, metalness: 0.2, clearcoat: 0.6 })));
+  // cabin windows and doors (flush on the skin)
+  const winT = canvasTex(2048, 64, (c, w, h) => { c.clearRect(0, 0, w, h); for (let i = 0; i < 52; i++) { const x = 40 + i * 37.5; c.fillStyle = '#1a2028'; c.beginPath(); c.roundRect(x, 18, 16, 26, 7); c.fill(); } c.strokeStyle = '#8a8e94'; c.lineWidth = 3; c.strokeRect(6, 6, 28, 54); c.strokeRect(w - 34, 6, 28, 54); });
+  for (const sd of [1, -1]) { const wp = new THREE.Mesh(new THREE.PlaneGeometry(26, 0.8), new THREE.MeshStandardMaterial({ map: winT, transparent: true, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); wp.position.set(-0.5, cyY + 0.42, sd * (Rf + 0.012)); if (sd < 0) wp.rotation.y = Math.PI; g.add(wp); }
+  // cockpit windows
+  for (const sd of [1, -1]) { const cw = rb(0.8, 0.32, 0.02, 0.06, mat(0x10151b, { roughness: 0.05, clearcoat: 1 }), L / 2 - 3.0, cyY + 0.95, sd * 1.12); cw.rotation.y = -sd * 0.55; cw.rotation.x = sd * 0.35; g.add(cw); }
+  // wings (swept, dihedral) attached at the lower fuselage, with engines on pylons
+  const wing = new THREE.Shape(); wing.moveTo(0, 0); wing.lineTo(-4.2, 0); wing.lineTo(-9.0, 15.5); wing.lineTo(-7.6, 15.5); wing.lineTo(1.6, 1.2); wing.lineTo(0, 0);
+  for (const sd of [1, -1]) { const wg = new THREE.ExtrudeGeometry(wing, { depth: 0.32, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 }); const wm = new THREE.Mesh(wg, white); wm.rotation.x = sd * Math.PI / 2; wm.rotation.z = 0; wm.position.set(2.0, cyY - 1.15, sd * 0.2); const piv = new THREE.Group(); piv.add(wm); piv.rotation.x = -sd * 0.07; g.add(piv);
+    const wl = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.4, 0.12), liv); wl.position.set(-7.0 + 2.0 + 0.3, cyY - 1.15 + 0.7 + 15.5 * Math.sin(0.07), sd * 15.55); wl.rotation.z = -0.2; g.add(wl);
+    // engine: wing lower surface at span s=5 is ~ y = cyY-1.15-0.16+5*sin(0.07)
+    const ez = sd * 5.2, ex = 2.0 + 1.6 - 5.2 * 0.31 + 1.6, wy = cyY - 1.15 - 0.2 + 5.2 * Math.sin(0.07);
+    const nac = loftGeo(24, 24, (u, v) => { const th = v * Math.PI * 2; const r = u < 0.1 ? mix(0.78, 0.86, u / 0.1) : (u > 0.75 ? mix(0.86, 0.45, (u - 0.75) / 0.25) : 0.86); return V(mix(1.9, -1.9, u), Math.sin(th) * r, Math.cos(th) * r); }, { closed: true, capEnd: true });
+    const eg = new THREE.Group(); eg.add(new THREE.Mesh(nac, white)); const intake = new THREE.Mesh(new THREE.CircleGeometry(0.76, 28), dark); intake.position.x = 1.88; intake.rotation.y = Math.PI / 2; eg.add(intake);
+    const spin = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.4, 16), chrome); spin.rotation.z = -Math.PI / 2; spin.position.x = 1.9; eg.add(spin);
+    const ecy = wy - 0.5 - 0.86; eg.position.set(ex, ecy, ez); g.add(eg);
+    g.add(rb(2.2, wy - (ecy + 0.8) + 0.12, 0.25, 0.08, white, ex - 0.4, (wy + ecy + 0.8) / 2, ez)); }
+  // tail: fin + stabilisers
+  const fin = new THREE.Shape(); fin.moveTo(0, 0); fin.lineTo(5.6, 0); fin.lineTo(2.2, 7.0); fin.lineTo(0.6, 7.0); fin.lineTo(-1.0, 0.6); fin.lineTo(0, 0);
+  const fm = new THREE.Mesh(new THREE.ExtrudeGeometry(fin, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 }), liv); fm.position.set(-L / 2 + 0.6, cyY + 1.1, -0.15); g.add(fm);
+  const stab = new THREE.Shape(); stab.moveTo(0, 0); stab.lineTo(3.4, 0); stab.lineTo(0.9, 6.0); stab.lineTo(-0.3, 6.0); stab.lineTo(0, 0);
+  for (const sd of [1, -1]) { const sm = new THREE.Mesh(new THREE.ExtrudeGeometry(stab, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 }), white); sm.rotation.x = sd * Math.PI / 2; sm.position.set(-L / 2 + 1.4, cyY + 0.6, sd * 0.1); g.add(sm); }
+  if (name) { const nt = canvasTex(1024, 128, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#' + livery.toString(16).padStart(6, '0'); c.font = '800 96px "Barlow Condensed"'; c.textBaseline = 'middle'; c.fillText(name, 10, h / 2); });
+    for (const sd of [1, -1]) { const np = new THREE.Mesh(new THREE.PlaneGeometry(8, 1), new THREE.MeshStandardMaterial({ map: nt, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); np.position.set(4, cyY + 1.05, sd * (Rf * 0.93 + 0.02)); if (sd < 0) np.rotation.y = Math.PI; g.add(np); } }
+  // landing gear: nose leg from the fuselage belly to the nose wheels; mains from the wing root to twin wheels. All wheels touch y = 0.
+  const link = (a, b, r, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, a.distanceTo(b), 12), m); c.position.copy(a).add(b).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); return c; };
+  const tyre = (Rw, W) => { const w = new THREE.Group(); const t = new THREE.Mesh(new THREE.TorusGeometry(Rw - W * 0.45, W * 0.45, 12, 28), mat(0x141414, { roughness: 0.9 })); w.add(t); const h = new THREE.Mesh(new THREE.CylinderGeometry(Rw * 0.52, Rw * 0.52, W * 0.85, 20), mat(0x9aa0a6, { metalness: 0.7, roughness: 0.35 })); h.rotation.x = Math.PI / 2; w.add(h); return w; };
+  { const nx = L / 2 - 5.2, Rw = 0.36; const top = V(nx, cyY - rr(0.85) * 1.03 + 0.35, 0); const ax = V(nx, Rw, 0); g.add(link(top, ax, 0.09, chrome)); g.add(link(V(nx, Rw, -0.3), V(nx, Rw, 0.3), 0.05, chrome)); for (const sd of [1, -1]) { const w = tyre(Rw, 0.22); w.position.set(nx, Rw, sd * 0.2); g.add(w); }
+    g.add(rb(0.5, 0.3, 0.3, 0.06, dark, nx, top.y + 0.02, 0)); }
+  for (const sd of [1, -1]) { const mx = -0.8, mz = sd * 2.9, Rw = 0.56; const top = V(mx, cyY - 1.15 - 0.15 + 2.9 * Math.sin(0.07), mz); const ax = V(mx, Rw, mz);
+    g.add(link(top, ax, 0.14, chrome)); g.add(link(V(mx, Rw, mz - 0.45), V(mx, Rw, mz + 0.45), 0.07, chrome)); for (const f of [1, -1]) { const w = tyre(Rw, 0.36); w.position.set(mx, Rw, mz + f * 0.27); g.add(w); }
+    g.add(link(V(mx, top.y - 0.1, mz), V(mx, top.y - 0.25, sd * 1.2), 0.06, dark)); }
+  // beacon + nav lights mounted on skin / wing tips
+  const bea = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), glowMat(0xff2a1a, 2)); bea.position.set(0, cyY + Rf * 1.03 - 0.02, 0); g.add(bea);
+  g.userData = { beacon: bea, len: L, cyY };
+  return shadows(g);
+}
+
+/* ======================= press lectern with microphones ======================= */
+export function lectern({ wood = 0x5a3a24, seal = null } = {}) {
+  const g = new THREE.Group(); const wm = mat(wood, { roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3 }), dark = mat(0x161616, { roughness: 0.5, metalness: 0.4 });
+  const prof = new THREE.Shape(); prof.moveTo(-0.3, 0); prof.lineTo(0.3, 0); prof.lineTo(0.34, 1.12); prof.lineTo(0.42, 1.2); prof.lineTo(-0.3, 1.26); prof.lineTo(-0.36, 1.18); prof.lineTo(-0.3, 0);
+  g.add(extrudeX(prof, 0.85, wm, 0.03)); g.rotation.y = 0;
+  g.add(rb(0.7, 0.06, 1.0, 0.02, wm, 0, 0.03, 0));               // base plinth on the floor
+  if (seal) { const s = new THREE.Mesh(new THREE.CircleGeometry(0.2, 40), new THREE.MeshStandardMaterial({ map: seal, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 })); s.position.set(0.327, 0.78, 0); s.rotation.y = Math.PI / 2; s.rotation.x = 0; s.rotateX(-0.036); g.add(s); }
+  // two gooseneck mics clamped on the top edge
+  const top = V(0.3, 1.235, 0);
+  for (const sd of [1, -1]) { const base = top.clone().add(V(0.02, 0.01, sd * 0.1)); g.add(rb(0.06, 0.03, 0.05, 0.01, dark, base.x, base.y + 0.005, base.z));
+    const pts = [base.clone().add(V(0, 0.02, 0)), base.clone().add(V(0.02, 0.16, 0)), base.clone().add(V(0.1, 0.27, -sd * 0.02)), base.clone().add(V(0.2, 0.3, -sd * 0.03))];
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.007, 8), dark); g.add(tube);
+    const head = new THREE.Mesh(new THREE.CapsuleGeometry(0.017, 0.05, 6, 12), dark); head.position.copy(pts[3]).add(V(0.025, 0.004, 0)); head.rotation.z = Math.PI / 2 - 0.2; g.add(head);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 6), glowMat(0xff3020, 1.2)); tip.position.copy(base).add(V(0.03, 0.03, 0)); g.add(tip); }
+  g.userData = { top: 1.26 };
+  return shadows(g);
+}
