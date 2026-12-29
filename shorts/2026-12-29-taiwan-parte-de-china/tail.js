@@ -64,11 +64,11 @@ window.renderAt=function(t){
   else if(bt==='taiw'){ const x=ease(lin(t,B.taiw,B.pek)); p=POB.clone().add(V(mix(70,40,x),mix(6,5,x),mix(110,95,x))); q=POB.clone().add(V(0,mix(22,26,x),8)); la=POB.clone(); sunOff=V(160,200,240); }
   else if(bt==='pek'){ const x=ease(lin(t,B.pek,B.cero)); p=PEK.clone().add(V(0,mix(2.9,2.45,x),mix(6.4,2.0,x))); q=PEK.clone().add(V(0,mix(1.7,1.85,x),-4.8)); studio(PEK,40,PEK.clone().add(V(0,1.6,-4.8)),[14,14,14]); }
   else if(bt==='cero'){ const x=ease(lin(t,B.cero,B.nixon)); p=DOC.clone().add(V(mix(1.5,0.9,x),mix(1.7,1.4,x),mix(1.6,1.1,x))); q=DOC.clone().add(V(-0.2,0.95,-0.1)); studio(DOC,6,DOC.clone().add(V(0,0.8,0)),[3,3,3]); }
-  else if(bt==='nixon'){ const x=ease(lin(t,B.nixon,B.doc)); p=N72.clone().add(V(mix(18,14,x),mix(3.2,2.8,x),mix(26,22,x))); q=N72.clone().add(V(-4,4,-8)); la=N72.clone(); sunOff=V(200,140,200); }
+  else if(bt==='nixon'){ const x=ease(lin(t,B.nixon,B.doc)); p=N72.clone().add(V(mix(25,21,x),mix(2.4,2.2,x),mix(12,8,x))); q=N72.clone().add(V(mix(9,11,x),mix(3.6,3.3,x),-13)); la=N72.clone(); sunOff=V(200,140,200); }
   else if(bt==='doc'){ const x=ease(lin(t,B.doc,B.amb)); p=DOC.clone().add(V(mix(0.18,0.12,x),mix(1.3,1.08,x),mix(0.55,0.4,x))); q=DOC.clone().add(V(0.1,0.81,0.12)); fov=42; studio(DOC,6,DOC.clone().add(V(0,0.8,0)),[3,3,3]); }
   else if(bt==='amb'){ const x=ease(lin(t,B.amb,B.fin)); p=V(STR.x+mix(190,160,x),mix(22,18,x),STR.z+mix(210,180,x)); q=V(STR.x+SR.a.position.x,12,STR.z); la=STR.clone(); sunOff=V(-320,70,60); fov=46; }
   else { const x=ease(lin(t,B.fin,B.end+1)); const c=PH.position.clone(); p=c.clone().add(V(mix(0.05,0.03,x),mix(0.44,0.36,x),mix(0.3,0.24,x))); q=c.clone().add(V(0,0.05,-0.03)); fov=40; studio(DSK,3,c,[1,1,0]); }
-  p.add(V(Math.sin(t*0.9)*0.02,Math.sin(t*1.3)*0.015,0).multiplyScalar(interior?0.2:1)); cam.position.copy(p); cam.lookAt(q); cam.fov=fov; cam.near=interior?0.02:0.1; cam.updateProjectionMatrix();
+  p.add(V(Math.sin(t*0.9)*0.02,Math.sin(t*1.3)*0.015,0).multiplyScalar(interior?0.2:1)); cam.position.copy(p); cam.lookAt(q); cam.fov=fov; cam.near=interior?0.02:0.1; cam.updateProjectionMatrix(); if(window.DBG){ cam.position.set(...window.DBG.p); cam.lookAt(...window.DBG.q); cam.fov=window.DBG.fov||40; cam.near=0.02; cam.updateProjectionMatrix(); }
   sun.target.position.copy(la); sun.position.copy(la).add(sunOff);
   sky.position.copy(cam.position); const sd=sunOff.clone().normalize(); sunDisc.position.copy(cam.position).add(sd.multiplyScalar(700)); sunDisc.lookAt(cam.position);
 

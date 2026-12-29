@@ -140,19 +140,17 @@ const PEK=V(-3000,0,3000); const pekG=new THREE.Group(); pekG.position.copy(PEK)
   const lec=MD.lectern({wood:0x6a4a2a}); lec.position.set(0,0,-4.2); lec.rotation.y=-Math.PI/2; pekG.add(lec);
   const sp=person(0x1e222a,0.97,{skin:0xc89a7a}); sp.position.set(0,0,-5.0); pekG.add(sp);
   for(const x of [-2.4,2.4]){ const f=poleFlag('cn',3.3,1.4); f.position.set(x,0,-6.4); pekG.add(f); f.userData.f.rotation.y=x<0?0.3:-0.3; }
-  for(let r=0;r<3;r++) for(let i=0;i<6;i++){ const x=-5+i*2, z=0.5+r*1.9; const ch=new THREE.Group(); ch.add(rbox(0.5,0.08,0.5,0.03,PM(0x7a2a2a,{r:0.7})).translateY(0.46)); ch.add(rbox(0.5,0.5,0.06,0.03,PM(0x7a2a2a,{r:0.7})).translateY(0.74).translateZ(0.24));
-    for(const [a,b] of [[-0.21,-0.21],[0.21,-0.21],[-0.21,0.21],[0.21,0.21]]) ch.add(cyl(0.018,0.018,0.42,darkM,a,0.21,b,6)); ch.position.set(x,0,z); pekG.add(shadowAll(ch));
-    if(rnd(r*5+i+2)<0.8){ const p=person([0x3a4a5a,0xd8d0c0,0x2a2a2a][(r+i)%3],0.95,{sit:true,skin:[0xc89a7a,0xa07a5a,0x8a6a52][i%3]}); p.position.set(x,0.08,z-0.1); p.rotation.y=Math.PI; pekG.add(p); } }
+  for(let r=0;r<3;r++) for(let i=0;i<6;i++){ const x=-5+i*2, z=0.5+r*1.9; const sit=rnd(r*5+i+2)<0.8; const o=sit?MD.seated({chairOpts:{style:'stack',color:0x7a2a2a},humanOpts:{seed:60+r*6+i,outfit:(r+i)%2?'casual':'suit',top:[0x3a4a5a,0xd8d0c0,0x2a2a2a][(r+i)%3],skin:[0xe0b896,0xc8956c,0xf0ccaa][i%3]}}):MD.chair({style:'stack',color:0x7a2a2a}); o.position.set(x,0,z); o.rotation.y=Math.PI; pekG.add(o); }
   for(let i=0;i<3;i++){ const pn=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),glowM(0xfff4e0,1.1)); pn.rotation.x=Math.PI/2; pn.position.set(-4+i*4,H-0.01,-1); pekG.add(pn); }
 }
 
 /* ---------------------------------------------------------------- G) Beijing airport, 21 Feb 1972: the presidential jet */
 const N72=V(0,0,3000); const n72G=new THREE.Group(); n72G.position.copy(N72); scene.add(n72G); const NX={};
 { const ap=new THREE.Mesh(new THREE.PlaneGeometry(600,300),PM(0x9a968c,{r:0.9,noise:551,rep:40,bump:0.3})); ap.rotation.x=-Math.PI/2; ap.receiveShadow=true; n72G.add(ap);
-  const pl=MD.airliner({livery:0x2a5a9a,name:'UNITED STATES OF AMERICA'}); pl.rotation.y=Math.PI/2+0.35; pl.position.set(0,0,-10); n72G.add(pl); NX.plane=pl;
-  const stair=new THREE.Group(); const sM=PM(0xd8d4c8,{r:0.6}); for(let k=0;k<14;k++) stair.add(rbox(1.2,0.08,0.3,0.02,sM).translateY(0.25+k*0.22).translateZ(-k*0.26)); for(const s of [-1,1]) stair.add(link(V(s*0.65,0.2,0.3),V(s*0.65,3.4,-3.6),0.04,steelM)); stair.add(rbox(1.6,0.4,4.6,0.05,PM(0x8a8e92,{r:0.5,m:0.4})).translateY(0.2).translateZ(-1.6));
-  for(const z of [-3.2,0]) for(const s of [-1,1]){ const w=MD.carWheel(0.2,0.12); w.position.set(s*0.7,0.2,z); w.rotation.y=Math.PI/2*(s>0?1:-1); stair.add(w); }
-  stair.position.set(-8.2,0,4.4); stair.rotation.y=Math.PI+0.35; n72G.add(shadowAll(stair));
+  const pl=MD.airliner({livery:0x2a5a9a,name:'UNITED STATES OF AMERICA'}); pl.rotation.y=0.46; pl.position.set(0,0,-10); n72G.add(pl); NX.plane=pl;
+  // airstair docked at the forward door (+z side of the fuselage): platform front 6 cm off the skin, platform top at the door sill
+  pl.updateMatrixWorld(true); const dL=pl.userData.door.clone(); const dW=dL.clone().applyMatrix4(pl.matrix); const nW=V(0,0,1).applyQuaternion(pl.quaternion);
+  const stair=MD.airstair(dL.y); stair.rotation.y=Math.atan2(nW.z,-nW.x); stair.position.copy(dW).addScaledVector(nW,0.06); stair.position.y=0; n72G.add(stair); const nx=MD.human({seed:72,top:0x2a2e38,style:'short',hair:0x3a3a3a,skin:0xe0b896}); nx.position.set(-0.55,dL.y,0); nx.rotation.y=-Math.PI/2; stair.add(nx); NX.nixon=nx;
   const term=new THREE.Group(); term.add(rbox(90,10,20,0.2,PM(0xc8c0a8,{r:0.85})).translateY(5)); const tw=MD.windowBand(86,4,{cols:30,rows:1,lit:0.2,seed:61,frame:'#c8c0a8',round:0.05}); tw.position.set(0,5,10.012); term.add(tw); term.add(rbox(12,6,12,0.2,PM(0xc8c0a8,{r:0.85})).translateY(13).translateX(-20));
   term.position.set(10,0,-70); n72G.add(shadowAll(term));
   NX.crowd=[]; for(let i=0;i<22;i++){ const p=person([0x3a4a5a,0x2a3a2a,0x5a5a5a,0x1e222a][i%4],0.98,{skin:0xc89a7a}); p.position.set(-24+i*1.3,0,16+rnd(i)*0.5); p.rotation.y=Math.PI*0.9; n72G.add(p); }
@@ -173,7 +171,7 @@ const DOC=V(-6000,0,0); const docG=new THREE.Group(); docG.position.copy(DOC); s
   const pg=texPlane(page,0.42,0.54); pg.rotation.x=-Math.PI/2; pg.rotation.z=0.06; pg.position.set(0.1,0.811+0.002,0.15); docG.add(pg); DC.page=pg;
   const pen=new THREE.Group(); pen.add(cyl(0.007,0.007,0.15,PM(0x1a1a1a,{r:0.25,m:0.7}),0,0,0,10)); pen.add(cyl(0.0072,0.0072,0.03,PM(0xc8a850,{r:0.2,m:1}),0,0.06,0,10)); pen.rotation.z=Math.PI/2; pen.rotation.y=0.5; pen.position.set(0.42,0.811+0.008,0.25); docG.add(shadowAll(pen));
   for(const [x,k] of [[-1.2,'us'],[-0.9,'cn']]){ const fs=new THREE.Group(); fs.add(cyl(0.05,0.06,0.03,PM(0xc8a850,{r:0.3,m:0.9}),0,0.015,0,16)); fs.add(cyl(0.006,0.006,0.38,PM(0xc8a850,{r:0.3,m:0.9}),0,0.2,0,8)); const f=texPlane(flagTex2(k),0.2,0.13,false,{side:THREE.DoubleSide}); f.position.set(0.105,0.32,0); fs.add(f); fs.position.set(x,0.81,-0.5); docG.add(shadowAll(fs)); }
-  for(const z of [-1.2,1.2]){ const ch=new THREE.Group(); ch.add(rbox(0.55,0.08,0.5,0.03,PM(0x5a3a24,{r:0.5})).translateY(0.48)); ch.add(rbox(0.55,0.7,0.06,0.03,PM(0x5a3a24,{r:0.5})).translateY(0.86).translateZ(z>0?0.24:-0.24)); for(const [a,b] of [[-0.23,-0.2],[0.23,-0.2],[-0.23,0.2],[0.23,0.2]]) ch.add(cyl(0.02,0.02,0.44,PM(0x5a3a24,{r:0.5}),a,0.22,b,8)); ch.position.set(0,0,z); docG.add(shadowAll(ch)); }
+  for(const z of [-1.25,1.25]){ const ch=MD.chair({style:'stack',color:0x5a3a24,frame:0x3a2616}); ch.position.set(0,0,z); ch.rotation.y=z>0?Math.PI:0; docG.add(ch); }
   const lamp=new THREE.Group(); lamp.add(cyl(0.08,0.1,0.03,PM(0xc8a850,{r:0.3,m:0.9}),0,0.015,0,20)); lamp.add(cyl(0.012,0.012,0.4,PM(0xc8a850,{r:0.3,m:0.9}),0,0.23,0,8)); const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.16,0.18,24,1,true),PM(0x2a5a3a,{r:0.6,side:THREE.DoubleSide})); sh.position.y=0.5; lamp.add(sh); const bl=new THREE.Mesh(new THREE.SphereGeometry(0.04,10,8),glowM(0xffe0b0,1.3)); bl.position.y=0.46; lamp.add(bl); lamp.position.set(1.4,0.81,-0.4); docG.add(shadowAll(lamp));
 }
 
