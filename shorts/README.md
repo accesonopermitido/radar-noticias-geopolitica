@@ -86,6 +86,18 @@ El usuario quiere objetos al nivel de sus vídeos de referencia (SSD/chips, carg
   - Las articulaciones son esferas del mismo radio que el miembro.
   - Tiene las poses `stand`, `sit` (asiento a 0,5 m) y `walk`.
 - **Vegetación:** usa `MD.palm()` (tronco anillado y curvo, hojas pinnadas, cocos) y `MD.tree()` (ramas con copa irregular). Nunca hojas hechas con cajas ni árboles de tres esferas.
+- **Sillas y mesas:** usa `MD.chair()` y `MD.seated()`.
+  - La persona se apoya en el asiento.
+  - Las manos van sobre los muslos (`hands:'lap'`) o sobre la mesa (`hands:'table'`, tablero a 0,76 m).
+  - Las rodillas van bajo el tablero: las mesas llevan tablero fino, patas y panel retranqueado, nunca un bloque macizo.
+  - Nadie se sienta sin silla.
+  - Micrófonos con `MD.deskMic()` y tarjetones con `MD.tentCard()`.
+- **Escalerillas y puertas:** usa `MD.airstair()`, colocada con `userData.door` del avión: la plataforma toca la puerta a la altura del umbral.
+- **Revisión de cerca (obligatoria, para TODOS los objetos, no solo los que señale el usuario):** antes del render final, revisa con `dbg.js` (cámara de revisión `window.DBG`) cada grupo de objetos en contacto, desde 1–3 m: personas con sillas o mesas, filas y grupos, vehículos con el suelo y los bordillos, escaleras con puertas, objetos sobre mesas.
+  - Busca piezas que atraviesan otras, que flotan o que se hunden en aceras o mesas.
+  - Busca personas solapadas (separación ≥0,6 m) y uniones sin pieza real.
+  - Revisa también el modelo visto desde todos los ángulos de cámara del vídeo (p. ej. un avión visto de frente).
+  - Si un objeto se ve tosco de cerca, mejóralo en `models.js` antes de usarlo.
 - **Recorridos de vehículos:** si un coche cruza una acera, la acera lleva vado a ras de calzada. Ninguna rueda se hunde en un bordillo ni en el suelo.
   - Revisa siempre las uniones con un plano muy cercano en el banco de pruebas (ver `marca/modelos/uniones.jpg`).
 - **Nada atraviesa nada:** ni objetos entre sí ni contra paredes, suelos o el agua. Los detalles pegados a una superficie (números, ventanas, ojos de buey) van a 6–12 mm de ella, con `polygonOffset` si hace falta.

@@ -367,8 +367,12 @@ export function airliner({ livery = 0x1f4f8a, name = '' } = {}) {
   // cabin windows and doors (flush on the skin)
   const winT = canvasTex(2048, 64, (c, w, h) => { c.clearRect(0, 0, w, h); for (let i = 0; i < 52; i++) { const x = 40 + i * 37.5; c.fillStyle = '#1a2028'; c.beginPath(); c.roundRect(x, 18, 16, 26, 7); c.fill(); } c.strokeStyle = '#8a8e94'; c.lineWidth = 3; c.strokeRect(6, 6, 28, 54); c.strokeRect(w - 34, 6, 28, 54); });
   for (const sd of [1, -1]) { const wp = new THREE.Mesh(new THREE.PlaneGeometry(26, 0.8), new THREE.MeshStandardMaterial({ map: winT, transparent: true, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); wp.position.set(-0.5, cyY + 0.42, sd * (Rf + 0.012)); if (sd < 0) wp.rotation.y = Math.PI; g.add(wp); }
+  // forward passenger doors (both sides): panel flush on the skin, sill at cabin floor height; g.userData.door = sill centre (+z side)
+  for (const sd of [1, -1]) { const seam = rb(0.98, 1.91, 0.02, 0.14, mat(0x2a2c30, { roughness: 0.6 }), 12.25, cyY - 0.65 + 0.925, sd * (Rf + 0.004)); g.add(seam); const dp = rb(0.92, 1.85, 0.03, 0.12, mat(0xc4c6c8, { roughness: 0.4, clearcoat: 0.6 }), 12.25, cyY - 0.65 + 0.925, sd * (Rf + 0.012)); g.add(dp); const hd = rb(0.16, 0.04, 0.03, 0.01, mat(0x6a6e72, { metalness: 0.7 }), 12.55, cyY + 0.25, sd * (Rf + 0.03)); g.add(hd); const sl = rb(1.0, 0.04, 0.03, 0.01, mat(0x8a8e94, { metalness: 0.7, roughness: 0.3 }), 12.25, cyY - 0.65, sd * (Rf + 0.02)); g.add(sl); }
+  g.userData.door = V(12.25, cyY - 0.65, Rf);
   // cockpit windows
-  for (const sd of [1, -1]) { const cw = rb(0.8, 0.32, 0.02, 0.06, mat(0x10151b, { roughness: 0.05, clearcoat: 1 }), L / 2 - 3.0, cyY + 0.95, sd * 1.12); cw.rotation.y = -sd * 0.55; cw.rotation.x = sd * 0.35; g.add(cw); }
+  for (const sd of [1, -1]) { const cg = loftGeo(8, 6, (u, v) => { const uu = mix(0.895, 0.935, u), th = mix(0.5, 0.78, v), r = rr(uu) + 0.012; return V(mix(-L / 2, L / 2, uu), cyY + yo(uu) + Math.sin(th) * r * 1.03, sd * Math.cos(th) * r); });
+    const cw = new THREE.Mesh(cg, mat(0x10151b, { roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide })); g.add(cw); }
   // wings (swept, dihedral) attached at the lower fuselage, with engines on pylons
   const wing = new THREE.Shape(); wing.moveTo(0, 0); wing.lineTo(-4.2, 0); wing.lineTo(-9.0, 15.5); wing.lineTo(-7.6, 15.5); wing.lineTo(1.6, 1.2); wing.lineTo(0, 0);
   for (const sd of [1, -1]) { const wg = new THREE.ExtrudeGeometry(wing, { depth: 0.32, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 }); const wm = new THREE.Mesh(wg, white); wm.rotation.x = sd * Math.PI / 2; wm.rotation.z = 0; wm.position.set(2.0, cyY - 1.15, sd * 0.2); const piv = new THREE.Group(); piv.add(wm); piv.rotation.x = -sd * 0.07; g.add(piv);
@@ -397,7 +401,7 @@ export function airliner({ livery = 0x1f4f8a, name = '' } = {}) {
     g.add(link(V(mx, top.y - 0.1, mz), V(mx, top.y - 0.25, sd * 1.2), 0.06, dark)); }
   // beacon + nav lights mounted on skin / wing tips
   const bea = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), glowMat(0xff2a1a, 2)); bea.position.set(0, cyY + Rf * 1.03 - 0.02, 0); g.add(bea);
-  g.userData = { beacon: bea, len: L, cyY };
+  g.userData = { beacon: bea, len: L, cyY, door: V(12.25, cyY - 0.65, Rf) };
   return shadows(g);
 }
 
@@ -425,14 +429,14 @@ const limb = (a, b, r1, r2, m, seg = 12) => { const g = new THREE.Group(); const
   const c = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, L, seg), m); c.position.copy(a).addScaledVector(d, 0.5); c.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); g.add(c);
   const j1 = new THREE.Mesh(new THREE.SphereGeometry(r1, seg, 8), m); j1.position.copy(a); g.add(j1); const j2 = new THREE.Mesh(new THREE.SphereGeometry(r2, seg, 8), m); j2.position.copy(b); g.add(j2); return g; };
 const SKIN = [0xe0b896, 0xc8956c, 0xa8744e, 0x7a5236, 0xf0ccaa], HAIR = [0x1a1410, 0x3a2618, 0x6a4a2a, 0x8a8a88, 0x2a1a12, 0xb89060];
-export function human({ outfit = 'suit', top = 0x22262e, legs = null, skin = null, hair = null, style = null, h = 1.76, pose = 'stand', seatH = 0.5, seed = 1, female = null, tie = 0x7a2028, cap = null } = {}) {
+export function human({ outfit = 'suit', top = 0x22262e, legs = null, skin = null, hair = null, style = null, h = 1.76, pose = 'stand', seatH = 0.5, seed = 1, female = null, tie = 0x7a2028, cap = null, hands = 'lap', tableY = 0.76 } = {}) {
   const r = k => { const x = Math.sin(seed * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
   const fem = female ?? r(1) < 0.4; skin = skin ?? SKIN[Math.floor(r(2) * SKIN.length)]; hair = hair ?? HAIR[Math.floor(r(3) * HAIR.length)]; style = style ?? (fem ? (r(4) < 0.6 ? 'long' : 'bun') : (r(4) < 0.18 ? 'bald' : 'short'));
   legs = legs ?? (outfit === 'suit' ? top : [0x2a3040, 0x3a3a3a, 0x5a4a3a, 0x22242a][Math.floor(r(5) * 4)]);
   const g = new THREE.Group(); const S = h / 1.76;
   const topM = mat(top, { roughness: 0.75, sheen: 0.4, sheenRoughness: 0.8 }), legM = mat(legs, { roughness: 0.8 }), skM = mat(skin, { roughness: 0.55, sheen: 0.3 }), hairM = mat(hair, { roughness: 0.6 }), shoeM = mat(0x121212, { roughness: 0.35, clearcoat: 0.6 });
   const sit = pose === 'sit', walk = pose === 'walk', sw = walk ? 0.35 : 0;
-  const hipY = sit ? seatH + 0.1 : 0.93, hipZ = 0;
+  const hipY = sit ? seatH + 0.088 : 0.93, hipZ = 0;
   // pelvis + torso: lathe profile, elliptical section (wider than deep)
   const prof = [[0.0, -0.06], [0.15, -0.05], [0.165, 0.04], [0.15, 0.2], [0.168, 0.34], fem ? [0.17, 0.42] : [0.185, 0.44], fem ? [0.165, 0.5] : [0.19, 0.52], [0.13, 0.57], [0.06, 0.6], [0.0, 0.605]].map(([x, y]) => new THREE.Vector2(x, y));
   const tg = new THREE.LatheGeometry(prof, 28); tg.scale(1, 1, 0.62); const torso = new THREE.Mesh(tg, topM); torso.position.set(0, hipY, hipZ); g.add(torso);
@@ -458,8 +462,8 @@ export function human({ outfit = 'suit', top = 0x22262e, legs = null, skin = nul
   if (cap) { const c = new THREE.Mesh(new THREE.SphereGeometry(0.112, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(cap, { roughness: 0.7 })); c.position.y = 0.035; head.add(c); const vz = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.01, 20, 1, false, -0.9, 1.8), mat(0x111111)); vz.position.set(0, 0.04, 0.03); head.add(vz); }
   // arms: shoulder -> elbow -> wrist, hand
   for (const s of [-1, 1]) { const sh = V(s * shX, shY, 0); const ph = walk ? -s * sw : 0;
-    const el = sit ? V(s * (shX + 0.05), shY - 0.27, 0.12) : V(s * (shX + 0.035), shY - 0.29, Math.sin(ph) * 0.12);
-    const wr = sit ? V(s * (shX - 0.02), shY - 0.33, 0.38) : V(s * (shX + 0.045), shY - 0.55, Math.sin(ph) * 0.24 + 0.04);
+    const lap = hands === 'lap'; const el = sit ? (lap ? V(s * (shX + 0.03), shY - 0.28, 0.05) : V(s * (shX + 0.05), shY - 0.27, 0.12)) : V(s * (shX + 0.035), shY - 0.29, Math.sin(ph) * 0.12);
+    const wr = sit ? (lap ? V(s * 0.11, hipY + 0.13, 0.3) : V(s * (shX - 0.02), tableY + 0.045, 0.38)) : V(s * (shX + 0.045), shY - 0.55, Math.sin(ph) * 0.24 + 0.04);
     g.add(limb(sh, el, 0.064, 0.05, topM)); g.add(limb(el, wr, 0.05, 0.038, topM));
     const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.015, 12), mat(0xeeeeea)); cuff.position.copy(wr); cuff.quaternion.setFromUnitVectors(V(0, 1, 0), wr.clone().sub(el).normalize()); if (outfit === 'suit') g.add(cuff);
     const hd = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 10), skM); hd.scale.set(0.55, 1.25, 0.95); const dir = wr.clone().sub(el).normalize(); hd.position.copy(wr).addScaledVector(dir, 0.055); hd.quaternion.setFromUnitVectors(V(0, 1, 0), dir.negate()); g.add(hd);
@@ -511,5 +515,62 @@ export function tree({ H = 6, seed = 1, leaf = 0x3f6a2c } = {}) {
   tips.forEach((p, i) => { for (let k = 0; k < 3; k++) { const geo = new THREE.IcosahedronGeometry(H * (0.17 + r(i * 7 + k) * 0.06), 3); const ps = geo.attributes.position;
       for (let v = 0; v < ps.count; v++) { const x = ps.getX(v), y = ps.getY(v), z = ps.getZ(v); const n = 1 + 0.18 * Math.sin(x * 9 + seed) * Math.sin(y * 11 + k) * Math.sin(z * 7 + i); ps.setXYZ(v, x * n, y * n * 0.85, z * n); } geo.computeVertexNormals();
       const m = new THREE.Mesh(geo, mat(r(i + k * 3) < 0.5 ? c1 : c2, { roughness: 0.85, flatShading: true })); m.position.copy(p).add(V((r(i * 3 + k) - 0.5) * H * 0.18, (r(i + k + 20) - 0.3) * H * 0.12, (r(i * 5 + k) - 0.5) * H * 0.18)); g.add(m); } });
+  shadows(g); return g;
+}
+
+/* ================= chairs (front = +z, seat top at seatH, sitter's hips at z = -0.02) */
+export function chair({ style = 'conference', color = 0x2a3a5a, frame = 0x2a2c30, seatH = 0.5, arms = null } = {}) {
+  const g = new THREE.Group(); const up = mat(color, { roughness: 0.8, sheen: 0.5, sheenRoughness: 0.7 }), fr = mat(frame, { roughness: 0.35, metalness: 0.8 });
+  arms = arms ?? style === 'conference';
+  // seat cushion and backrest (backrest tilted 8 deg, joined to the seat by a spine bracket)
+  g.add(rb(0.5, 0.08, 0.48, 0.035, up, 0, seatH - 0.04, 0));
+  const back = new THREE.Group(); back.add(rb(0.46, style === 'conference' ? 0.56 : 0.36, 0.07, 0.03, up, 0, 0, 0)); back.position.set(0, seatH + (style === 'conference' ? 0.36 : 0.32), -0.2); back.rotation.x = -0.14; g.add(back);
+  if (style === 'conference') {
+    g.add(rb(0.07, 0.3, 0.04, 0.015, fr, 0, seatH + 0.06, -0.235));                       // spine bracket seat -> back
+    g.add(cy(0.025, 0.025, seatH - 0.17, fr, 0, 0.09 + (seatH - 0.17) / 2, 0, 12));           // gas lift
+    g.add(cy(0.045, 0.045, 0.06, fr, 0, seatH - 0.11, 0, 14));                                 // mechanism under the seat
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; const tip = V(Math.cos(a) * 0.3, 0.07, Math.sin(a) * 0.3); const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.3, 8), fr); leg.position.set(tip.x / 2, 0.085, tip.z / 2); leg.quaternion.setFromUnitVectors(V(0, 1, 0), V(tip.x, -0.02, tip.z).normalize()); g.add(leg);
+      const caster = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), mat(0x151515, { roughness: 0.5 })); caster.position.set(tip.x, 0.035, tip.z); g.add(caster); g.add(cy(0.008, 0.008, 0.03, fr, tip.x, 0.06, tip.z, 6)); }
+    g.add(cy(0.05, 0.05, 0.04, fr, 0, 0.09, 0, 14));
+    if (arms) for (const s of [-1, 1]) { g.add(rb(0.03, 0.16, 0.04, 0.01, fr, s * 0.29, seatH + 0.07, -0.02)); g.add(rb(0.07, 0.03, 0.28, 0.012, mat(0x18191b, { roughness: 0.6 }), s * 0.29, seatH + 0.165, 0.0)); g.add(rb(0.03, 0.03, 0.1, 0.008, fr, s * 0.27, seatH - 0.01, -0.02)); }
+  } else {
+    for (const [a, b] of [[-0.21, -0.2], [0.21, -0.2], [-0.21, 0.2], [0.21, 0.2]]) { g.add(cy(0.014, 0.014, seatH - 0.08, fr, a, (seatH - 0.08) / 2, b, 8)); g.add(cy(0.018, 0.018, 0.012, mat(0x111111), a, 0.006, b, 8)); }
+    for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 8), fr); p.position.set(s * 0.2, seatH + 0.18, -0.215); p.rotation.x = -0.14; g.add(p); }
+    g.add(cy(0.01, 0.01, 0.42, fr, 0, 0.18, 0.2, 6).rotateZ(Math.PI / 2)); g.add(cy(0.01, 0.01, 0.42, fr, 0, 0.18, -0.2, 6).rotateZ(Math.PI / 2));
+  }
+  shadows(g); return g;
+}
+/* a person sitting on a chair: one group, front = +z */
+export function seated({ chairOpts = {}, humanOpts = {} } = {}) {
+  const g = new THREE.Group(); const c = chair(chairOpts); g.add(c); const seatH = chairOpts.seatH ?? 0.5;
+  const h = human(Object.assign({}, humanOpts, { pose: 'sit', seatH: seatH / ((humanOpts.h ?? 1.76) / 1.76) })); h.position.z = -0.02; g.add(h); g.userData.human = h; return g;
+}
+/* desk microphone: weighted base, gooseneck, head, red ring */
+export function deskMic() { const g = new THREE.Group(); const m = mat(0x1c1d20, { roughness: 0.35, metalness: 0.6 });
+  g.add(rb(0.09, 0.025, 0.12, 0.01, m, 0, 0.0125, 0)); const pts = [V(0, 0.025, 0.03), V(0, 0.15, 0.05), V(0, 0.26, 0.12), V(0, 0.3, 0.2)]; g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.006, 6), m));
+  const hd = cy(0.012, 0.009, 0.05, m, 0, 0.3, 0.22, 10); hd.rotation.x = Math.PI / 2 - 0.3; g.add(hd); const ring = cy(0.0125, 0.0125, 0.006, mat(0x8a1a14, { roughness: 0.4 }), 0, 0.302, 0.205, 10); ring.rotation.x = Math.PI / 2 - 0.3; g.add(ring); shadows(g); return g; }
+/* folded tent name card standing on a table (two sloped faces); text faces +z */
+export function tentCard(text, w = 0.3) { const g = new THREE.Group(); const t = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#dcd8cc'; x.fillRect(0, 0, 512, 128); x.fillStyle = '#1a1a1a'; x.font = '700 56px "Barlow Condensed"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 256, 68); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; })();
+  const h = 0.1, a = 0.28; for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), s > 0 ? mat(0xffffff, { map: t, roughness: 0.7 }) : mat(0xdcd8cc, { roughness: 0.7 })); p.position.set(0, Math.cos(a) * h / 2, s * Math.sin(a) * h / 2); p.rotation.x = -s * a; if (s < 0) p.rotation.y = Math.PI, p.rotation.x = -a; g.add(p); } shadows(g); return g; }
+
+/* ================= mobile airstair: towed chassis on 4 wheels, two side stringers with the treads fixed between them,
+   handrails on posts, top platform with side rails. Climb direction = +x; platform front edge at x = 0, its top at y = H */
+export function airstair(H = 3.1) {
+  const g = new THREE.Group(); const body = mat(0xd8d4c8, { roughness: 0.5 }), steel = mat(0x8a8e92, { metalness: 0.75, roughness: 0.35 }), tread = mat(0x3a3c40, { roughness: 0.8 });
+  const n = Math.round(H / 0.2), rise = H / n, run = 0.27, Ls = n * run, W = 1.2, ch = 0.55;
+  // chassis (under the whole stair + platform), wheels touching y = 0
+  const cl = Ls + 1.4; g.add(rb(cl, 0.3, W + 0.3, 0.05, body, -cl / 2 + 0.2, ch, 0));
+  for (const x of [-0.7, -cl + 1.0]) for (const s of [-1, 1]) { const w = carWheel(0.3, 0.2, { rim: 0x9a9ea2, spokes: 0 }); w.position.set(x, 0.3, s * (W / 2 + 0.3)); if (s < 0) w.rotation.y = Math.PI; g.add(w); g.add(rb(0.7, 0.06, 0.22, 0.02, body, x, 0.66, s * (W / 2 + 0.3))); }
+  g.add(rb(1.2, 0.08, 0.12, 0.02, steel, -cl - 0.4, 0.45, 0));                                   // tow bar
+  // platform (1.2 x 1.2) on two posts down to the chassis
+  const pz = 1.2; g.add(rb(pz, 0.08, W, 0.02, tread, -pz / 2, H - 0.04, 0));
+  for (const s of [-1, 1]) { g.add(cy(0.05, 0.05, H - ch - 0.15, steel, -0.15, (H - 0.08 + ch + 0.15) / 2, s * (W / 2 - 0.1), 10)); g.add(cy(0.05, 0.05, H - ch - 0.15, steel, -pz + 0.15, (H - 0.08 + ch + 0.15) / 2, s * (W / 2 - 0.1), 10)); }
+  // stringers: parallelogram plates from the ground end up to the platform back edge
+  const x0 = -pz - Ls, x1 = -pz; const sh = new THREE.Shape([new THREE.Vector2(x0, ch + 0.15), new THREE.Vector2(x1, H - 0.08), new THREE.Vector2(x1, H + 0.22), new THREE.Vector2(x0, ch + 0.45)]);
+  for (const s of [-1, 1]) { const sg = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }); const m = new THREE.Mesh(sg, body); m.position.z = s * (W / 2) - 0.025; g.add(m); }
+  for (let i = 0; i < n; i++) { const u = (i + 0.5) / n; const x = mix(x0, x1, u), y = mix(ch + 0.3, H - 0.06, u) ; g.add(rb(run * 0.95, 0.035, W - 0.05, 0.01, tread, x, y, 0)); }
+  // handrails on posts fixed to the stringer tops, continuing round the platform sides
+  for (const s of [-1, 1]) { const z = s * (W / 2); const pts = []; for (let k = 0; k <= 4; k++) { const u = k / 4; const x = mix(x0 + 0.2, x1, u), yb = mix(ch + 0.45, H + 0.22, (x - x0) / (x1 - x0)); g.add(cy(0.02, 0.02, 0.9, steel, x, yb + 0.45, z, 8)); pts.push(V(x, yb + 0.9, z)); }
+    pts.push(V(-0.08, H + 0.9, z)); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.05), 40, 0.025, 8), steel)); g.add(cy(0.02, 0.02, 0.9, steel, -0.08, H + 0.45, z, 8)); g.add(cy(0.02, 0.02, 0.9, steel, -pz / 2, H + 0.45, z, 8)); }
   shadows(g); return g;
 }
