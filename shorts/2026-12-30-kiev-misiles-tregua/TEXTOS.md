@@ -1,6 +1,6 @@
 # Misiles sobre Kiev antes de la tregua · textos de publicación
 
-**Hora recomendada:** hoy, 20:00–20:30 (Madrid), antes de que empiece la tregua a las 22:01.
+**Hora recomendada:** hoy a las 13:30 (Madrid), antes de que empiece la tregua a las 22:01. El Short del Escudo de las Américas va por la noche.
 
 ## TikTok
 Rusia lanza misiles balísticos contra Kiev horas antes de la tregua de Año Nuevo que ha negociado EE. UU. En 2015, Minsk II llegó igual: precedido de bombas.

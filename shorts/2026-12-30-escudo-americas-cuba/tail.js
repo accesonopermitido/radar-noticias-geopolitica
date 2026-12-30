@@ -18,7 +18,7 @@ const LB={
   cub:  label('PLENA ALERTA DE COMBATE',{size:110,sub:'RESPONDE CUBA EN LA ONU'}),
   cero: label('TRATADO CERO',{size:140,sub:'LA CRISIS DE LOS MISILES'}),
   c62:  label('OCTUBRE DE 1962',{size:130,sub:'MISILES SOVIÉTICOS EN CUBA'}),
-  oea:  label('KENNEDY PIDE APOYO',{size:120,sub:'A LA ORGANIZACIÓN DE ESTADOS AMERICANOS'}),
+  oea:  label('CRISIS DE LOS MISILES',{size:115,sub:'CONSEJO DE LA OEA · WASHINGTON'}),
   cuar: label('CUARENTENA NAVAL',{size:125,sub:'LA OEA LA RESPALDA · 23 DE OCTUBRE'}),
   uru:  label('TODOS, MENOS URUGUAY',{size:115,sub:'SE ABSTIENE: SIN INSTRUCCIONES'}),
   fin:  label('64 AÑOS DESPUÉS',{size:130,sub:'LOS MISILES DE CUBA, OTRA VEZ'}),
@@ -52,7 +52,7 @@ window.renderAt=function(t){
 
   /* animation */
   if(atSgn){ SG.flags.forEach((f,i)=>wave(f,t+i*0.5,0.25)); SG.seat.forEach((s,i)=>{ const h=s.userData.human; h.rotation.y=Math.sin(t*0.5+i*1.7)*0.05; });
-    const g1=ease(lin(t,22.6,26.6)), g2=ease(lin(t,28.0,32.2)); for(const [m,g] of [[SG.hl1,bt==='txt'||bt==='pide'?g1:0],[SG.hl2,bt==='pide'?g2:0]]){ const w=Math.max(0.001,0.212*g); m.scale.x=w; m.position.x=-0.106+w/2; m.visible=g>0.001; } }
+    const g1=ease(lin(t,B.txt+0.6,B.txt+3.4)), g2=ease(lin(t,B.pide+0.1,B.pide+2.4)); for(const [m,g] of [[SG.hl1,bt==='txt'||bt==='pide'?g1:0],[SG.hl2,bt==='pide'?g2:0]]){ const w=Math.max(0.001,0.212*g); m.scale.x=w; m.position.x=-0.106+w/2; m.visible=g>0.001; } }
   if(atMal){ wave(ML.flag,t,0.7); }
   if(atEmb){ EM.traffic.forEach(c=>{ const d=c.userData.v*t; const x=wrap(c.userData.x0+d); drive(c,x,c.userData.lane?31.2:38.6,c.userData.lane?Math.PI:0,Math.abs(d)); if(Math.abs(x-39)<14&&c.userData.lane) c.visible=false; }); wave(EM.flag,t); EM.cflags.forEach((f,i)=>wave(f,t+i*0.37,1.2)); }
   if(bt==='hav'){ PT.smoke.forEach((s,i)=>s.update(t,true,1)); PT.fire.update(t,true,0.7); PT.boat.position.y=-0.3+wH(150,6.2,t)*0.5; PT.boat.rotation.x=Math.sin(t*0.9)*0.01; }
@@ -90,19 +90,17 @@ window.renderAt=function(t){
   /* labels */
   const L1=(k,st,y=0.4)=>{ if(t>=st) bill(LB[k],SA(y),0.9*pop(st),pop(st,0.2)); };
   if(bt==='hook') L1('hook',0.5);
-  if(bt==='mar') L1('mar',5.6);
-  if(bt==='hav') L1('hav',8.2);
-  if(bt==='fir') L1('fir',11.7);
-  if(bt==='lid'){ if(t<19.28) L1('lid',14.8); else L1('tt',19.35); }
-  if(bt==='txt') L1('txt',22.7);
-  if(bt==='pide') L1('pide',27.6);
-  if(bt==='per') L1('per',34.95);
-  if(bt==='cub') L1('cub',38.8);
-  if(bt==='cero'){ if(t<44.45) L1('cero',42.75); else L1('c62',44.55); }
-  if(bt==='oea') L1('oea',48.8);
-  if(bt==='cuar') L1('cuar',52.0);
-  if(bt==='uru') L1('uru',56.5);
-  if(bt==='fin'){ if(t<65.8) L1('fin',61.95); else L1('fin2',65.9); }
+  if(bt==='mar') L1('mar',5.8);
+  if(bt==='fir') L1('fir',7.3);
+  if(bt==='txt') L1('txt',10.2);
+  if(bt==='pide') L1('pide',14.1);
+  if(bt==='per') L1('per',17.9);
+  if(bt==='cub') L1('cub',21.5);
+  if(bt==='cero'){ if(t<26.1) L1('cero',24.9); else L1('c62',26.2); }
+  if(bt==='oea') L1('oea',29.15);
+  if(bt==='cuar') L1('cuar',30.9);
+  if(bt==='uru') L1('uru',33.9);
+  if(bt==='fin'){ if(t<38.12) L1('fin',36.55); else L1('fin2',38.2); }
 
   const endK=ease(lin(t,B.end+0.3,B.end+1.0)); const fade=t>=B.end? ease(lin(t,B.end,B.end+0.45)) : 0;
   document.getElementById('fade').style.opacity=fade.toFixed(3);

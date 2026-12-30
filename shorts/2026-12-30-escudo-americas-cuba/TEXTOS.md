@@ -30,4 +30,4 @@ Fuentes: GSM Global News, Fox News, ANI, INVC, Defence24, CFR, FRUS (Departament
 #cuba #escudodelasamericas #geopolitica
 
 ## Hora recomendada
-Hoy, 20:30–21:00 (Madrid). Kiev pasa a las 13:30 por la tregua de esta noche.
+Hoy, 20:30–21:00 (Madrid). El de Kiev va a las 13:30.

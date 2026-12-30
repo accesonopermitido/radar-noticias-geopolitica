@@ -1,7 +1,7 @@
 
 /* ---------- beats ---------- */
 const B=CFG.B;
-const ORDER=['hook','sir','soc','ops','tre','fre','igl','cero','deb','fin'];
+const ORDER=['hook','sir','soc','ops','tre','cero','fre','igl','deb','fin'];
 const beatOf=t=>{ let k='hook'; for(const n of ORDER) if(t>=B[n]) k=n; return k; };
 const SA=(y,D=20)=>{ const dir=cam.getWorldDirection(V(0,0,0)); const up=V(0,1,0).applyQuaternion(cam.quaternion); return cam.position.clone().add(dir.multiplyScalar(D)).add(up.multiplyScalar(y*D*Math.tan(cam.fov*Math.PI/360))); };
 const inL=[0,1,2].map(()=>{ const l=new THREE.PointLight(0xffd8a8,0,30,1.4); l.castShadow=false; scene.add(l); return l; });
@@ -47,7 +47,7 @@ window.renderAt=function(t){
   hemi.color.set(night?0x7a8ab0:(bt==='deb'?0xe0e0e0:0xffe8d0)); hemi.groundColor.set(night?0x202028:0x5a5650);
   hemi.intensity=interior?0.3:(night?0.32:(bt==='fre'?0.55:0.9)); sun.color.set(night?0x9ab0e0:(bt==='fre'?0xffc8a0:0xf4f0e8)); sun.intensity=interior?0:(night?0.35:(bt==='fre'?0.8:1.2)); hq.setEnv(interior?0.3:(night?0.18:0.4));
   scene.fog.near=interior?400:(night?140:120); scene.fog.far=interior?900:(night?900:700); scene.fog.color.set(night?0x161c2a:(bt==='fre'?0x6a6a78:0xb8bcc0));
-  document.getElementById('gl').style.filter=(bt==='cero'||bt==='deb')?sepia:'none';
+  document.getElementById('gl').style.filter=(bt==='cero'||bt==='deb'||bt==='fre')?sepia:'none';
   Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:700}); sun.shadow.camera.updateProjectionMatrix();
   inL.forEach(l=>{ l.intensity=0; l.distance=30; });
   for(const k in LB) LB[k].visible=false;
@@ -58,7 +58,7 @@ window.renderAt=function(t){
   if(atK){ KV.hits.forEach(h=>hitFX(h,t)); if(bt==='fin') KV.hits.forEach(h=>{ h.fl.visible=false; h.L.intensity=0; }); }
   if(bt==='sir'){ ST.flash.forEach((s,i)=>{ const ti=[7.1,8.7][i]; const k=t-ti; const fk=k>0?eout(lin(k,0,0.1))*(1-ease(lin(k,0.1,1.3))):0; s.visible=fk>0.01; s.scale.setScalar(40+160*fk); s.material.opacity=fk; }); }
   if(bt==='soc'){ SC.fire.update(t,true,1); SC.fire2.update(t,true,0.8); SC.smoke.update(t,true,1); const on=(Math.floor(t*4)%2)===0; SC.truck.userData.beacons.forEach((b,i)=>b.material.color.set(0x2a5cff).multiplyScalar(((on?i:1-i)?1.3:0.15))); }
-  if(bt==='ops'){ OP.marks.forEach((m,i)=>{ m.visible=t>=22.3+i*0.012; }); }
+  if(bt==='ops'){ OP.marks.forEach((m,i)=>{ m.visible=t>=12.3+i*0.012; }); }
   if(bt==='tre') SQ.draw(t-B.tre);
   if(bt==='fre') FR.smoke.forEach(s=>s.update(t,true,1)); if(bt==='fre') FR.flash.forEach((f,i)=>{ const ph=((t*0.55+f.ph)%1.6); const fk=ph<0.5?eout(lin(ph,0,0.06))*(1-ease(lin(ph,0.06,0.5))):0; f.s.visible=fk>0.01; f.s.scale.setScalar(16+50*fk); f.s.material.opacity=fk*0.7; f.L.intensity=fk*90; });
   if(bt==='deb'){ DB.smoke.forEach(s=>s.update(t,true,1)); DB.trucks.forEach(tk=>{ const d=(t-B.deb)*5.5; tk.position.set(tk.userData.x0-d,0.02,-1.8); tk.rotation.y=Math.PI; tk.userData.wheels.forEach(w=>{ w.rotation.z=(Math.abs(w.rotation.y)>1?-1:1)*d/tk.userData.R; }); }); }
@@ -83,16 +83,14 @@ window.renderAt=function(t){
   sky.position.copy(cam.position);
 
   /* labels */
-  if(bt==='hook'&&t>=0.85) bill(LB.hook,SA(0.4),0.92*pop(0.85),pop(0.85,0.2));
-  if(bt==='sir'){ if(t<8.2) bill(LB.med,SA(0.4),0.9*pop(5.85),pop(5.85,0.2)); else bill(LB.exp,SA(0.4),0.92*pop(8.2),1); }
-  if(bt==='soc'){ if(t<12.95) bill(LB.kli,SA(0.4),0.88*pop(11.25),pop(11.25,0.2)); else if(t<16.8) bill(LB.imp,SA(0.4),0.88*pop(12.95),1); else bill(LB.ser,SA(0.4),0.9*pop(16.85),1); }
-  if(bt==='ops'){ if(t<22.25) bill(LB.zel,SA(0.42),0.9*pop(20.1),pop(20.1,0.2)); else bill(LB.m70,SA(0.42),0.9*pop(22.3),1); }
-  if(bt==='tre'){ if(t<29.75) bill(LB.usa,SA(0.4),0.9*pop(27.35),pop(27.35,0.2)); else bill(LB.h48,SA(0.4),0.88*pop(29.8),1); }
-  if(bt==='fre'){ if(t<38.9) bill(LB.tres,SA(0.4),0.9*pop(35.45),pop(35.45,0.2)); else bill(LB.vio,SA(0.4),0.92*pop(38.95),1); }
-  if(bt==='igl'&&t>=43.0) bill(LB.ene,SA(0.4),0.88*pop(43.0),pop(43.0,0.2));
-  if(bt==='cero'){ if(t<50.5) bill(LB.cero,SA(0.4),0.9*pop(46.9),pop(46.9,0.2)); else if(t<53.4) bill(LB.mns,SA(0.4),0.84*pop(50.55),1); else bill(LB.af,SA(0.4),0.88*pop(53.45),1); }
-  if(bt==='deb'){ if(t<59.8) bill(LB.com,SA(0.4),0.9*pop(56.95),pop(56.95,0.2)); else if(t<61.9) bill(LB.deb,SA(0.4),0.88*pop(59.85),1); else bill(LB.ret,SA(0.4),0.9*pop(61.95),1); }
-  if(bt==='fin'&&t>=65.75) bill(LB.fin,SA(0.4),0.88*pop(65.75),pop(65.75,0.2));
+  const L1=(k,st)=>{ if(t>=st) bill(LB[k],SA(0.4),0.9*pop(st),pop(st,0.2)); };
+  if(bt==='hook'){ if(t<5.44) L1('hook',0.5); else L1('exp',5.5); }
+  if(bt==='soc') L1('ser',7.6);
+  if(bt==='ops'){ if(t<12.24) L1('zel',10.8); else L1('m70',12.3); }
+  if(bt==='tre'){ if(t<17.64) L1('usa',15.5); else L1('h48',17.7); }
+  if(bt==='cero'){ if(t<22.24) L1('cero',20.9); else if(t<25.41) L1('mns',22.3); else L1('af',25.45); }
+  if(bt==='fre') L1('com',28.4);
+  if(bt==='deb') L1('ret',31.4);
 
   const endK=ease(lin(t,B.end+0.3,B.end+1.0)); const fade=t>=B.end? ease(lin(t,B.end,B.end+0.45)) : 0;
   document.getElementById('fade').style.opacity=fade.toFixed(3);
