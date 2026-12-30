@@ -24,7 +24,6 @@ const LB={
   cuar: label('CUARENTENA NAVAL',{size:125,sub:'LA OEA LA RESPALDA · 23 DE OCTUBRE'}),
   uru:  label('TODOS, MENOS URUGUAY',{size:115,sub:'SE ABSTIENE: SIN INSTRUCCIONES'}),
   fin:  label('OTRA VEZ, CUBA',{size:130,sub:'DEL PACTO DE RÍO AL ESCUDO'}),
-  sig:  label('SÍGUEME',{size:150,sub:'PARA VER CÓMO SIGUE'}),
 };
 const DAY=[0x3a6ab8,0x9ac0e0,0xd8e0e0], NIGHT=[0x060a1c,0x142040,0x2a3050], OLD=[0x5a7aa8,0xb8c8d0,0xe0dcc8], MORN=[0x4a6aa0,0xc0b8b0,0xe8d0b8];
 const drive=(c,x,z,yaw,dist)=>{ c.position.set(x,0,z); c.rotation.y=yaw; c.userData.wheels.forEach(w=>{ w.rotation.z=(Math.abs(w.rotation.y)>1?1:-1)*dist/c.userData.R; }); };
@@ -106,7 +105,7 @@ window.renderAt=function(t){
   if(bt==='ken') L1('ken',31.25);
   if(bt==='oea') L1('oea',36.2);
   if(bt==='uru') L1('uru',39.5);
-  if(bt==='fin'){ if(t<46.0) L1('fin',42.1); else L1('sig',46.04); }
+  if(bt==='fin'){ if(t<46.0) L1('fin',42.1); }
 
   const endK=ease(lin(t,B.end+0.3,B.end+1.0)); const fade=t>=B.end? ease(lin(t,B.end,B.end+0.45)) : 0;
   document.getElementById('fade').style.opacity=fade.toFixed(3);
