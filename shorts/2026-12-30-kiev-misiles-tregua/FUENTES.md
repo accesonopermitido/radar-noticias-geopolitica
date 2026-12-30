@@ -22,7 +22,7 @@
 - **OSW (Centro de Estudios Orientales)**, «'Hybrid' truce in the Donbas», 18 feb 2015.
   https://www.osw.waw.pl/en/publikacje/analyses/2015-02-18/hybrid-truce-donbas
   - El alto el fuego empezó a medianoche del 15 de febrero, según lo firmado en Minsk el 12 de febrero, y le precedieron dos días de combates feroces.
-- **Channel 4 FactCheck**, «Have pro-Russian separatists broken the ceasefire?», feb 2015.
+- **Channel 4 FactCheck**, feb 2015.
   https://www.channel4.com/news/factcheck/factcheck-prorussian-separatists-broken-ceasefire
   - Las armas debían callar a las 00:00 del 15 de febrero, pero los combates siguieron, sobre todo en Debáltseve.
 - **The Moscow Times**, 19 feb 2015 (los combates continúan tras la retirada de Debáltseve), y RFE/RL: las tropas ucranianas se retiraron de Debáltseve el 18 de febrero de 2015.
