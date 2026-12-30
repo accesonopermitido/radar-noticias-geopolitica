@@ -125,6 +125,7 @@ Una portada 1080×1920 por vídeo: un fotograma limpio de la escena (`NOCAPS=1 N
 ## Duración y portadas (desde el 30 dic, petición del usuario)
 
 - **Shorts de 40–50 s** (unas 105–125 palabras). Si la voz pasa de 50 s, se acorta la noticia (no el tratado ni la despedida, y no se acelera la voz).
+- **Portada de referencia, aprobada por el usuario (30 dic)**: `marca/portada2/referencia-aprobada.jpg`. Repetir esta composición: protagonista en primer plano a la derecha del recuadro y sin tapar por el título, su bandera grande ondeando detrás, cielo y edificio de fondo, y en el recuadro el documento del tratado con su nombre y año. Se hace con una cámara propia (`dbg.js` con `cover:1`), no con un fotograma del vídeo.
 - **Portada más llamativa**: plantilla `shorts/marca/portada2/` (`node cover.js fondo.jpg recuadro.jpg 'ÚLTIMA HORA' 'LÍNEA 1<br><span class="k">LÍNEA 2</span>' 'TRATADO · AÑO' zoom 'posX posY' salida.jpg [brillo]`).
   - Fondo: fotograma limpio (cstill.js) con la imagen más fuerte (fuego, personas en primer plano, el protagonista), recortado con zoom 110–150 % para que el sujeto quede en el centro-abajo, sin que lo tape el título ni el recuadro.
   - Etiqueta roja «ÚLTIMA HORA», título enorme de 2 líneas (máximo 2–3 palabras por línea, la 2.ª en recuadro azul de la marca), sin exagerar ni afirmar más de lo que dice el vídeo.
