@@ -7,13 +7,13 @@ export async function loadFlags(codes){ for(const c of codes) FL[c]=await loadIm
 let _weave=null; const weave=()=>{ if(_weave) return _weave; const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d'); g.fillStyle='#808080'; g.fillRect(0,0,128,128); for(let y=0;y<128;y+=4) for(let x=0;x<128;x+=4){ g.fillStyle=((x+y)/4)%2?'#9a9a9a':'#666'; g.fillRect(x,y,3,3); } _weave=new THREE.CanvasTexture(c); _weave.wrapS=_weave.wrapT=THREE.RepeatWrapping; _weave.repeat.set(26,16); return _weave; };
 const _tex={};
 /* flag art + sewn hems; outdoor: canvas header with grommets on the hoist; indoor: gold fringe on the three free sides */
-function flagTex(code,indoor){ const k=code+(indoor?'i':'o'); if(_tex[k]) return _tex[k]; const im=FL[code]; const W=1200,H=Math.round(1200*im.height/im.width); const m=indoor?46:0, hd=30; const c=document.createElement('canvas'); c.width=hd+W+m; c.height=H+2*m; const g=c.getContext('2d');
+function flagTex(code,indoor){ const k=code+(indoor?'i':'o'); if(_tex[k]) return _tex[k]; const im=FL[code]; const W=1200,H=Math.round(1200*im.height/im.width); const m=indoor?46:0, hd=30; const c=document.createElement('canvas'); c.width=hd+W+m; c.height=H+m; const g=c.getContext('2d');
   if(indoor){ for(const pass of [0,1]){ g.lineWidth=pass?2.2:4; const cols=pass?['#d8b45a','#e0c070']:['#a07a28','#b88c34'];
       const th=(x,y,dx,dy,i)=>{ g.strokeStyle=cols[i%2]; g.beginPath(); g.moveTo(x,y); g.lineTo(x+dx*(m-3-(i*7)%6),y+dy*(m-3-(i*7)%6)); g.stroke(); };
-      for(let x=hd,i=0;x<hd+W;x+=5,i++){ th(x,m,0,-1,i); th(x,m+H,0,1,i); } for(let y=m,i=0;y<m+H;y+=5,i++) th(hd+W,y,1,0,i); } }
-  g.drawImage(im,hd,m,W,H);
-  g.fillStyle='#d2cdc0'; g.fillRect(0,m,hd,H); g.strokeStyle='rgba(90,84,70,.7)'; g.setLineDash([7,5]); g.lineWidth=2; for(const x of [5,hd-5]){ g.beginPath(); g.moveTo(x,m); g.lineTo(x,m+H); g.stroke(); }
-  g.strokeStyle='rgba(0,0,0,.28)'; g.strokeRect(hd+9,m+9,W-18,H-18); g.setLineDash([]); g.fillStyle='rgba(0,0,0,.07)'; g.fillRect(hd,m,W,9); g.fillRect(hd,m+H-9,W,9); g.fillRect(hd+W-9,m,9,H);
+      for(let x=hd,i=0;x<hd+W;x+=5,i++) th(x,H,0,1,i); for(let y=0,i=0;y<H;y+=5,i++) th(hd+W,y,1,0,i); } }
+  g.drawImage(im,hd,0,W,H);
+  g.fillStyle='#d2cdc0'; g.fillRect(0,0,hd,H); g.strokeStyle='rgba(90,84,70,.7)'; g.setLineDash([7,5]); g.lineWidth=2; for(const x of [5,hd-5]){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke(); }
+  g.strokeStyle='rgba(0,0,0,.28)'; g.strokeRect(hd+9,9,W-18,H-18); g.setLineDash([]); g.fillStyle='rgba(0,0,0,.07)'; g.fillRect(hd,0,W,9); g.fillRect(hd,H-9,W,9); g.fillRect(hd+W-9,0,9,H);
   if(!indoor) for(const y of [22,H-22]){ g.fillStyle='#b89038'; g.beginPath(); g.arc(hd/2,y,10,0,7); g.fill(); g.fillStyle='#2a2418'; g.beginPath(); g.arc(hd/2,y,5,0,7); g.fill(); }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=16; t.userData={ar:c.width/c.height}; return _tex[k]=t; }
 const clothMat=(t,indoor)=>new THREE.MeshPhysicalMaterial({map:t,color:0xd6d3cd,side:THREE.DoubleSide,roughness:indoor?0.55:0.72,sheen:indoor?0.5:0.25,sheenRoughness:0.5,sheenColor:new THREE.Color(0x888888),bumpMap:weave(),bumpScale:0.25,alphaTest:0.45});
@@ -35,18 +35,19 @@ export function wave(pf,t,amp=1){ const U=pf.userData; if(U.kind!=='out') return
     a[i]=x0+u*fw*(0.945-0.03*amp)+0.02*fw*r*Math.cos(ph)*amp; a[i+1]=-v*fh-fw*0.10*Math.pow(u,1.7)*(1.1-0.25*Math.sin(t*1.3))+A*0.22*r*Math.sin(ph*0.8+1.1); a[i+2]=z+pin; }
   U.f.geometry.attributes.position.needsUpdate=true; U.f.geometry.computeVertexNormals(); }
 
-/* indoor ceremonial flag: varnished two-piece pole, brass spear and base, fringed flag hanging in folds, cord with tassels */
-export function indoorFlag(code,{h=2.9,L=1.62,dir=1,seed=0}={}){ const g=new THREE.Group(); const wood=PM(0x5a3018,{r:0.35,cc:0.7}), brass=PM(0xc09a48,{r:0.28,m:0.9}); const r=0.016;
+/* indoor ceremonial flag: varnished two-piece pole, brass spear and base; the flag hangs STRAIGHT and fully spread from a brass spreader rod
+   (presentation rod) clamped to the pole, with soft vertical folds, gold fringe on the two free sides, cord with tassels */
+export function indoorFlag(code,{h=2.75,L=1.0,dir=1,seed=0}={}){ const g=new THREE.Group(); const wood=PM(0x5a3018,{r:0.35,cc:0.7}), brass=PM(0xc09a48,{r:0.28,m:0.9}); const r=0.016;
   g.add(lathe([[0,0],[0.17,0],[0.175,0.012],[0.165,0.03],[0.12,0.045],[0.06,0.065],[0.032,0.11],[0.026,0.17],[0.018,0.18]],brass,40));
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h-0.05,18),wood); pole.position.y=0.05+(h-0.05)/2; g.add(pole); const fer=new THREE.Mesh(new THREE.CylinderGeometry(r+0.004,r+0.004,0.09,18),brass); fer.position.y=h*0.5; g.add(fer);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h-0.05,18),wood); pole.position.y=0.05+(h-0.05)/2; g.add(pole); const fer=new THREE.Mesh(new THREE.CylinderGeometry(r+0.004,r+0.004,0.09,18),brass); fer.position.y=h*0.45; g.add(fer);
   const sp=lathe([[0,0],[0.02,0],[0.026,0.015],[0.014,0.035],[0.012,0.06],[0.028,0.085],[0.036,0.12],[0.022,0.19],[0.001,0.26]],brass,24); sp.scale.z=0.45; sp.position.y=h; g.add(sp);
-  const t=flagTex(code,true), H=L/t.userData.ar; const nu=60,nv=44; const geo=new THREE.PlaneGeometry(1,1,nu,nv); const f=new THREE.Mesh(geo,clothMat(t,true)); f.position.y=h-0.06; g.add(f);
-  // cord: loop from the finial, two tassels
-  const cM=PM(0xc8a04a,{r:0.6,sheen:0.4}); for(const [dx,ln] of [[-0.035,0.62],[-0.06,0.74]]){ const cv=new THREE.CatmullRomCurve3([[0,h+0.02,0.02],[dx*dir*0.7,h-0.05,0.04],[dx*dir,h-ln*0.5,0.045],[dx*dir,h-ln,0.045]].map(p=>new THREE.Vector3(...p))); g.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,0.0055,8),cM)); const ts=lathe([[0,0],[0.022,0],[0.02,0.06],[0.013,0.1],[0.017,0.115],[0.013,0.135],[0.004,0.15]],cM,16); ts.position.set(dx*dir,h-ln-0.14,0.045); g.add(ts); }
-  g.userData={f,L,H,dir,seed,r,kind:'in',nu,nv}; drape(g,0); return sh(g); }
-/* the fly falls from the top of the pole: direction steepens along u; folds run along the fly and open towards the free edge */
-function drape(pf,t){ const {f,L,H,dir,seed,r,nu,nv}=pf.userData; const a=f.geometry.attributes.position.array; const cx=[0],cy=[0]; for(let i=1;i<=nu;i++){ const th=(38+44*Math.pow((i-0.5)/nu,0.6))*Math.PI/180; cx.push(cx[i-1]+Math.cos(th)*L/nu); cy.push(cy[i-1]-Math.sin(th)*L/nu); }
-  let k=0; for(let j=0;j<=nv;j++) for(let i=0;i<=nu;i++,k+=3){ const u=i/nu,v=j/nv; const open=Math.min(1,u*3.2); const sway=Math.sin(t*0.8+seed)*0.006*u; const n=3.6+(seed%3)*0.35; const ph=v*n*Math.PI*2+seed*1.3+u*0.9; const am=0.052*open*(0.75+0.25*Math.sin(seed+v*5));
-    const nar=1-0.30*v*open; /* lower hoist part hangs closer to the pole */
-    a[k]=dir*(r+0.006+cx[i]*nar+0.016*open*Math.cos(ph*1.0)+sway); a[k+1]=cy[i]*(1-0.10*v*open)-v*H*(1-0.10*open)+0.0; a[k+2]=am*Math.sin(ph)+0.018*open*Math.sin(ph*2.1+1)+0.02*open; }
+  const top=h-0.07, x0=r+0.012; const t=flagTex(code,true), H=L/t.userData.ar; const nu=72,nv=36; const geo=new THREE.PlaneGeometry(1,1,nu,nv); const f=new THREE.Mesh(geo,clothMat(t,true)); f.position.y=top; g.add(f);
+  // spreader rod with collar clamp and end ball; the hem wraps it
+  const col=new THREE.Mesh(new THREE.CylinderGeometry(r+0.007,r+0.007,0.035,18),brass); col.position.y=top+0.004; g.add(col); const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.0065,0.0065,L+0.03,14),brass); rod.rotation.z=Math.PI/2; rod.position.set(dir*(x0+L/2),top+0.004,0); g.add(rod); const eb=new THREE.Mesh(new THREE.SphereGeometry(0.014,16,12),brass); eb.position.set(dir*(x0+L+0.022),top+0.004,0); g.add(eb);
+  const cM=PM(0xc8a04a,{r:0.6,sheen:0.4}); for(const [dx,ln] of [[-0.035,0.56],[-0.06,0.68]]){ const cv=new THREE.CatmullRomCurve3([[0,h+0.02,0.02],[dx*dir*0.7,h-0.05,0.04],[dx*dir,h-ln*0.5,0.045],[dx*dir,h-ln,0.045]].map(p=>new THREE.Vector3(...p))); g.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,0.0055,8),cM)); const ts=lathe([[0,0],[0.022,0],[0.02,0.06],[0.013,0.1],[0.017,0.115],[0.013,0.135],[0.004,0.15]],cM,16); ts.position.set(dx*dir,h-ln-0.14,0.045); g.add(ts); }
+  g.userData={f,L,H,dir,seed,x0,kind:'in',nu,nv}; drape(g,0); return sh(g); }
+/* straight hang: flat along the rod, vertical folds that open towards the bottom edge */
+function drape(pf,t){ const {f,L,H,dir,seed,x0,nu,nv}=pf.userData; const a=f.geometry.attributes.position.array; let k=0;
+  for(let j=0;j<=nv;j++) for(let i=0;i<=nu;i++,k+=3){ const u=i/nu,v=j/nv; const op=Math.pow(v,0.8); const ph=u*Math.PI*2*2.7+seed*1.7+v*0.35+Math.sin(t*0.6+seed)*0.12; const am=0.034*op*(0.55+0.45*Math.sin(u*3.1+seed));
+    a[k]=dir*(x0+L*u*(1-0.018*op)+0.007*op*Math.cos(ph)); a[k+1]=-H*v-0.008*op*Math.cos(ph*1.0+0.6)-0.012*v*u; a[k+2]=0.0075*(1-op)+am*Math.sin(ph)+0.009*op*Math.sin(ph*2.3+seed); }
   f.geometry.attributes.position.needsUpdate=true; f.geometry.computeVertexNormals(); }

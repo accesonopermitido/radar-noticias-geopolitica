@@ -64,12 +64,12 @@ window.renderAt=function(t){
   /* camera */
   let p,q,fov=45,la=SGN.clone(),sunOff=V(260,120,160); const TZ=SG.TZ;
   const roomLights=(G,pts,I=14,dist=30)=>{ inL.forEach((l,i)=>{ if(!pts[i]) return; l.intensity=I; l.distance=dist; l.position.copy(G).add(pts[i]); }); };
-  if(bt==='hook'){ const x=ease(lin(t,0,B.mar)); p=SGN.clone().add(V(mix(2.2,0.6,x),mix(1.7,1.55,x),mix(4.6,2.9,x))); q=SGN.clone().add(V(mix(0.6,0,x),mix(2.0,1.8,x),TZ-1.2));
+  if(bt==='hook'){ const x=ease(lin(t,0,B.mar)); p=SGN.clone().add(V(mix(2.2,0.6,x),mix(1.7,1.55,x),mix(4.6,2.9,x))); q=SGN.clone().add(V(mix(0.6,0,x),mix(2.3,2.1,x),TZ-1.2));
     roomLights(SGN,[V(-5,4.9,-2),V(5,4.9,-2),V(0,4.2,3)],6); key.intensity=9; key.position.copy(SGN).add(V(1.5,5.2,3.5)); key.target.position.copy(SGN).add(V(0,0.9,TZ)); }
   else if(bt==='mar'){ const x=ease(lin(t,B.mar,B.fir)); p=MAL.clone().add(V(mix(3.2,1.2,x),mix(1.7,1.9,x),mix(60,50,x))); q=MAL.clone().add(V(mix(1,0,x),mix(11.5,12.5,x),-10)); la=MAL.clone(); sunOff=V(-200,160,-120); fov=48;
     inL.forEach((l,i)=>{ l.intensity=i===1?10:30; l.distance=40; l.color.set(0xffc890); l.position.copy(MAL).add(V(-16+i*16,3.0,i===1?8:6)); }); }
   else if(bt==='hav'){ const x=ease(lin(t,B.hav,B.fir)); p=PORT.clone().add(V(mix(24,12,x),mix(11,9.5,x),mix(52,44,x))); q=PORT.clone().add(V(mix(-62,-70,x),mix(17,19,x),-26)); la=PORT.clone(); sunOff=V(220,90,200); fov=50; }
-  else if(bt==='fir'){ const x=ease(lin(t,B.fir,B.txt)); p=SGN.clone().add(V(mix(0.5,0.15,x),mix(1.5,1.45,x),mix(1.5,0.9,x))); q=SGN.clone().add(V(0,1.42,TZ-1.0)); fov=50;
+  else if(bt==='fir'){ const x=ease(lin(t,B.fir,B.txt)); p=SGN.clone().add(V(mix(0.5,0.15,x),mix(1.5,1.45,x),mix(1.5,0.9,x))); q=SGN.clone().add(V(0,1.66,TZ-1.0)); fov=50;
     roomLights(SGN,[V(-5,4.9,-2),V(5,4.9,-2),V(0,3.6,1.5)],6); key.intensity=8; key.position.copy(SGN).add(V(0.8,4.6,2.4)); key.target.position.copy(SGN).add(V(0,1.0,TZ-1)); }
   else if(bt==='lid'){ const xx=mix(-3.8,2.2,ease(lin(t,B.lid,19.4)))+mix(0,0.7,ease(lin(t,19.4,B.txt))); p=SGN.clone().add(V(xx+0.3,1.3,-0.3)); q=SGN.clone().add(V(xx-0.1,0.98,TZ-0.9)); fov=46;
     roomLights(SGN,[V(-5,4.9,-2),V(5,4.9,-2),V(xx,3.6,1.5)],6); key.intensity=8; key.position.copy(SGN).add(V(xx+0.6,4.6,2.4)); key.target.position.copy(SGN).add(V(xx,1.0,TZ-1)); }
@@ -86,7 +86,7 @@ window.renderAt=function(t){
     else if(bt==='cuar'){ const x=ease(lin(t,B.cuar,B.uru)); p=ONU.clone().add(V(mix(-6.2,-4.6,x),mix(2.0,1.8,x),mix(4.2,2.6,x))); q=ONU.clone().add(V(mix(3,4,x),1.1,-4.5)); fov=44; }
     else { const x=ease(lin(t,B.uru,B.fin)); const cd=OAS.cards[10].position, C=V(0,0,2); const dir=C.clone().sub(cd).setY(0).normalize(); const side=V(-dir.z,0,dir.x);
       p=ONU.clone().add(cd).add(dir.clone().multiplyScalar(mix(2.4,1.6,x))).add(side.clone().multiplyScalar(mix(0.5,0.25,x))).add(V(0,mix(0.75,0.6,x),0)); q=ONU.clone().add(cd).add(dir.clone().multiplyScalar(-0.6)).add(V(0,0.42,0)); fov=40; } }
-  else { const x=ease(lin(t,B.fin,B.end+1)); p=SGN.clone().add(V(mix(-3.4,0.3,x),mix(1.5,1.65,x),mix(1.2,4.0,x))); q=SGN.clone().add(V(mix(-3.0,0,x),mix(1.85,2.0,x),-5.5));
+  else { const x=ease(lin(t,B.fin,B.end+1)); p=SGN.clone().add(V(mix(-3.4,0.3,x),mix(1.5,1.65,x),mix(1.2,4.0,x))); q=SGN.clone().add(V(mix(-3.0,0,x),mix(2.05,2.3,x),-5.5));
     roomLights(SGN,[V(-5,4.9,-2),V(5,4.9,-2),V(0,4.2,3)],6); key.intensity=9; key.position.copy(SGN).add(V(1.5,5.2,3.5)); key.target.position.copy(SGN).add(V(0,0.9,TZ)); }
   EM.cflags.forEach((f,i)=>{ f.position.y=window.COVER?(i<9?-11.9:-13.4):0; }); // solo para la portada: mástiles bajos
   p.add(V(Math.sin(t*0.9)*0.02,Math.sin(t*1.3)*0.015,0)); cam.position.copy(p); cam.lookAt(q); cam.fov=fov; cam.near=(bt==='txt'||bt==='pide'||bt==='art')?0.01:0.05; cam.updateProjectionMatrix(); if(window.DBG){ cam.position.set(...window.DBG.p); cam.lookAt(...window.DBG.q); cam.fov=window.DBG.fov||40; cam.near=0.01; cam.updateProjectionMatrix(); }

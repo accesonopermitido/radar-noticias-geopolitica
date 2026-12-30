@@ -243,10 +243,10 @@ const SG={};
   SG.hl1=hl(4,5); SG.hl2=hl(13,15);
   // indoor flag stands behind the table (gilt pole, eagle-less ball finial, weighted base)
   const kinds=['pa','bo','gy','ar','us','sv','tt','do','py']; SG.flags=[];
-  kinds.forEach((k,i)=>{ const f=FLG.indoorFlag(k,{h:3.05,L:1.75,seed:i}); f.position.set(-5.3+i*1.1+(i>=4?0.55:0),0,-D/2+1.0); sgG.add(f); SG.flags.push(f); });
+  kinds.forEach((k,i)=>{ const f=FLG.indoorFlag(k,{h:2.8,L:1.0,seed:i}); f.position.set(-5.5+i*1.1+(i>=4?0.55:0),0,-D/2+1.0); sgG.add(f); SG.flags.push(f); });
   // lectern at the end of the room for Trump's remarks (+ two US flags), the standing speaker
   const lec=MD.lectern({wood:0x4a2c1a}); lec.position.set(8.4,0,-5.4); lec.rotation.y=-Math.PI/2-0.5; sgG.add(lec); SG.lec=lec;
-  { const fr=V(-Math.sin(0.5),0,Math.cos(0.5)), sd=V(Math.cos(0.5),0,Math.sin(0.5)); SG.front=fr; for(const dx of [-1.2,1.2]){ const f=FLG.indoorFlag('us',{h:2.7,L:1.55,seed:dx<0?1:2,dir:dx<0?1:-1}); f.position.set(8.4-fr.x*1.5+sd.x*dx,0,-5.4-fr.z*1.5+sd.z*dx); f.rotation.y=-0.5; sgG.add(f); } }
+  { const fr=V(-Math.sin(0.5),0,Math.cos(0.5)), sd=V(Math.cos(0.5),0,Math.sin(0.5)); SG.front=fr; for(const dx of [-1.2,1.2]){ const f=FLG.indoorFlag('us',{h:2.7,L:1.0,seed:dx<0?1:2,dir:dx<0?1:-1}); f.position.set(8.4-fr.x*1.5+sd.x*dx,0,-5.4-fr.z*1.5+sd.z*dx); f.rotation.y=-0.5; sgG.add(f); } }
   const tr=MD.human({seed:304,top:0x1a2238,hair:0xd8c08a,skin:0xe0b898,tie:0xb01828,style:'short',h:1.9}); const dirL=V(Math.sin(-0.5),0,Math.cos(-0.5)); tr.position.set(8.4-dirL.x*0.62,0,-5.4-dirL.z*0.62); tr.rotation.y=-0.5; sgG.add(tr); SG.tr=tr;
   // guests and staff standing along the right wall
   for(let i=0;i<6;i++){ const p=person([0x1c1e22,0x2a2e3a,0x22262e][i%3],1.0); p.position.set(10.6,0,-1+i*1.3); p.rotation.y=-Math.PI/2+0.4; sgG.add(p); }
@@ -359,5 +359,5 @@ const RIO=V(-3000,0,3000); const rioG=new THREE.Group(); rioG.position.copy(RIO)
   const lamp=new THREE.Group(); lamp.add(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[0.1,0],[0.1,0.012],[0.05,0.03],[0.014,0.05],[0.011,0.33],[0.018,0.35],[0.0,0.36]].map(p=>new THREE.Vector2(...p)),30),brass)); const shd=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.3,28,1,true,0,Math.PI),new THREE.MeshPhysicalMaterial({color:0x1c4a34,roughness:0.2,clearcoat:0.8,side:THREE.DoubleSide})); shd.rotation.z=Math.PI/2; shd.position.y=0.36; lamp.add(shd); lamp.position.set(-0.86,T+0.003,-0.28); rioG.add(shadowAll(lamp));
   // chair behind the desk; flags of three signatories flanking the balcony
   const ch=MD.chair({style:'classic',color:0x5a2018,frame:0x5a3a20,arms:false}); ch.position.set(0,0,-1.25); rioG.add(shadowAll(ch));
-  RI.flags=[]; [['uy',-3.35,1],['br',-2.2,1],['cu',2.2,-1],['ar',3.35,-1]].forEach(([k,x,d],i)=>{ const f=FLG.indoorFlag(k,{h:2.9,L:1.7,dir:d,seed:i}); f.position.set(x,0,z0+0.55); rioG.add(f); RI.flags.push(f); });
+  RI.flags=[]; [['uy',-3.35,1],['br',-2.2,1],['cu',2.2,-1],['ar',3.35,-1]].forEach(([k,x,d],i)=>{ const f=FLG.indoorFlag(k,{h:2.3,L:1.0,dir:d,seed:i}); f.position.set(x,0,z0+0.55); rioG.add(f); RI.flags.push(f); });
 }
