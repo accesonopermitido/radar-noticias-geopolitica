@@ -121,3 +121,11 @@ Estilo: fondo #070A10, ámbar #F2B544 = el problema, cian #3BD5FF = datos y ruta
 
 ## Portada (cada Short)
 Una portada 1080×1920 por vídeo: un fotograma limpio de la escena (`NOCAPS=1 NOWM=1 node render.js T T+0.02 1 cv`) + título de 2 líneas en Barlow Condensed 800, con la segunda línea en el recuadro azul con puntos. Plantilla en `marca/portada/` (`cover.html` + `cover.js`). El título queda entre y 300 y 700, dentro del recorte 3:4 de Instagram. Se guarda como `/home/user/tratadocero-reels/AAAA-MM-DD-tema-portada.jpg`.
+
+## Duración y portadas (desde el 30 dic, petición del usuario)
+
+- **Shorts de 35–45 s** (unas 95–110 palabras de guion). Noticia en los 3 primeros segundos, 3–4 datos clave y el tratado cero en 8–12 s al final. Si la voz pasa de 45 s, se acorta el guion (no se acelera la voz).
+- **Portada más llamativa**: plantilla `shorts/marca/portada2/` (`node cover.js fondo.jpg recuadro.jpg 'ÚLTIMA HORA' 'LÍNEA 1<br><span class="k">LÍNEA 2</span>' 'TRATADO · AÑO' zoom 'posX posY' salida.jpg [brillo]`).
+  - Fondo: fotograma limpio (cstill.js) con la imagen más fuerte (fuego, personas en primer plano, el protagonista), recortado con zoom 110–150 % para que el sujeto quede en el centro-abajo, sin que lo tape el título ni el recuadro.
+  - Etiqueta roja «ÚLTIMA HORA», título enorme de 2 líneas (máximo 2–3 palabras por línea, la 2.ª en recuadro azul de la marca), sin exagerar ni afirmar más de lo que dice el vídeo.
+  - Recuadro tipo foto en sepia con la escena del tratado cero y su año, con flecha «→ ?» para crear curiosidad.
