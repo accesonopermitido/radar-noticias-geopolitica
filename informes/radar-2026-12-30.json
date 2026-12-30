@@ -1,0 +1,2073 @@
+{
+ "fecha": "2026-12-30",
+ "generado": "2026-12-30T05:53:24.344473+00:00",
+ "noticias_totales": 664,
+ "fuentes_caidas": [
+  [
+   "Real Instituto Elcano",
+   "HTTPError: HTTP Error 403: Forbidden"
+  ]
+ ],
+ "avisos": [
+  "GDELT no responde hoy: la tracción se calcula sin esa señal en el resto de conflictos."
+ ],
+ "emergentes": [
+  [
+   "Espana",
+   10
+  ],
+  [
+   "Francia",
+   6
+  ],
+  [
+   "Mexico",
+   5
+  ],
+  [
+   "Japon",
+   4
+  ],
+  [
+   "Nigeria",
+   3
+  ],
+  [
+   "Reino unido",
+   3
+  ],
+  [
+   "Mozambique",
+   3
+  ],
+  [
+   "Brasil",
+   2
+  ]
+ ],
+ "semana": {
+  "dias": 7,
+  "desde": "2026-12-24",
+  "hasta": "2026-12-30",
+  "recomendado": {
+   "id": "cuba-eeuu",
+   "nombre": "Cuba – EE. UU.",
+   "nota": 24.94,
+   "media": 23.1,
+   "dias_con_noticias": 7,
+   "dias_video_largo": 7,
+   "tendencia": 0.4,
+   "carril_hoy": "VÍDEO LARGO",
+   "total_hoy": 24,
+   "menciones_semana": 754
+  },
+  "shorts": [
+   {
+    "id": "ucrania-rusia",
+    "nombre": "Ucrania – Rusia",
+    "nota": 23.11,
+    "media": 22.6,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 6,
+    "tendencia": -1,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 23,
+    "menciones_semana": 572
+   },
+   {
+    "id": "china-taiwan",
+    "nombre": "China – Taiwán – Mar de China Meridional",
+    "nota": 20.04,
+    "media": 19.3,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": 1.4,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 21,
+    "menciones_semana": 50
+   },
+   {
+    "id": "iran-golfo",
+    "nombre": "Irán – Golfo – Ormuz",
+    "nota": 21.29,
+    "media": 20.6,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 3,
+    "tendencia": 0.1,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 21,
+    "menciones_semana": 209
+   }
+  ],
+  "ranking": [
+   {
+    "id": "cuba-eeuu",
+    "nombre": "Cuba – EE. UU.",
+    "nota": 24.94,
+    "media": 23.1,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 7,
+    "tendencia": 0.4,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 24,
+    "menciones_semana": 754
+   },
+   {
+    "id": "ucrania-rusia",
+    "nombre": "Ucrania – Rusia",
+    "nota": 23.11,
+    "media": 22.6,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 6,
+    "tendencia": -1,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 23,
+    "menciones_semana": 572
+   },
+   {
+    "id": "iran-golfo",
+    "nombre": "Irán – Golfo – Ormuz",
+    "nota": 21.29,
+    "media": 20.6,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 3,
+    "tendencia": 0.1,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 21,
+    "menciones_semana": 209
+   },
+   {
+    "id": "israel-gaza-libano",
+    "nombre": "Israel – Gaza – Líbano",
+    "nota": 20.18,
+    "media": 19.9,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 5,
+    "tendencia": -1.4,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 18,
+    "menciones_semana": 334
+   },
+   {
+    "id": "china-taiwan",
+    "nombre": "China – Taiwán – Mar de China Meridional",
+    "nota": 20.04,
+    "media": 19.3,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": 1.4,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 21,
+    "menciones_semana": 50
+   },
+   {
+    "id": "artico",
+    "nombre": "Ártico – Groenlandia",
+    "nota": 19.0,
+    "media": 19,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": 0,
+    "carril_hoy": "vigilar",
+    "total_hoy": 18,
+    "menciones_semana": 8
+   },
+   {
+    "id": "venezuela-caribe",
+    "nombre": "Venezuela – Caribe – EE. UU.",
+    "nota": 18.82,
+    "media": 17.9,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 1,
+    "tendencia": 1,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 20,
+    "menciones_semana": 75
+   },
+   {
+    "id": "india-pakistan",
+    "nombre": "India – Pakistán – Cachemira",
+    "nota": 17.96,
+    "media": 17.3,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": 0.9,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 16,
+    "menciones_semana": 65
+   },
+   {
+    "id": "mar-rojo",
+    "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
+    "nota": 17.62,
+    "media": 18,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": -0.5,
+    "carril_hoy": "vigilar",
+    "total_hoy": 17,
+    "menciones_semana": 38
+   },
+   {
+    "id": "corea",
+    "nombre": "Península de Corea",
+    "nota": 17.45,
+    "media": 17,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": 0.6,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 18,
+    "menciones_semana": 38
+   }
+  ]
+ },
+ "short_del_dia": {
+  "id": "ucrania-rusia",
+  "nombre": "Ucrania – Rusia",
+  "nota": 27.0,
+  "total_hoy": 23,
+  "carril_hoy": "VÍDEO LARGO",
+  "subida": 0.67,
+  "motivos": [
+   "pico de búsquedas o de noticias en el mundo",
+   "lo cubren 19 fuentes distintas"
+  ],
+  "titulares": [
+   {
+    "titulo": "Ukraine war briefing: Russian air strikes hit Kyiv ahead of New Year ceasefire - The Guardian",
+    "fuente": "Google News Reino Unido (Internacional)",
+    "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSW1aOGprV3JlVGlsdkpla0h5Y043SUFhTWt6Mk1jdzJBWEpTX2NMQnJHRnV1VWNjdjBDMmVSRXlNMlV2M1prN2h2ek5RQXRDRnZ2cE45dllFeURNQjhpcTlMVm1aVEc2RWEtOEFVMmljenFnc0l5UmNIRFRmbnFCTzVhdUM0aXJCVXBtMUhhMFNJdm0xRnVQWWE1dlFYczF5NG9IZjlOYk5WMHp3Q2NMa09UWGxNd0hDMUw0c01TUy0?oc=5"
+   },
+   {
+    "titulo": "Nato rüstet sich gegen mögliche russische Atomwaffen im All I Ukraine-Krieg - T-Online",
+    "fuente": "Google News Alemania (Internacional)",
+    "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNZE9RRzYzaEZCUG9jeERzc3hER3g0a2xZU1FTel9DQWFVaElBVXNvUXpCSlFDVGtCQXViRHFRR1MxeDU1d1hwdjRqU1dDX3JNaXpkZUhUdDYyM3llb3Z2MFBYdzNWZDZ0ZnJvRzUwX0ZjT3BpZ3JjbURwR3NkNllRb1FXVTdmLUR3Z1VXdDY4Y0x2RGt2N3o2dHNveHZtOXp1S3VvSUQ4VHRDRm81bXNNckZJaDJVWmRqMkgzMWFLano3YnNfRV91cHhGanBiekh3WE83SThB?oc=5"
+   },
+   {
+    "titulo": "México busca traer de vuelta a connacionales atrapados en la guerra Rusia-Ucrania: SRE - El Universal",
+    "fuente": "Google News MX (conflictos)",
+    "enlace": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPc3BJdDJYaGdOdG9RY0Jnb3l3RDZITHFfTGFCdFBFVHlLbTVnOEVkLXRfY3pZSlhpOUVZQWg5Qm5WUUxXdVA2VWVTVHo3NFl5TXNyM2JlR281TnVSRE9oa1ctZ1Q5XzJiS1VwSThzcmY1RGJ1Q3BxSnRVU19CSTdDeU9mTVpjaUhVOXZKblI1YjR5VmZQNHpUYUQwc0pza1MxRnpvRkFuU2hEWk1zeVdXVi02ZkVBa3hQTV9ZNFFsTTktbGhuLTdWTGxWNTdHS0J5eVd6LTlQakt0Q21WLXlsakN6bGlvYVVlWlAtTmpXeHdDUE1Dd3V5cdIBjAJBVV95cUxNUVo3Q0pneGE4aEVpMDRZLUNkSzF6WXJsejNicFZTRHdoakRrNVBJd1FUR1lkLWRPNElsTU1JbWRHempSTjdGRU54UDJUWEtBOWpxWTh2OXdLekFpSV9USHFGakdaRElrc2RwZzZMMGw1SUFWbkFtVjFsSXJfTzFnazhnd3pCVXdZWUdPWk9uUHdad00tbTQzRVVoV2NBakdncjZvREtQdWlzbC1oZzVycW9CMGlmNGQzeDM3M0NDS3F1SF9ZMlo4WmpxV3JtQ1FKanFadnFuRGxfemtYZFBzdEFFckZMdldFNDlwSnlPS1UxRUpGcGZWM1A3MFlNVGtNNDh6YXE0ZU1BZWNz?oc=5"
+   }
+  ],
+  "alternativas": [
+   {
+    "id": "china-taiwan",
+    "nombre": "China – Taiwán – Mar de China Meridional",
+    "nota": 25.5,
+    "total_hoy": 21,
+    "carril_hoy": "vertical reactivo",
+    "subida": 1,
+    "motivos": [
+     "la tracción sube (+1.0 frente a los días anteriores)",
+     "pico de búsquedas o de noticias en el mundo",
+     "lo cubren 10 fuentes distintas"
+    ],
+    "titulares": [
+     {
+      "titulo": "Trump’s Cuba Strike Raises Taiwan Fears",
+      "fuente": "Foreign Policy",
+      "enlace": "https://foreignpolicy.com/2026/12/29/trump-cuba-strike-taiwan-china/"
+     },
+     {
+      "titulo": "China nearing completion of new military runway in disputed South China Sea",
+      "fuente": "The Guardian World",
+      "enlace": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea"
+     },
+     {
+      "titulo": "China en nuevos patrullajes cerca de atolón disputado con Filipinas",
+      "fuente": "DW Español",
+      "enlace": "https://www.dw.com/es/china-en-nuevos-patrullajes-cerca-de-atolón-disputado-con-filipinas/a-80318108?maca=spa-rss-sp-all-1122-xml-mrss"
+     }
+    ]
+   },
+   {
+    "id": "iran-golfo",
+    "nombre": "Irán – Golfo – Ormuz",
+    "nota": 25.0,
+    "total_hoy": 21,
+    "carril_hoy": "VÍDEO LARGO",
+    "subida": 0.67,
+    "motivos": [
+     "pico de búsquedas o de noticias en el mundo",
+     "lo cubren 16 fuentes distintas"
+    ],
+    "titulares": [
+     {
+      "titulo": "How the Iran War Upended the World",
+      "fuente": "Foreign Policy",
+      "enlace": "https://foreignpolicy.com/2026/12/29/iran-war-top-reads-us-israel-geopolitics-energy/"
+     },
+     {
+      "titulo": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
+      "fuente": "BBC World",
+      "enlace": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "titulo": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN - BBC",
+      "fuente": "Google News Reino Unido (Internacional)",
+      "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWYkN5STZ3SENHN2R1U0tUa2s1TDB2anl3d2V2eXh4bkhibE9paUNHQkhBZjBlMlhFckJrS3VOQzNNV3lFYW5FVFZiTXhpbFlTdEdlc2dFQmZUeEk?oc=5"
+     }
+    ]
+   }
+  ]
+ },
+ "conflictos": [
+  {
+   "id": "cuba-eeuu",
+   "nombre": "Cuba – EE. UU.",
+   "puntuacion": {
+    "traccion": 5,
+    "audiencia": 5,
+    "alcance": 1.0,
+    "cuotas_mercado": {
+     "es": 0.435,
+     "mx": 0.639,
+     "us": 0.184,
+     "uk": 0.36,
+     "fr": 0.1,
+     "it": 0.286,
+     "pt": 0.289,
+     "de": 0.188
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 4,
+    "total": 24,
+    "carril": "VÍDEO LARGO",
+    "menciones": 203,
+    "fuentes": 21,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 16.39,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Secretary-General's remarks to the Security Council - on Cuba (29 December 2026)",
+     "resumen": "Country: Cuba Source: UN Secretary-General New York, UN Mr. President, Thank you for convening this meeting. Excellencies, I will make some introductory remarks before asking Assistant Secretary-General Khaled Khiari to brief the Council on the latest developments. Allow me to begin by noting that this will likely be my final intervention before the Security Council. I regret that it takes place u",
+     "enlace": "https://reliefweb.int/report/cuba/secretary-generals-remarks-security-council-cuba-29-december-2026",
+     "fecha": "2026-12-29T23:31:45+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump’s Cuba Strike Raises Taiwan Fears",
+     "resumen": "The attack comes at a delicate moment.",
+     "enlace": "https://foreignpolicy.com/2026/12/29/trump-cuba-strike-taiwan-china/",
+     "fecha": "2026-12-29T21:26:26+00:00",
+     "fuente": "Foreign Policy",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "What Trump’s Cuba Attack Means for 2027",
+     "resumen": "Regional leaders are likely to diversify security partnerships away from the United States.",
+     "enlace": "https://foreignpolicy.com/2026/12/29/us-cuba-strike-trump-security-latin-america-top-stories-2027/",
+     "fecha": "2026-12-29T19:45:16+00:00",
+     "fuente": "Foreign Policy",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Republicans Will Pay a Price for Trump’s Legacy Obsession",
+     "resumen": "His strike on Cuba deals yet another blow to his political base.",
+     "enlace": "https://foreignpolicy.com/2026/12/29/trump-united-states-cuba-strike-drones-rubio-vance-republicans/",
+     "fecha": "2026-12-29T18:12:38+00:00",
+     "fuente": "Foreign Policy",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "El Consejo de Seguridad de la ONU se reúne de emergencia tras los ataques de Estados Unidos contra Cuba",
+     "resumen": "Washington defiende su intervención militar, mientras La Habana pide a la ONU que impida una nueva agresión y asegura que sus fuerzas armadas están listas para combatir. En un Consejo de Seguridad profundamente dividido, António Guterres advierte del riesgo de una escalada que agravaría el sufrimiento de la población cubana.",
+     "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542340",
+     "fecha": "2026-12-29T12:00:00+00:00",
+     "fuente": "Noticias ONU",
+     "idioma": "es",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump no se detendrá con Cuba: aspira a repetir el modelo Venezuela",
+     "resumen": "El ataque estadounidense en La Habana forma parte de una escalada, de la asfixia económica a la presión militar, para conseguir concesiones. Pero es difícil que la fórmula venezolana funcione contra un régimen cubano más cohesionado",
+     "enlace": "https://elordenmundial.com/estados-unidos-ataque-cuba-trump-regimen/",
+     "fecha": "2026-12-29T08:00:00+00:00",
+     "fuente": "El Orden Mundial",
+     "idioma": "es",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "US strikes Cuba live: Trump says Rubio in talks with Cuban leaders",
+     "resumen": "Cuba denies holding talks with US and rejects Trump's claims that it was developing offensive weapons as false.",
+     "enlace": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
+     "fecha": "2026-12-30T05:30:00+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "De huir de la Guerra Civil a escapar de la crisis cubana: la historia circular de los alicantinos en La Habana - ESdiario",
+     "resumen": "De huir de la Guerra Civil a escapar de la crisis cubana: la historia circular de los alicantinos en La Habana ESdiario",
+     "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNjJZS19qcDVHYXZDYU5DcUNIT2hMczZoRF8xamQxNGJKTng4bDRiczRmRW5PUHFmN2o3Rm4zVzFGdHZDZFFTRkkzVVk2b0l4MVJSV0UzYUFDcERFNExvdGhoSUxyekFvMXhwU2RoRUZHSHA5Z1JUcnN6Z3N1Z3A4T0ltWTJPRTNORUxkVTVsMFIxSU5D0gGaAUFVX3lxTE5OYlhYVEVmVUt5VFdBTGJqZVJ3amo1a2JqYU5qZEJuSnNPalNadzhFbE11TzZsaXJCNFJzSDJmQkM2NUlzLXpwXzd3NmVYUHlVdUdTekFkUUVWRmU0MFB0REVIMFhDc1lndXVjamJjZmR4NnM3S3RPRVN4RWlhMUUyNWJ6ZVlZSGVsMmtWanlSZ0IwTTlYT0YyVFE?oc=5",
+     "fecha": "2026-12-30T05:30:00+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "EN DIRECT, Cuba : Donald Trump qualifie d’« extrêmement bonnes » les discussions que mène Marco Rubio avec La Havane - Le Monde.fr",
+     "resumen": "EN DIRECT, Cuba : Donald Trump qualifie d’« extrêmement bonnes » les discussions que mène Marco Rubio avec La Havane Le Monde.fr Bombardements américains à Cuba : au Conseil de sécurité de l’ONU, les Etats-Unis rejouent, de manière peu crédible, la crise des missiles de 1962 Le Monde.fr \"Une approche tout droit sortie du manuel de Vladimir Poutine\" : le coup de force de Trump à Cuba décrypté par l",
+     "enlace": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOcElGUXozRDRqaW9ueVlMS2VnM0M2b25MbFEzNjZObmpNa2xpNzZtbjlVZnhuNjFKcnBVajZFcXdoXzM0VnVmYXJaTzQ5Z05sQWxqR0RXM3NlSDNmQmt1LWk4T2tOUDg1Sko1OU1UcVpienNKMEJrQ0g4VDJyckk1OEF0amY4ZHJfQy0zbGZvRXVzWjVNVUpsT3M5THI2WFFOUVoyN1Y0YndkbFhHUkkweFM0a1k0b1ljZ3RHckRLSjVVLXFFczlDbndZb0w2RTQ1UDBHRHgwSy1iakdjUC1uaUo3Q2F4TUNXY1ZuZ20xcHJNRjMySWhoU2VLX3o4OERKR01jRTEtUkkzOGFU?oc=5",
+     "fecha": "2026-12-30T05:19:08+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
+     "resumen": "The US president has sought to justify Monday's strike on Cuba, which the UN chief says violated international law.",
+     "enlace": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+     "fecha": "2026-12-30T05:08:30+00:00",
+     "fuente": "BBC World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN - BBC",
+     "resumen": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN BBC After U.S. strikes on Havana, Florida official warns drone danger is far from over Fox News Fleitz, Shaffer to Newsmax: Iran's Cuba Ties Raise Alarm Yahoo 'Our patience with Cuba is not unlimited': Trump issues fresh warning amid global outrage THE WEEK Trump was briefed on Israeli intelligence asserting a ",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWYkN5STZ3SENHN2R1U0tUa2s1TDB2anl3d2V2eXh4bkhibE9paUNHQkhBZjBlMlhFckJrS3VOQzNNV3lFYW5FVFZiTXhpbFlTdEdlc2dFQmZUeEk?oc=5",
+     "fecha": "2026-12-30T05:08:30+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Kuba könnte Waffentechnik aus Iran haben, so Trump – Rubio betont, „keine Vorherrschaft“ anzustreben - WELT",
+     "resumen": "Kuba könnte Waffentechnik aus Iran haben, so Trump – Rubio betont, „keine Vorherrschaft“ anzustreben WELT Kuba-News: Umfrage in den USA – Mehrheit lehnt Angriff auf Kuba ab Spiegel Liveblog zu US-Angriff: ++ Trump bestätigt Gespräche mit Havanna ++ tagesschau.de US-Regierung: In Kuba entscheidet sich, was aus Marco Rubio wird - Politik - SZ.de SZ.de Dissidente Rechte hat Anführer: Trump schmeißt m",
+     "enlace": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNampaMkhtQzZUTDF5bVh1RGFzNVNvdjlMd0ZtV1lmRHMtTmFoanhfZ29kQzRBcjVRU3NVWTlQdzVSQ3dTX0w4TEhaS1FyUjV4eF9weDVDdEE2SWh1c1VQMFF5b2xfSUJtQXFwajVsUUpYVDhwZnR1QVdGbXpkczV1SkZoWDgta1llYUppWXBwcm9QWng5dkdrWEMyM0VsMWhZT1YwM2UtQTBtTDlDVzh3anZoZGg3Z19jLWo4MFF0MDBXbGMtbGktN01MUlQ0QjJIalF4c3hMeFp2ZFQ2TVhQY1FKQThyYVdJMW43OVFfRVhfOUtvdE1ZVHJiU2pHWnBwRDdkWXlOazI4OHBpRl9qRFQwSGVLUmc0S0pV?oc=5",
+     "fecha": "2026-12-30T05:06:47+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    }
+   ]
+  },
+  {
+   "id": "ucrania-rusia",
+   "nombre": "Ucrania – Rusia",
+   "puntuacion": {
+    "traccion": 5,
+    "audiencia": 5,
+    "alcance": 0.967,
+    "cuotas_mercado": {
+     "es": 0.109,
+     "mx": 0.083,
+     "us": 0.204,
+     "uk": 0.18,
+     "fr": 0.175,
+     "it": 0.143,
+     "pt": 0.079,
+     "de": 0.188
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 3,
+    "total": 23,
+    "carril": "VÍDEO LARGO",
+    "menciones": 92,
+    "fuentes": 19,
+    "gdelt_ratio": 13.05,
+    "wikipedia_ratio": 1.14,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Ukraine: Emergency and Early Recovery Response Plan 2026 - 2028 (2027 update)",
+     "resumen": "Country: Ukraine Source: Food and Agriculture Organization of the United Nations Please refer to the attached file. Why act now Ukraine enters 2027 with the war continuing to disrupt rural livelihoods, destroy productive assets and weaken the capacity of farmers and rural households to produce food and earn an income. Across nine frontline oblasts, 24 percent of agricultural households reported de",
+     "enlace": "https://reliefweb.int/report/ukraine/ukraine-emergency-and-early-recovery-response-plan-2026-2028-2027-update",
+     "fecha": "2026-12-30T05:51:28+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Poland: Protection Sector - Presentation by Right to Protection (30 October 2026) [EN/PL]",
+     "resumen": "Countries: Poland, Ukraine Source: UN High Commissioner for Refugees Please refer to the attached files.",
+     "enlace": "https://reliefweb.int/report/poland/poland-protection-sector-presentation-right-protection-30-october-2026-enpl",
+     "fecha": "2026-12-29T23:14:36+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "What Europe’s Far Right Shift Means for Ukraine, the EU and Collective Security",
+     "resumen": "This week on War & Peace , guest host Fabienne Hara speaks with Rosa Balfour, director of Carnegie Europe, about what the rise of Europe’s far right could mean for support for Ukraine and EU foreign and security policy ahead of a major election year.",
+     "enlace": "https://www.crisisgroup.org/pod/europe/european-union/what-europes-far-right-shift-means-ukraine-eu-and-collective-security",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Ukraine war briefing: Russian air strikes hit Kyiv ahead of New Year ceasefire - The Guardian",
+     "resumen": "Ukraine war briefing: Russian air strikes hit Kyiv ahead of New Year ceasefire The Guardian 7,383 Violations in 48 Hours. How Russia Tried to Exploit the Christmas Ceasefire in Ukraine UNITED24 Media Casualties, blackouts reported as Russia targets Ukrainian cities with missiles, drones hours before New Year's ceasefire begins The Kyiv Independent Zelenskiy says Russia gearing up for new mass atta",
+     "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSW1aOGprV3JlVGlsdkpla0h5Y043SUFhTWt6Mk1jdzJBWEpTX2NMQnJHRnV1VWNjdjBDMmVSRXlNMlV2M1prN2h2ek5RQXRDRnZ2cE45dllFeURNQjhpcTlMVm1aVEc2RWEtOEFVMmljenFnc0l5UmNIRFRmbnFCTzVhdUM0aXJCVXBtMUhhMFNJdm0xRnVQWWE1dlFYczF5NG9IZjlOYk5WMHp3Q2NMa09UWGxNd0hDMUw0c01TUy0?oc=5",
+     "fecha": "2026-12-30T04:33:00+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "El país de la UE que más refugiados ucranios acoge por habitante afronta las tensiones de la integración",
+     "resumen": "Más de 390.000 personas que han huido de Ucrania desde 2022 han sido recibidas en República Checa con una solidaridad que, con el paso de los años, se desgasta",
+     "enlace": "https://elpais.com/internacional/europa/informada/2026-12-30/el-pais-de-la-ue-que-mas-refugiados-ucranios-acoge-por-habitante-afronta-las-tensiones-de-la-integracion.html",
+     "fecha": "2026-12-30T04:30:01+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Los ataques aéreos y con drones ya suponen cuatro de cada diez episodios de violencia política en el mundo",
+     "resumen": "De Ucrania al Golfo y de Sudán a Colombia, el Índice de Conflictos de Acled retrata un año con un 16% más de violencia, en el que los ataques se dirigen cada vez más contra la red eléctrica, los aeropuertos y las refinerías",
+     "enlace": "https://elpais.com/internacional/2026-12-30/los-ataques-aereos-y-con-drones-ya-suponen-cuatro-de-cada-diez-episodios-de-violencia-politica-en-el-mundo.html",
+     "fecha": "2026-12-30T04:30:01+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Nato rüstet sich gegen mögliche russische Atomwaffen im All I Ukraine-Krieg - T-Online",
+     "resumen": "Nato rüstet sich gegen mögliche russische Atomwaffen im All I Ukraine-Krieg T-Online Weitere Schlagzeilen und Meinungen in Google News",
+     "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNZE9RRzYzaEZCUG9jeERzc3hER3g0a2xZU1FTel9DQWFVaElBVXNvUXpCSlFDVGtCQXViRHFRR1MxeDU1d1hwdjRqU1dDX3JNaXpkZUhUdDYyM3llb3Z2MFBYdzNWZDZ0ZnJvRzUwX0ZjT3BpZ3JjbURwR3NkNllRb1FXVTdmLUR3Z1VXdDY4Y0x2RGt2N3o2dHNveHZtOXp1S3VvSUQ4VHRDRm81bXNNckZJaDJVWmRqMkgzMWFLano3YnNfRV91cHhGanBiekh3WE83SThB?oc=5",
+     "fecha": "2026-12-30T03:48:00+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "México busca traer de vuelta a connacionales atrapados en la guerra Rusia-Ucrania: SRE - El Universal",
+     "resumen": "México busca traer de vuelta a connacionales atrapados en la guerra Rusia-Ucrania: SRE El Universal",
+     "enlace": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPc3BJdDJYaGdOdG9RY0Jnb3l3RDZITHFfTGFCdFBFVHlLbTVnOEVkLXRfY3pZSlhpOUVZQWg5Qm5WUUxXdVA2VWVTVHo3NFl5TXNyM2JlR281TnVSRE9oa1ctZ1Q5XzJiS1VwSThzcmY1RGJ1Q3BxSnRVU19CSTdDeU9mTVpjaUhVOXZKblI1YjR5VmZQNHpUYUQwc0pza1MxRnpvRkFuU2hEWk1zeVdXVi02ZkVBa3hQTV9ZNFFsTTktbGhuLTdWTGxWNTdHS0J5eVd6LTlQakt0Q21WLXlsakN6bGlvYVVlWlAtTmpXeHdDUE1Dd3V5cdIBjAJBVV95cUxNUVo3Q0pneGE4aEVpMDRZLUNkSzF6WXJsejNicFZTRHdoakRrNVBJd1FUR1lkLWRPNElsTU1JbWRHempSTjdGRU54UDJUWEtBOWpxWTh2OXdLekFpSV9USHFGakdaRElrc2RwZzZMMGw1SUFWbkFtVjFsSXJfTzFnazhnd3pCVXdZWUdPWk9uUHdad00tbTQzRVVoV2NBakdncjZvREtQdWlzbC1oZzVycW9CMGlmNGQzeDM3M0NDS3F1SF9ZMlo4WmpxV3JtQ1FKanFadnFuRGxfemtYZFBzdEFFckZMdldFNDlwSnlPS1UxRUpGcGZWM1A3MFlNVGtNNDh6YXE0ZU1BZWNz?oc=5",
+     "fecha": "2026-12-30T03:27:00+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "SRE busca facilitar el retorno de mexicanos reclutados para combatir en Rusia y Ucrania - El Informador",
+     "resumen": "SRE busca facilitar el retorno de mexicanos reclutados para combatir en Rusia y Ucrania El Informador",
+     "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUHBoQ0xTMHFxRTFGQmJnRUVsci1VYV8wRTJFZXRaanVMOHNZNmFoczJLQ0pzdHlIYk5oX1M2cENLUFFaYnFRU1Awd0hONjVlRFhoNTl2N0RBdkctdU9sYlpYaVA5dVo0VVIzRmNiZWV4anh2c1oxZkZNd2ZBRnFoZlFobzZBcmZ2bWdQZGQ2djZ0dzBueTh6YnZtQkw2ZXNoYTdJYktDNTFxS1VzUFdWSjlQd3d1OEZ0ejhjRzY2NlBrWG5YLU1PMkU0ODFjYWhkRE5MY2x30gHbAUFVX3lxTE5BZEdqOFRVMDlhWVA1MDRnUm5WNTJMT0c3Rkk5R0xvenZYNEljNExyeFBfWTBScThQSWkwUkEzbGl0dVdaSXBFdUQ2YW5WS3Z3b3BMdzFQZFhzbUltQ3pBS3RKMUQtSUtEcGp6SU9RcnJyMkdlaU04VUlIUXl3dHhRLTc1OGdJWVpzYm9Dak5KQmUxejJzWHpmdmZ2VnBmV1VGZ2lxckZtb2d5YjhFdU1hTGRmeTZlWXI1YWl6R2I0OS1ZZTRhUmJsVHdmUXlhZnd1SXlvaGFTWjl0cw?oc=5",
+     "fecha": "2026-12-30T03:19:11+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "México pide a Rusia y Ucrania información de connacionales víctimas de reclutamiento por falsos empleos - Grupo Animal",
+     "resumen": "México pide a Rusia y Ucrania información de connacionales víctimas de reclutamiento por falsos empleos Grupo Animal",
+     "enlace": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcUVBem1UdWdrYnQwSW1Kc2UtT1RsaFRIbkNuMFRGOU9PaUl6bFN2eEVfR25DX21XeEMxNktvaHVZaFVTRGpOd05OclRFb1dYTFVvVWlvLVlycW0zUk5pLXk3YkVjV0J0aC1CS1FmdTVYdm1EcnhLZ25lZG1JbzF0MWxIOGVnU25kTHdZa3ZZamJMTDR0SjE3OGpSaWpVd1FjdmMzNEJ6NmxxQjQ?oc=5",
+     "fecha": "2026-12-30T03:08:46+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "SRE gestiona con Rusia y Ucrania el regreso de mexicanos involucrados en la guerra y solicita información sobre su paradero - El Imparcial",
+     "resumen": "SRE gestiona con Rusia y Ucrania el regreso de mexicanos involucrados en la guerra y solicita información sobre su paradero El Imparcial",
+     "enlace": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQMGNNTVNoRTI4Mm82a1ZtdjVXbWFWQmdFekR3S2ZEdGlZaUZIelp4TXFOQXJhNlhqaURDb2swOGViRzZyMWRobFRKWGFjUGNRQkFNT2RxdXBlTzluODh5V01ReTV1bzhHWUtEeE4zQ2doMjdqbGcwSmUtZlU1ZkI1OUhxNmg1SExvYjB3LVU3dnFHR01nR0l5SnhtR0wyZG0ybERRT29KX2FxVFFmOERZRlZtRGYxdnNWV1g1ZjdZdnViLUJvMEdsZy1wZWFjY3I0b29yV2l2SjVsWXcwTTZ1OE5yTlJYWGs0NWNKaGhVRmN2OEN2VXNfVWlLdHFHRGPSAZoCQVVfeXFMTlFjZl9uR3QwdlJCTjdHNWdlSDdkak9Od3o4c1AzWnRKOWZhSWpxY3RhdjNydXUxaXdjUDhfU2ViaFMwelUwZ1NQVnZpUDBtanpBdjZfMGZ1ZmVQbnVTblF6Z0NFdkdtc0hGWUM0TTRJdmU4dHBDSjJ2Z0VOcEZ2bUZaOWJwMmlKSHpkeWFkRmF0b0Rhb1hrY1BmdXRQZXRKZ01PMU0ySEMxX0QtRU9JTHZxYTRaNGJwS1R5dlVFT1dEWXRxcjhZOHMza1o0MDBaa05tb0w3UVV5SXFJVGdPUDdlTkdEOEhNVVhISUlTVmNuQUgzcnhJUXQ3Qm0tM1NpZ2NEcWpOc1BSdGItVW9oUk80eS0zcl9heGJn?oc=5",
+     "fecha": "2026-12-30T02:58:22+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "México pide a Rusia y Ucrania rescindir contratos de mexicanos reclutados para la guerra - López-Dóriga Digital",
+     "resumen": "México pide a Rusia y Ucrania rescindir contratos de mexicanos reclutados para la guerra López-Dóriga Digital",
+     "enlace": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONVZ4T0xab0RVZmxCOWRreDVjLUx5aU82djRJTGZ4Q1lHczVuLUVtREwzcXBQU1oyUFdiZW4zdm5tMWRxTDBnd21LcWl0VmhXdFptdUpnVUR4TVBkVUY0c3hMWjdMbG93eEZpT1VYclgwUl9CTmJyOC1LVjJfMnNlRGhiVks0X3J5aXYzOERfY0hWX1I0TlowZFdVVTZFaE5TWVdQNV9mOWdxSGhmd0JWZ2J6d1lyS2lUa1dmZU9keS1kckpsMlE?oc=5",
+     "fecha": "2026-12-30T02:22:16+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "iran-golfo",
+   "nombre": "Irán – Golfo – Ormuz",
+   "puntuacion": {
+    "traccion": 4,
+    "audiencia": 4,
+    "alcance": 0.502,
+    "cuotas_mercado": {
+     "es": 0.022,
+     "mx": 0.0,
+     "us": 0.102,
+     "uk": 0.08,
+     "fr": 0.025,
+     "it": 0.086,
+     "pt": 0.026,
+     "de": 0.021
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 3,
+    "total": 21,
+    "carril": "VÍDEO LARGO",
+    "menciones": 36,
+    "fuentes": 16,
+    "gdelt_ratio": 21.09,
+    "wikipedia_ratio": 1.32,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "How the Iran War Upended the World",
+     "resumen": "Geopolitics looks very different today than it did at the start of 2026.",
+     "enlace": "https://foreignpolicy.com/2026/12/29/iran-war-top-reads-us-israel-geopolitics-energy/",
+     "fecha": "2026-12-29T11:00:33+00:00",
+     "fuente": "Foreign Policy",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "The U.S. and Iran Are at a Stalemate. Here’s a Solution.",
+     "resumen": "",
+     "enlace": "https://www.crisisgroup.org/opd/middle-east-north-africa/iran/us-and-iran-are-stalemate-heres-solution",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
+     "resumen": "The US president has sought to justify Monday's strike on Cuba, which the UN chief says violated international law.",
+     "enlace": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+     "fecha": "2026-12-30T05:08:30+00:00",
+     "fuente": "BBC World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN - BBC",
+     "resumen": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN BBC After U.S. strikes on Havana, Florida official warns drone danger is far from over Fox News Fleitz, Shaffer to Newsmax: Iran's Cuba Ties Raise Alarm Yahoo 'Our patience with Cuba is not unlimited': Trump issues fresh warning amid global outrage THE WEEK Trump was briefed on Israeli intelligence asserting a ",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWYkN5STZ3SENHN2R1U0tUa2s1TDB2anl3d2V2eXh4bkhibE9paUNHQkhBZjBlMlhFckJrS3VOQzNNV3lFYW5FVFZiTXhpbFlTdEdlc2dFQmZUeEk?oc=5",
+     "fecha": "2026-12-30T05:08:30+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Kuba könnte Waffentechnik aus Iran haben, so Trump – Rubio betont, „keine Vorherrschaft“ anzustreben - WELT",
+     "resumen": "Kuba könnte Waffentechnik aus Iran haben, so Trump – Rubio betont, „keine Vorherrschaft“ anzustreben WELT Kuba-News: Umfrage in den USA – Mehrheit lehnt Angriff auf Kuba ab Spiegel Liveblog zu US-Angriff: ++ Trump bestätigt Gespräche mit Havanna ++ tagesschau.de US-Regierung: In Kuba entscheidet sich, was aus Marco Rubio wird - Politik - SZ.de SZ.de Dissidente Rechte hat Anführer: Trump schmeißt m",
+     "enlace": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNampaMkhtQzZUTDF5bVh1RGFzNVNvdjlMd0ZtV1lmRHMtTmFoanhfZ29kQzRBcjVRU3NVWTlQdzVSQ3dTX0w4TEhaS1FyUjV4eF9weDVDdEE2SWh1c1VQMFF5b2xfSUJtQXFwajVsUUpYVDhwZnR1QVdGbXpkczV1SkZoWDgta1llYUppWXBwcm9QWng5dkdrWEMyM0VsMWhZT1YwM2UtQTBtTDlDVzh3anZoZGg3Z19jLWo4MFF0MDBXbGMtbGktN01MUlQ0QjJIalF4c3hMeFp2ZFQ2TVhQY1FKQThyYVdJMW43OVFfRVhfOUtvdE1ZVHJiU2pHWnBwRDdkWXlOazI4OHBpRl9qRFQwSGVLUmc0S0pV?oc=5",
+     "fecha": "2026-12-30T05:06:47+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "«No somos capaces de afrontar operaciones de combate a gran escala»: el informe secreto que retrata a la Fuerza Aérea de EEUU en la guerra contra Irán - Diario Red",
+     "resumen": "«No somos capaces de afrontar operaciones de combate a gran escala»: el informe secreto que retrata a la Fuerza Aérea de EEUU en la guerra contra Irán Diario Red",
+     "enlace": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNSkktTWRfNkx0MGptQlZWMk9SZlRMQVRkRjRWUFl2c1RJcWFCaVh1MnVfSFRzZDlHOTlpbnpfazhyazRoR0I1UHl2Rmw5bmE3Y0N3NTV3TDdpUmd6VG1qWlZhbUQxeE5ucV82LWF6eE9qaDEwRzJ2RnRZQXY1ODlyQWdDcm5ycDk4aUIxNThES0hNUDFxRFRUNGVMdW1MUzFJX0pVU0xvTzR6TkJSNHN2cWpsVFJoRXhnUGxGQlQ5MDgzLU96UGxTa0U0V1lBenMtcm1zOGRsREMwV1lyZWZ0ZTYtQkh6M2dRNUNCaHRDMnQzemcxbnZLWGlpcmZ1alBLVXlhQ05Jd0VNZ1nSAZACQVVfeXFMTm9pTlEwOXpXWHVYUHRleGZvWGNxSDZ6QVcybWhuUlgySV9FRnM3RzN1bEhxQnlURUJlMDhhV2NxSXNuUWpNNGx4TUxacU5GUGMwa2w0cE85eWVZWlE0QXBkTEQ1dEZCOEotRUFIdzkzbzMxMUJwSmN0bmtwSVdJV1hLZWpMNzNfNGJObGJSenR6VVRaYlhBcVpqazFxaWU5aXh3TkctLWd4cjNiOVNuOS02N0xSYWthT2dHdkdhQzFSendMZGdFWUlNelpaOFhqWFB6aDZFdnA3YTJDVHhrMXA5cXQ3OThRbV9TbFphSmh2X3VOVnNvOFQ5S0Z2ay1ObS1tNEhORWxvRnFoa2FpSlM?oc=5",
+     "fecha": "2026-12-30T05:00:00+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters",
+     "resumen": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say Reuters Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN BBC Trump suggests Iran may be source of ‘powerful’ Cuban weapons SMH.com.au US strike on Cuba shipyard crushed Iran-style drone blockade in Florida Strait, expert says Fox News Could Cuban drones threaten So",
+     "enlace": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+     "fecha": "2026-12-30T03:48:50+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "La guerra contra Irán: el costo económico y político de la apuesta militar de Trump - MILENIO",
+     "resumen": "La guerra contra Irán: el costo económico y político de la apuesta militar de Trump MILENIO",
+     "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMWN5VXpzSlAzYTJqbEhtR2JYWm5RSkk1aWZXdXZ4bkdxY21ic2FjWnBJYXNzLTJKWE1FZEF1bDhfVlV5WXBheDhDb1Fra25oZWxPTk1FR0NQUHdIaUUxY1d6Q2lTcjRGNWwtT0V4dWM3Rjk3TzZEazlwdERfRzFCMVFYc2g3c0x5UFhRemRmaWxqREUx0gGUAUFVX3lxTE5WUXczNXNuSGtCTEhRSlQwT2UyQWhhZ3FJQkRWdFFMN0Zkdmx2Rnh5UnRpV0VkWkQ2UURYUGRJUXhYQ1JuWWJFNlJEX0tmSHhvbTV5SXRrWF9JYkZsUkFMVjUtQ1pybElVTkx6anM3d29qMGlsOURYWFNJWmtRNng5T3FxQ2ltQTVoaHh5OTEwMEhxYVI?oc=5",
+     "fecha": "2026-12-30T02:06:54+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "¿Por qué Cuba es un punto estratégico para el comercio marítimo mundial?",
+     "resumen": "Cuba ocupa una posición estratégica en las rutas marítimas del Caribe, una región fundamental para el comercio internacional. En medio de las tensiones con Estados Unidos, surge una pregunta: ¿podría esta zona convertirse en un nuevo foco de presión sobre el transporte marítimo mundial, comparable al estrecho de Ormuz? Lo analiza Ramses Pech, experto en industria de hidrocarburos, energía y econom",
+     "enlace": "https://www.france24.com/es/video/20261230-por-qu%C3%A9-cuba-es-un-punto-estrat%C3%A9gico-para-el-comercio-mar%C3%ADtimo-mundial",
+     "fecha": "2026-12-30T01:20:38+00:00",
+     "fuente": "France 24 Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Tras ataque contra Cuba, Trump asegura que Irán está desesperado por llegar a un trato y terminar la guerra - XEVT",
+     "resumen": "Tras ataque contra Cuba, Trump asegura que Irán está desesperado por llegar a un trato y terminar la guerra XEVT",
+     "enlace": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQcENaUUZLdTJrcEdnMUs1RkVIeW5MX243bHloc2NxdzJkZ1lSc3RabW1mOVN5bnUzV1A2V2NreFVtYUp0MmpoUXRZc3N6RU1Qb05fY0FFTXdvTEU3RU9NQ2dHa09nc0VIM01YZFlVNEpydGRzcHo5YlNpZW55LXpZcTI5SENtT190OFdhbWp6ZXFLcHoxTHRRQXoxV0ktNEhJdGlXY1hRZWZUd0xZa3RVRlZLeWVsb0FwZ2ZheWlNLWszRFlDUDJEMzJTdlAwcWVONlRhTU84Nk5GZmtVU2VmdjlB?oc=5",
+     "fecha": "2026-12-30T01:06:00+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Iran war live: Tehran says 2 tankers ablaze, slams S Korea’s Hormuz mission",
+     "resumen": "US president says Iran 'holding out' over Democratic 'retribution' threats once the party takes Congress on January 3.",
+     "enlace": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+     "fecha": "2026-12-30T00:00:00+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump afirma que Irán \"está desesperado\" por pactar acuerdo para terminar la guerra - Sin Embargo",
+     "resumen": "Trump afirma que Irán \"está desesperado\" por pactar acuerdo para terminar la guerra Sin Embargo",
+     "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOLUNkeXVlM3RDakVoNkk3NmxQVlhyVWRDa3JXaFJQUjF4WHF1OVQyM25aSXhLVlF2dXNJWnhVOUFMelh5RGtkOG10cVptZW1YUzk5Q09GU2VseTJWUkh0UWVSZTh3R0tMc2s5cGZVOWs1VHpSOUg5a0Q5Z0hYZ2VKb3FWOEZydE1iSHJaNzYzRnNZRUV0bjEyWkxVSjdOTVV4RkdGTHA2SV9SQmJXOUVTNUFkcHJPOXM?oc=5",
+     "fecha": "2026-12-29T23:42:52+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "china-taiwan",
+   "nombre": "China – Taiwán – Mar de China Meridional",
+   "puntuacion": {
+    "traccion": 3,
+    "audiencia": 3,
+    "alcance": 0.246,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.041,
+     "uk": 0.02,
+     "fr": 0.025,
+     "it": 0.057,
+     "pt": 0.026,
+     "de": 0.021
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 5,
+    "total": 21,
+    "carril": "vertical reactivo",
+    "menciones": 12,
+    "fuentes": 10,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.88,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Trump’s Cuba Strike Raises Taiwan Fears",
+     "resumen": "The attack comes at a delicate moment.",
+     "enlace": "https://foreignpolicy.com/2026/12/29/trump-cuba-strike-taiwan-china/",
+     "fecha": "2026-12-29T21:26:26+00:00",
+     "fuente": "Foreign Policy",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "China nearing completion of new military runway in disputed South China Sea",
+     "resumen": "Two-mile Antelope Reef runway would allow Beijing to control strategic waterway and ‘coerce Vietnam’, experts say China is on track to complete a runway in 2027 on a large island military base in the disputed South China Sea near Vietnam, as Beijing cements control over one of the world’s most strategic waterways and projects power across south-east Asia. Recent satellite images show steady constr",
+     "enlace": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea",
+     "fecha": "2026-12-30T04:00:10+00:00",
+     "fuente": "The Guardian World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "China en nuevos patrullajes cerca de atolón disputado con Filipinas",
+     "resumen": "El atolón permanece bajo control efectivo de Pekín desde 2012, aunque Manila reivindica su soberanía y sostiene que se encuentra dentro de su zona económica exclusiva.",
+     "enlace": "https://www.dw.com/es/china-en-nuevos-patrullajes-cerca-de-atolón-disputado-con-filipinas/a-80318108?maca=spa-rss-sp-all-1122-xml-mrss",
+     "fecha": "2026-12-30T03:58:00+00:00",
+     "fuente": "DW Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "What Trump’s Cuba strike could mean for China’s Taiwan plans - CNBC",
+     "resumen": "What Trump’s Cuba strike could mean for China’s Taiwan plans CNBC Trump’s Strike on Cuba Could Embolden China on Taiwan The New York Times Chinese State Media Hypes Taiwan Reunification After Trump Attacks Cuba Newsweek Gallego says Cuba strikes give China justification to attack Taiwan The Hill Trump’s Cuba Strike Stirs Taiwan Invasion Fears The Information",
+     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3SjVmc2V2bndjdmhlT2FTT3MwTFdQdHpNWjE5SkNsa1h5Qjh2M2tYSkY4MUZ6UFhGalgxWXZOS0stdVhoMkxiMkJJelNMN2Q2dExuRy1IYTlNdmJkaTB0ODlRNmJPQ29wUGtZYdIBckFVX3lxTE5JbXR1SjJlM1VOZktHeW5zOGJ3YldOdzNlVy02d0hnR0RMdXpDbTItZ181eWlwY0lKRkJkQlpHUDhqS0NkWjZvQjRCTUVYRFlERFhGVUZjNzVrMnhDM3Z3ZGdoUzRYZ1lfV2Q4cHZmWlRldw?oc=5",
+     "fecha": "2026-12-29T21:31:47+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Cina, la stretta sui ricchi dà i suoi frutti: recuperati 300 miliardi di dollari in un anno - L'Indipendente",
+     "resumen": "Cina, la stretta sui ricchi dà i suoi frutti: recuperati 300 miliardi di dollari in un anno L'Indipendente La stretta patrimoniale cinese. Pechino colpisce i Paperoni: gettito su del 22% HuffPost Italia La Cina dà la caccia ai milionari con i soldi all'estero. Con successo Il Fatto Quotidiano",
+     "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPLS1vd1EyTUZHU192VmI0ZTFNRWs3VmktLS15N09nZGpwTzI2SWczV3diNWVfTWI2LVBoYTBJX19QOHBaakFOXzZzUUVKTmlEYUlvMFdlY292VWc5NDZSbXNOdWpsUjZPejJCSm5HM2NIRHBZaEtYeVozcFhkdGE1MloxSFVkMzVsLW1vazV2QmgwajBEbGVhcnJmaVFDbWp3Q1hILWRTcjljaGYxbjRSeXF2TUQzRnJKNmMxRXVDVXhrY0pQZnRlcnlfaFFHVE0?oc=5",
+     "fecha": "2026-12-29T17:56:45+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Trump e la Dottrina Donroe: un regalo a Xi su Taiwan? - Il Fatto Quotidiano",
+     "resumen": "Trump e la Dottrina Donroe: un regalo a Xi su Taiwan? Il Fatto Quotidiano Cina, il destino di Taiwan sullo sfondo della nuova dottrina militare Il Sole 24 ORE I calcoli della Cina su Taiwan e il messaggio che arriva da Cuba (di A. Molle) HuffPost Italia Pechino non vuole l’escalation: il modello Donald utile per Taiwan Il Messaggero Dietro a Cuba, l’ombra dello scambio: la Cina guarda a Taiwan Quo",
+     "enlace": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNck1pSGtwVWp6eVNaOG5HeW5WdjVXVUltY21ZblBHUHRhd01KV1N5ckVPTGJFdGxuOFN2Rlo3ck5vLVlaYmNUdEkyY0tkS1ZncU5UdlJOYmJ1OFRQTm40bXFWcmVNdk14RWRyNlExQUwwUnhna2t4M0dEMXRvNmNKb0N5UzQ1cnY2OG9oT2tDYkNMd3RTNmh0YlB3?oc=5",
+     "fecha": "2026-12-29T16:47:10+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "USA und China: Im Schatten seines Kuba-Angriffs verrät Donald Trump Taiwan - Spiegel",
+     "resumen": "USA und China: Im Schatten seines Kuba-Angriffs verrät Donald Trump Taiwan Spiegel Taiwan: Taiwan weist Äußerungen Trumps über Zugehörigkeit zu China zurück DIE ZEIT US-Politiker warnen vor möglichen China-Angriffen auf Taiwan FOCUS online Trumps Angriff auf Kuba macht Taiwan Angst: Schlägt Xi als Nächster zu? Frankfurter Rundschau Taiwan, die USA und China: Lässt Trump gerade Taiwan fallen? taz.d",
+     "enlace": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQMzFWQUZYTWIxOHZaSUhQay1TQ1ZTbzBkS2Q5eEQwcnZwa0ZxRzZ0ZGh4QmhGZ1U5NnpRcmRwajRjc3U5V2FjN3ZjOFdPRVJuMXJhMFk3VTNWTGMzVzkzSmw1YmlWREtiSVpmZlg1eHZRQ1VqX2wxZU1wQmNLS2t4cGhaYTVRMDlsNTlvLWRTX2RCUnFmVWlaTXV0WDlqR3RObk96YWZrYU9nVzl3TVdSbDQzcW52Q2N2UGZIR2RqY19SX2xzNXZVbUJwazVPUkwzeEhPWEprM0dOSGZQ?oc=5",
+     "fecha": "2026-12-29T16:12:00+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "Pourquoi un garçon mongol de 11 ans fait trembler toute la Chine ? - 20 Minutes",
+     "resumen": "Pourquoi un garçon mongol de 11 ans fait trembler toute la Chine ? 20 Minutes La Mongolie intronise un garçon de 11 ans comme chef spirituel de la branche locale du bouddhisme, principale religion du pays, au risque d’irriter la Chine Le Monde.fr Un garçon de 11 ans devient le chef spirituel du bouddhisme mongol, susceptible d'irriter Pékin Le Figaro En Mongolie, un garçon de 11 ans intronisé nouv",
+     "enlace": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPN1lSb3RlYnQzZWZwUzZuX3N1a2NOTDdKbUVnakl2UVk0WnVSZ3pTREF0QzkwOUhudE04Qi1KRUlfZmx1U2F3dmlhbjROOU1lcG5mOHpfaWxGUFExUTBLZWhZTW9pUW9DTHp3ZzlCdWtMaVRKQ1pMeW9kSmxlWUhvMTJiU3o5WlFGSW5UT09laVBHc3ZQMjF6N21jcGQyM1djVjU5aWJtY3RudTVNaG5uR1l2U0h3bmc2akItYjJSVFF4ekNZeWh2d3dhbDE?oc=5",
+     "fecha": "2026-12-29T14:00:00+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it? - Al Jazeera",
+     "resumen": "Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it? Al Jazeera As Trump strikes Cuba, is he also sending a message to China on Taiwan? CNN Trump yields to China on Taiwan's status, one phrase at a time Le Monde.fr China scoffs at America’s new chip controls The Economist Trump refuses to sign AI chip export bill - as he calls Taiwan part of China Sky News",
+     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQk1WNDhVYXlNUjVLQTkySHlhLVhEaWRVTm1LM2lJNHVFaDlpOHhZSGVqYVZTQWpKaUwyTkV0SjJGajk3RGhqLTZfZDZwZHdOQ1VfdWlmampUS1lidkxqN19PQno1ODNxUnlma1hEb3hOQXlhN3M2S2dxc2syMHdQVHhmZUdrck95MWE2VlNiZkc5eVNvbHpmakY5MnZEemlTTjhtNnp3LWE1bmQwS1Uw0gG0AUFVX3lxTE9WS2pwejFsNm9fSkRiQ3FYajlaUDB1YnpjVGhOS0hkWWxtcVB0Q3hFemRfQ1NnNzluLVFkQW5qVXJ0LXBfSTBlWWVjNDczaEpTRVI3aVZRVk4tNWhiZTlzbDlzUEVpVkRWdjVnSEdKQ2tWTnhaT1ppWUI3eDRYRGNTN3N5dEIzWFVJT3dlM2U0b2NjX01obXlYN0kzTVUzb1ctMjduaDZHeHJya3cyb1loM0V2Qg?oc=5",
+     "fecha": "2026-12-29T13:51:47+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "China hails ‘historic’ year in U.S. ties despite Cuba tensions, as Trump signals possible shift on Taiwan - NBC News",
+     "resumen": "China hails ‘historic’ year in U.S. ties despite Cuba tensions, as Trump signals possible shift on Taiwan NBC News The CCP under Xi Jinping and the future of the global order Asia Times China's top diplomat outlines foreign policy priorities for 2027 Xinhua Wang Yi: China has moved forward with confidence and resolve in 2026 CGTN China as a force of perception and why the ‘new China vibe’ could wi",
+     "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQmZkN1pXZDR3dGEtSV9KdHliZ0NBUFVwdm1qZDRnVmpiV1VqUjFnbm5IdF9zN1Q1VGRrLWJEZWtqQzdKS2hYTV9hNEtsXzNHZTdBakxkMTg3STNqTlQ3T1k1dEQ5Z18wVndYcDV4MHFPUEY2Nml3ZFRyME1NZHVTT2RvVE5pY3dEaXh3Q2Z5MGJSMnZPVWh4STRkTnU3YktGdllr?oc=5",
+     "fecha": "2026-12-29T12:43:36+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Taiwán detecta siete vuelos militares chinos y seis buques de guerra cerca de la isla - Estrella Digital",
+     "resumen": "Taiwán detecta siete vuelos militares chinos y seis buques de guerra cerca de la isla Estrella Digital",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOYW9xa1U0S2NmLTAxSnpMN2R4S1ZpWkQ5STVZcE82cnFTT3NqU1Z5a0N6eFJuVlhKSWJQdk95bnBQQzV5d29mQ282ZThtd3FUQmJQSmJTakdJQW1vM3VHbUdwNkFqTUg0b1h6U09LNlVqdnFNY1ZLSEFFY3pKN00wUWEtdjhYMkRKZENDQm9wR3hOc01IY2pYamVpZGNrTmZ4T2g1NVhUcVNENzcxUG1NUUZNZEozMnR4WHRlZHY5b3BoaXd5WXUzeWdsdTNNamV6SFFF0gHYAUFVX3lxTE9IZUgyaURkeXdQV3cxUmRhMkt3RmRGdUNGMjhHRXBYUG41SHlMRW8ydXBjbTRBZXU2bkhoaVE5aE5JbFdUM0dSMGdXYmVxanBZWHNmYUpJN3lTS19OelF6RnRhSmVtaDdxa3FyaUxuSGhuOHFHSlp0MVR1X3UtZjNPQVoyazVlU2hZNWZFVl9pR3hWdklyTmU0ZldwQWJ4MHB5alAzdHI4QlRaeElvMVB5UXB6VG1sVjZsZGlabjJwQnNOdkFRaFg0aTVveDI2YWhGZFEtckY2NQ?oc=5",
+     "fecha": "2026-12-29T12:16:15+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Ação militar chinesa contra Taiwan: a profecia sobre 2027 vai ficar por concretizar? - Expresso",
+     "resumen": "Ação militar chinesa contra Taiwan: a profecia sobre 2027 vai ficar por concretizar? Expresso Em virada geopolítica, China fez os Estados Unidos irem ao seu encontro em 2026 Brasil de Fato CMG divulga as dez principais notícias da China e as dez do mundo em 2026 Brasil 247 Sheng Zhang diz que Pequim endurece o tom sobre Taiwan e poupa Trump O Cafezinho O ministro das Relações Exteriores da China f",
+     "enlace": "https://news.google.com/rss/articles/CBMinwRBVV95cUxQMEwzMUFuY1pwaDlab0s0dmNkVEtaN2hXSGFFMTdFWTlkVGtHRFQtSm9ySVJ4akFWYzZqRE5WdUJZd2RvX2ozUmhrZVUxaF9IUVJpNDJ4Uy1vUUV4TVRQUzVNRi13enlFWU9CRWZwY3dpY1h1RzFldlBNR0Z4MmloS2NfWWxkVzVpMm9OSmhmdHJwLVhqczRiVXdvTDFvY2FydXp2bTFpQ0F5XzQyWVZjR0hrYnNSamNPRkp6MHVXdU02MmVjMWFLT1NOemZySzN1UllOUTE0dzIxTF81ZFU0Qm42YXRSTjlwd0ZFb3JTU0lsSS0zdk53SWRra183Nnl4RlRSVlVvcWVpQ2RSZjJXbWttNldiRlZiRXpORWY1clozbnJLVG5qM29GMWQ4ZHlIQlV0dHVUT0h6cHozbWJodDlxXzd6VXJlYW95TmtuZnRRbVlYWGgxRDFzYUV3MnpkWnJrTkQ4Y2xCOVh4bVZQUjNDbHkxWWttbkhSSVh1VWFuSmMxemkyRnAzUmg2MXdqV05CUHdLcnhvM0k2S2ZpOUg2b3JiVThGNGhudFhKX0ZDSkZYb1pDeHJ6bWxXR0k4TzlHTTF6VXo3aS1oS0tTRmxIaDdBdmFwRktVWjM2Yi1hXzlJcUhPakJHUmJ1NGpQYnFPTl9rRktweHRhVERkOHZ2cnk5OWp3SDUwUFFFZEFvVFAtYUUzbkdBTlBhWjA?oc=5",
+     "fecha": "2026-12-29T08:30:00+00:00",
+     "fuente": "Google News Portugal (Internacional)",
+     "idioma": "pt",
+     "tipo": "mercado",
+     "mercado": "pt"
+    }
+   ]
+  },
+  {
+   "id": "venezuela-caribe",
+   "nombre": "Venezuela – Caribe – EE. UU.",
+   "puntuacion": {
+    "traccion": 3,
+    "audiencia": 4,
+    "alcance": 0.391,
+    "cuotas_mercado": {
+     "es": 0.065,
+     "mx": 0.0,
+     "us": 0.041,
+     "uk": 0.06,
+     "fr": 0.025,
+     "it": 0.057,
+     "pt": 0.0,
+     "de": 0.042
+    },
+    "mapa": 5,
+    "durabilidad": 4,
+    "seguridad_anuncios": 4,
+    "total": 20,
+    "carril": "vertical reactivo",
+    "menciones": 22,
+    "fuentes": 11,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.51,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Trump no se detendrá con Cuba: aspira a repetir el modelo Venezuela",
+     "resumen": "El ataque estadounidense en La Habana forma parte de una escalada, de la asfixia económica a la presión militar, para conseguir concesiones. Pero es difícil que la fórmula venezolana funcione contra un régimen cubano más cohesionado",
+     "enlace": "https://elordenmundial.com/estados-unidos-ataque-cuba-trump-regimen/",
+     "fecha": "2026-12-29T08:00:00+00:00",
+     "fuente": "El Orden Mundial",
+     "idioma": "es",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "De Maduro a Cuba: así se tensó el mundo en 2026 - MILENIO",
+     "resumen": "De Maduro a Cuba: así se tensó el mundo en 2026 MILENIO",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeEkyYlVzWFQ2TjQ5V0hOSmhMTzlocTZSaUxqbmhEMnRISFVBcTdzc1JkOHJ2bXh6cjZBdVVHcm5RQWJKZnVKZzNMRng2c25nT2xJVzFmX3lBbU9uWkVrV21MMTF0NmFPVTVtY3lhVUMwczlnS3d2QjZFLWJMcUFBaWtONEJ6VWxWbWRob0tuQVR4TWlDZU5ieVFvXy1KWVY0R3lza1NEYUZmTEtSREHSAa4BQVVfeXFMTWtnTDA4VDJjWG5SalFwWE14c0ZzYURQeGNYNlVLNjBCLTdiRk1pOHByaHY5N056Ym5ab0hxd0JpUkx6Y2pxTzExcTdBLWh5aEZCUWxJWV9ZRjM2OFNrekxwd1hNSXB0Ukx3OTZDQ09sR1F3US0tVUNxaGdQSHBUZVM3Y2hndjFpQTFGYkhOUFZ4Nmx0aFpmN3VFS2FBMEJYRUI3ZVc0Ylk3aF93aEd3?oc=5",
+     "fecha": "2026-12-30T04:07:36+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "EE UU avisa en la ONU de que impedirá los “hutíes del Caribe” en Cuba - MUNDIARIO",
+     "resumen": "EE UU avisa en la ONU de que impedirá los “hutíes del Caribe” en Cuba MUNDIARIO",
+     "enlace": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOTVBMSWh0U2g5WjNtcHFoenJSWFV0N0toVjNLVWRrY0p2ckV6YmdwaUd1a3BkNWVOdDUtajRaZlhnYnNHR1JoaWpmbTRCZ3lKRWVmSnNHR21yaGpxUFZnSG5TR1dpT3VhZlFwT3BBSXYzenFxbHE0dDNGdlotSXBaMm1kNWZxSWlNRlBoX1Y3RHhJelVNX1cyVzc0VHMweDVpdVNONjFpQjZrdTFucWhaLVpMRGhhNlBKS3pKSXlZZUlnVll2UWpzamwxMnRLN0o0SVllWnBhSUMwRUXSAeABQVVfeXFMT24wWnc2Q3ZldS13dTNFNXlBaUVBS2ZBNEhwRXVTRzNJYTc0THZKa0J0LXI1ckpRUFhSNGRoZVhCeklhY0swLUtFUVJTbU1JWWdHbXppWFNBTDRjeGdaWUZEeTZPVFBVTUhJdF8wVW9BVXRnUVFNcWlsS29NanhDVldnS0JmY08wUkR6WktXWVVnRnE3NzhQeXRvdE02dGthUzhhaUlyZVFheFJnNXJES1B0aU9WaFNmcWNNMXktNlNfajJ1Y0QxcmY2QTF3TndRektSMTlSMHhWUkYzWXJocnE?oc=5",
+     "fecha": "2026-12-30T03:27:52+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "¿Podrá EE. UU. imponer un tutelaje en Cuba como hizo en Venezuela?",
+     "resumen": "",
+     "enlace": "https://www.france24.com/es/am%C3%A9rica-latina/20261230-podr%C3%A1-ee-uu-imponer-un-tutelaje-en-cuba-como-hizo-en-venezuela",
+     "fecha": "2026-12-30T01:46:09+00:00",
+     "fuente": "France 24 Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "¿Por qué Cuba es un punto estratégico para el comercio marítimo mundial?",
+     "resumen": "Cuba ocupa una posición estratégica en las rutas marítimas del Caribe, una región fundamental para el comercio internacional. En medio de las tensiones con Estados Unidos, surge una pregunta: ¿podría esta zona convertirse en un nuevo foco de presión sobre el transporte marítimo mundial, comparable al estrecho de Ormuz? Lo analiza Ramses Pech, experto en industria de hidrocarburos, energía y econom",
+     "enlace": "https://www.france24.com/es/video/20261230-por-qu%C3%A9-cuba-es-un-punto-estrat%C3%A9gico-para-el-comercio-mar%C3%ADtimo-mundial",
+     "fecha": "2026-12-30T01:20:38+00:00",
+     "fuente": "France 24 Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "US arrests businessman with alleged ties to Venezuela’s Nicolas Maduro",
+     "resumen": "The US Department of Justice has accused Walid Badih El Hage of bribery to acquire contracts during Maduro's tenure.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/30/us-arrests-businessman-with-alleged-ties-to-venezuelas-nicolas-maduro?traffic_source=rss",
+     "fecha": "2026-12-30T01:13:25+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Informe desde Miami: Trump convoca al 'Escudo de las Américas' tras el ataque estadounidense a Cuba",
+     "resumen": "El presidente de Estados Unidos, Donald Trump, convocó a representantes de 14 países de América Latina y el Caribe a una reunión en Mar-a-Lago, Florida, en el marco del Escudo de las Américas, una iniciativa creada en marzo de 2026 para coordinar acciones contra el narcotráfico y el crimen organizado. El encuentro, al que asistirán mandatarios como Javier Milei, José Raúl Mulino y Luis Abinader, s",
+     "enlace": "https://www.france24.com/es/video/20261229-informe-desde-miami-trump-convoca-al-escudo-de-las-am%C3%A9ricas-tras-el-ataque-estadounidense-a-cuba",
+     "fecha": "2026-12-29T21:18:24+00:00",
+     "fuente": "France 24 Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump’s Bombs Hit While U.S. Passenger Plane Was Nearby - The Daily Beast",
+     "resumen": "Trump’s Bombs Hit While U.S. Passenger Plane Was Nearby The Daily Beast Havana isolated as airlines cancel flights – as it happened The Guardian What Trump’s attack on Cuba means for your Caribbean holiday The Telegraph Is it safe to travel to Cuba and the Caribbean right now? The Times FAA eases Cuba airspace restrictions for US airlines after military strikes Reuters",
+     "enlace": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVzV6emEzSTRYbEZ5RGZEQ2FXYTk0WS03YTFMdmMwX0thUDNMcGIwTktERGRzMmc3RUNzRVdBdDFTSnppdDh3TEtrOEVsdFlBTU9mQ3NMLS0wRW5nZVh2RXpleUk2TXRjY1lYTjlfRVZkRnBnSUZUcHlJSWNSM2M1Ty1kV08zWVhjMm01WHVDaw?oc=5",
+     "fecha": "2026-12-29T21:08:03+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Why a white man is fighting to keep a Caribbean island Black",
+     "resumen": "A Bitcoin billionaire wants to build a private city covering almost 12% of the Caribbean island of Nevis.",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-a-white-man-is-fighting-to-keep-a-caribbean-island-black?traffic_source=rss",
+     "fecha": "2026-12-29T20:45:22+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Rubio soll ihn gebremst haben Trump erwog offenbar die Entführung von Kubas Ex-Diktator Raúl Castro - Der Tagesspiegel",
+     "resumen": "Rubio soll ihn gebremst haben Trump erwog offenbar die Entführung von Kubas Ex-Diktator Raúl Castro Der Tagesspiegel Raúl Castro soll Familie angewiesen haben, ihn zu töten BILD Droht das Maduro-Szenario?: Bericht: Raúl Castro weist Familie an, ihn vor US-Gefangennahme zu töten n-tv.de Raúl Castro weist Familie wohl an, ihn zu töten – bevor USA ihn holen T-Online Wollte Trump Castro entführen lass",
+     "enlace": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPRWhFVkN1UXBpc2VSVTRvN3JGZEY3TUxoRFpYNXJ6RVdFU2FFdWE4Rm0zZUtzSzZkbmNJdjB2eHJzRXVPbHdUVFk4el9fZXpJbUFjMWg3SmZnSUlZUHlqRUpoRVhTTkZlX1hWRFpZclpEZXFfbDRrZElzMEJaQ0Fwa1lLUmlNcXVoZlBWbnlYQnN2YTlURThnc1lSUVRaem9vM01RODNzU2pVWE1nRmc5eV9vNldlSTZxVzh0X0xlTEhnVHJWcXl2NDBOOHo2VHRXQVhZSmF4ejVFNENESWlPMjhmNWJuS2JuR041SVhn?oc=5",
+     "fecha": "2026-12-29T20:41:02+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "El interés histórico de Estados Unidos sobre Cuba",
+     "resumen": "Una isla con una ubicación privilegiada en el corazón del Caribe, rica en cobalto y níquel, minerales clave para las baterías y la industria militar. Esa es Cuba, y estas características forman parte de las razones de su interés histórico para Estados Unidos. Para profundizar en los motivos por los que Washington ha puesto su atención en La Habana, en France 24 hablamos con el historiador Alan McP",
+     "enlace": "https://www.france24.com/es/video/20261229-el-inter%C3%A9s-hist%C3%B3rico-de-estados-unidos-sobre-cuba",
+     "fecha": "2026-12-29T19:47:10+00:00",
+     "fuente": "France 24 Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "An 80-megawatt power plant built on a barge was pulled out of a Caribbean harbor by a group of tugboats, passed under the big bridge at its mouth and headed out to open sea, on its way to plug into the grid of a city that spent Christmas Eve in the dark - Autonocion.com",
+     "resumen": "An 80-megawatt power plant built on a barge was pulled out of a Caribbean harbor by a group of tugboats, passed under the big bridge at its mouth and headed out to open sea, on its way to plug into the grid of a city that spent Christmas Eve in the dark Autonocion.com Turkey’s Karpowership Deploys First Power Barge in Venezuela Bloomberg.com Floating Power Plant Departs Curaçao for Venezuela to He",
+     "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcEsyQ09rOUdiM3RrTkZCNVYycXBSN0NKNjE2cUVJSXJ4RWNZU25RMG5oaTVVNUhXYmZLSHhfQ3JLd3J4VDB4cGxIR0dldlU3LTJ0TFU2RWZBcTAxZDlSXzNmN2FhTWRCMzBtZUNnMHRvemhYYWFsSEJEQlJxaXRCcmtMVkQzZkJtQUZIVVFsLUJ2Z1J6?oc=5",
+     "fecha": "2026-12-29T19:10:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    }
+   ]
+  },
+  {
+   "id": "israel-gaza-libano",
+   "nombre": "Israel – Gaza – Líbano",
+   "puntuacion": {
+    "traccion": 2,
+    "audiencia": 5,
+    "alcance": 0.617,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.028,
+     "us": 0.122,
+     "uk": 0.06,
+     "fr": 0.075,
+     "it": 0.086,
+     "pt": 0.053,
+     "de": 0.062
+    },
+    "mapa": 5,
+    "durabilidad": 4,
+    "seguridad_anuncios": 2,
+    "total": 18,
+    "carril": "vertical reactivo",
+    "menciones": 28,
+    "fuentes": 12,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 0.93,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Will Israel's New Government Change Course on Palestine?",
+     "resumen": "This week on Hold Your Fire!, Richard speaks with Crisis Group experts Mairav Zonszein, Max Rodenbeck and Amjad Iraqi about what to expect from Israel’s new government, particularly on the West Bank and Gaza.",
+     "enlace": "https://www.crisisgroup.org/pod/middle-east-north-africa/israelpalestine/will-israels-new-government-change-course-palestine",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Netanyahu won’t vacate state-owned apartment after losing Israeli election - The Washington Post",
+     "resumen": "Netanyahu won’t vacate state-owned apartment after losing Israeli election The Washington Post Netanyahu refusing to leave Israeli prime minister's residence, citing security at private home CBS News Netanyahu Refuses to Vacate Prime Minister's Residence Intended for Eisenkot Haaretz Netanyahu Tells Eisenkot He’ll Delay Leaving Official Residence, Eisenkot Awaits The Keys i24NEWS Netanyahu urges E",
+     "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaGtqMWxWb011amU4STVGRlRZMHVidnVmb0V5ZXhxRE11eVVIRHNodTZHejM1RHRZajFUMkNCSFIyODFPZjh2UjF0ajRaTE0tV0NHMFAyb2RvSmxRTzlrMURRZVFSdjMyRHJ3UjRHdEtQTkpDcjhSY3FSelVjWEsxeVoySTI1YUpVdFlDOG81bXV2Tzg2a2NGSVF3dXFBb21xUjdKRExBZU1qNXRoRnNKUTl0Zk9UVUZUNlBMYi1jSQ?oc=5",
+     "fecha": "2026-12-30T05:49:16+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN - BBC",
+     "resumen": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN BBC After U.S. strikes on Havana, Florida official warns drone danger is far from over Fox News Fleitz, Shaffer to Newsmax: Iran's Cuba Ties Raise Alarm Yahoo 'Our patience with Cuba is not unlimited': Trump issues fresh warning amid global outrage THE WEEK Trump was briefed on Israeli intelligence asserting a ",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWYkN5STZ3SENHN2R1U0tUa2s1TDB2anl3d2V2eXh4bkhibE9paUNHQkhBZjBlMlhFckJrS3VOQzNNV3lFYW5FVFZiTXhpbFlTdEdlc2dFQmZUeEk?oc=5",
+     "fecha": "2026-12-30T05:08:30+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Lebanon’s video game developers on a quest to remake their country",
+     "resumen": "A new generation hopes to kickstart a Lebanese indie games industry – and help the world discover more about their beleaguered nation A fog rolls over Beirut. The city’s downtown, usually thronged with traffic and joggers, is empty. A streetlight flickers, a monster moans – something is rotten in the heart of Beirut. In another scene, a pixelated version of the Lebanese prime minister, Nawaf Salam",
+     "enlace": "https://www.theguardian.com/world/2026/dec/30/lebanon-video-game-developers-quest-remake-happily-never-after-al-zaim",
+     "fecha": "2026-12-30T05:00:11+00:00",
+     "fuente": "The Guardian World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Netanyahu barricato nella casa del premier. Gaza, 387 bambini uccisi dopo l'inizio della \"tregua\" - Arabia Saudita, attaccata la raffineria di Jazan - RaiNews",
+     "resumen": "Netanyahu barricato nella casa del premier. Gaza, 387 bambini uccisi dopo l'inizio della \"tregua\" - Arabia Saudita, attaccata la raffineria di Jazan RaiNews",
+     "enlace": "https://news.google.com/rss/articles/CBMizgJBVV95cUxNZzVCTklfY2NtTktRdTZxVFAtUjFxS1RtR3hfTmxXR2ZUZVhxMzh2SnNaQXk1clVjRkloeS1KTHdVRFlEaTJjbWF4VEd0bDkwaklEbEhFUmFBRHRnYWc5WlpRYlY3Zm5YYk5HbnBkcWFxclBNQmo3VEh3eFdVUG05c043ekxmamJSMVRnZFhwSzdncEZYdzJaRUtJYm03SU9nTDRRSmtzbmhBLXRUZG9wcFZUc2xiUG1EU19ianA2U0FKZVpvYjZOZmtBQXZEcEduRXVTcGdJOW9hVW8xZXdycl9BOVVtNFBQS0dWY0NKVTBzaHNpLVIxOFY5OU5VWm11WU5VSzhKMGJqREctMlFxVGF2d01ZN0NOekRzaXRZWEE5ZTFORVpEOG9FZWRhWWkxMXMtemRfcUlaVk1XcVhERHlwWGVMN1ZFU1pVVjRB0gHTAkFVX3lxTE1jUVFhQUtWT2s3ODJ0b0k3Wkt1T1lOWjYyZ1ZzOFdpUjkxS2lfWV9venhKeWtiTllUeTJTODQ4Z0RpUUxZbXE2b3N1cjN6UzRzeGtmUDJndUYyQmdQTzFFUmdYZWFVSVV3U01VVmx1anB6dFljNlRWYXBwbVZvRjByN09saU1UenpoZ3p0OVJsczBLOHY5RXBQZGg0UVlmQk9ybko2elFWOHRmZlkwZ1JMX1BJSm43S1Jyb1ZLTlA3NGgxQUhGS3ZyZlhzOGl1NmR4OVk4amtFdG1hUm1ZaEk0RmtYdFdqWm10S2dQTmZ1MGZWN3pGdnVOUjY0ZEtKbXRSdGo3Q1k3N3pCSHlpbFgzVU1vTHk4TWZuM25ZRnVFdXVTQ21uMkIxbEVCY2dud2s5NWhoU0ZmRWJyR01ud1JlbU5vZ0xJYWcxWjlkMFVPUWVTMA?oc=5",
+     "fecha": "2026-12-30T04:25:06+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters",
+     "resumen": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say Reuters Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN BBC Trump suggests Iran may be source of ‘powerful’ Cuban weapons SMH.com.au US strike on Cuba shipyard crushed Iran-style drone blockade in Florida Strait, expert says Fox News Could Cuban drones threaten So",
+     "enlace": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+     "fecha": "2026-12-30T03:48:50+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Shin Bet officials said concerned that protests, riots could turn into full revolt - The Times of Israel",
+     "resumen": "Shin Bet officials said concerned that protests, riots could turn into full revolt The Times of Israel 100 people arrested, 74 injured in violent anti-government protests in Tel Aviv, authorities say CBS News Analysis • When a tree sparks more outrage than Gaza Haaretz Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear The New York Times Israeli protest against new government tu",
+     "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdU92ZFVPSE11UGxDd194c3FENGQ2dGJyMmxoT3VmaTVzUTUzU2I1TnNUTWxlb0RuNlc5SmNoZ3NFOHc3Z3dPemdSWWJDU3ppZkI3VUxGM3J3WEVnQUdTUG5nTFNvUUFjTUJHM0lOaG0zZ1ZvSktLTHRsdDJFYWZpdjFoUGNZYUpXV1gxRDNNT0JlN242MmV2SVYyS0c1TUVhZTJnS0VGamJLa1Z2NE85dGtn0gG3AUFVX3lxTFBjQ2MzMm9SRWpCZVJfSUFOMVZJbHBBUjRnVzVvQ0hQb0xnLXpWQTZEd051d3ZLQnNRMnFCeEpLbmQ5UlU5V0lnQkw0QXJYTzFFdWV6T1pha3JrTk50NUpKaGtldW5VR056QUt6MXU0NXprWjRpeGhsczh4OWNNcGV3aHRfakVVaGhoSnlsUkxuNGM1ajdjdDRVX1RwRjZUVFFVZmtuTEh0VGZJM3d4bVEyVE1xMTVtVQ?oc=5",
+     "fecha": "2026-12-30T00:27:25+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Palestinian-American father held in Israel’s Ofer prison without charge",
+     "resumen": "Israeli forces arrested Palestinian-American Hatem Mohtaseb after he visited family in Jerusalem.",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/29/palestinian-american-father-held-in-israels-ofer-prison-without-charge?traffic_source=rss",
+     "fecha": "2026-12-29T23:12:08+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Gaza death toll passes 75,000, Health Ministry says - The Washington Post",
+     "resumen": "Gaza death toll passes 75,000, Health Ministry says The Washington Post Palestinian death toll from the Israel-Hamas war has reached 75,000 NPR Number of Palestinians killed in Gaza passes 75,000 as girl, 10, is latest victim The Guardian Death toll in Israel’s genocidal war on Gaza rises to 75,000 Al Jazeera Gaza's Death Toll Passes 75,000 Since October 7, 2023, Health Ministry Says Haaretz",
+     "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
+     "fecha": "2026-12-29T23:00:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Israel estuvo a punto de iniciar una guerra civil - Enlace Judío",
+     "resumen": "Israel estuvo a punto de iniciar una guerra civil Enlace Judío",
+     "enlace": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMW43eVFzRUkyZHEwc3JraVZKSW9JZ3owR1dwVWI3SnZMbWlWQ25IbkdFYWlPZkZ5YlJSMWhMMEFsZENqMGowVUp0M25mbzNXcVdaMlBnYkU5VjBUVjROZXR2S3R1eGVFZ05SZk1HQi1fX1hZdnVyd3JvWUlJOTRUcTQ4RDFQZU45SzhSYTdjY1F3WWM?oc=5",
+     "fecha": "2026-12-29T22:13:53+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Hezbollah supporters block Beirut roads over push to disarm group",
+     "resumen": "Hezbollah supporters blocked Beirut roads with burning tyres as soldiers carrying riot shields deployed nearby.",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss",
+     "fecha": "2026-12-29T21:39:58+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Israel alertou Trump para alegado envio de drones iranianos a Cuba com possível alvo em Mar-a-Lago - LUSA",
+     "resumen": "Israel alertou Trump para alegado envio de drones iranianos a Cuba com possível alvo em Mar-a-Lago LUSA Trump recebeu alerta de Israel sobre possível ataque de drones iranianos a Mar-a-Lago a partir de Cuba, diz agência G1 À CNN, embaixador dos EUA na ONU diz que armas de Cuba \"espelham\" as do Irã CNN Brasil EXCLUSIVO-Trump recebeu informações da inteligência israelense que apontavam ameaça de dro",
+     "enlace": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPV01yT2d5U2lUWmhvTXFyaHUyeHlIQTFoRUtscHdveUxfR1Q1OEF6LXE1TjNkbmtGbm5EUnpwaFVqeWdkS1dmTU5vNnVJUVdTNW5jbUxXYlpMTEtfdGF0UEtIT3FMWUhhdUFxcHN3S3RPZ2h5eU1zQlIyUURoVUhSc19JRUFRNnBYdVNUdUtEMW9YZ3RDN2FuUnJnQlNpUzdWVy1FZjNuRUs4ajlUamI4NmpodVNTcWszWjQ0emVWeVlPbzdhaUYtRWRTS3VOLXFwZC1NeHdBaTU3dnBFYkEw?oc=5",
+     "fecha": "2026-12-29T21:29:00+00:00",
+     "fuente": "Google News Portugal (Internacional)",
+     "idioma": "pt",
+     "tipo": "mercado",
+     "mercado": "pt"
+    }
+   ]
+  },
+  {
+   "id": "corea",
+   "nombre": "Península de Corea",
+   "puntuacion": {
+    "traccion": 2,
+    "audiencia": 2,
+    "alcance": 0.178,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.028,
+     "us": 0.02,
+     "uk": 0.02,
+     "fr": 0.025,
+     "it": 0.0,
+     "pt": 0.026,
+     "de": 0.021
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 4,
+    "total": 18,
+    "carril": "vertical reactivo",
+    "menciones": 11,
+    "fuentes": 10,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.46,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
+     "resumen": "The record haul includes October’s Binance heist, as South Korea's spy agency warns of AI-driven attacks next year.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
+     "fecha": "2026-12-30T04:59:25+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Corea del Norte acusa a Estados Unidos de violar la soberanía de Cuba",
+     "resumen": "\"Condenamos en los términos más enérgicos el ataque militar de Estados Unidos contra Cuba”, expresó Kim Jong-un.",
+     "enlace": "https://www.dw.com/es/corea-del-norte-acusa-a-estados-unidos-de-violar-la-soberanía-de-cuba/a-80318107?maca=spa-rss-sp-all-1122-xml-mrss",
+     "fecha": "2026-12-30T03:42:00+00:00",
+     "fuente": "DW Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Kim Jong Un verurteilt US-Angriff auf Kuba und spricht über »gute Gefühle« für Donald Trump - Spiegel",
+     "resumen": "Kim Jong Un verurteilt US-Angriff auf Kuba und spricht über »gute Gefühle« für Donald Trump Spiegel Kim Jong-un: Nordkorea verurteilt Kubaangriff und kündigt nukleare Aufrüstung an DIE ZEIT 06:06 Diktator mit \"ausgezeichneter Beziehung\" zu Trump verurteilt US-Angriff auf Kuba n-tv.de Kim Jong Un: Nordkorea verurteilt Kuba-Angriff und nennt Südkorea „Feindstaat“ RP Online Kim Jong-un: Nordkorea wil",
+     "enlace": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNUDhTNDFWUjJMekI0dl95RERsSlVOYjNIci1zaFFDWmlPYXhNbUVQdWlPX0NWekZPQXExRWQzVVljR2FUelZHU0JrY2RWSGRYSEZRQWRJM1MySktzbHE1ZzVsMWpobHFzYVFrbjVLUWhLelF4d1pkWEVVcXprYzM1M2ZwQk1MWmctbFdPWlpodmFGdTRMRkdlODExUWNXcGNpLUQwVlV4bW1Tc0xVNk83MW1sWFZRUzlmamlGVG12LVk1dmFVSTJKZDRaZDlSQmI3OU13T09vMjRmZXZyUUxCby12bnVzcjJKQkR6bElTZkQ3dnds?oc=5",
+     "fecha": "2026-12-30T00:39:00+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "North Korean leader condemns US over Cuba, says nuclear weapons expansion protects his country - AP News",
+     "resumen": "North Korean leader condemns US over Cuba, says nuclear weapons expansion protects his country AP News North Korea’s Kim Jong Un avows ‘good feelings’ for Donald Trump Financial Times Kim Jong-un Vows to Deploy More Long-Range Missiles in Wake of Cuba Strike The New York Times North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump Reuters Kim Jong Un condemns US attack",
+     "enlace": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdzdZOEZRZktMNWpKaVpsWFVHSDRuSG9hejhDa1N6QkhjT1ZGM2oxei1hMTBJRU9Id3V6TldoSEZFU0ZUbU10MHVSeGVmVW9xcVZVYnRvdkp0TWZWbXBkUG9nLXkyR2pUMk81RlBCaVd3b0hfMGxjb2lVQm9EUk9Idk9GZFNwSEQyMTFSMG9lbHRZVDVZZkE?oc=5",
+     "fecha": "2026-12-29T23:50:58+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
+     "resumen": "South Korea's parliament voted to extend its naval unit's mandate to waters south of Oman to aid ship transits.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
+     "fecha": "2026-12-29T23:42:03+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Líder de Corea del Norte condena ataque de EU a Cuba, pero dice tener \"sentimientos positivos\" hacia Trump - La Jornada",
+     "resumen": "Líder de Corea del Norte condena ataque de EU a Cuba, pero dice tener \"sentimientos positivos\" hacia Trump La Jornada Líder norcoreano promete ampliar arsenal nuclear y condena a EEUU por ataque contra Cuba Yahoo Kim Jong-un acusa a EUA de cruzar una línea roja por atacar Cuba INFO7 Kim Jong Un se muestra abierto a Trump pese a los ataques contra Cuba Around Prague (2ª AMPLIACIÓN) Kim Jong-un dice",
+     "enlace": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPREhXdHZzNDl5S1ZRa0pnZXd4REgyUDZFYmFoclVUeXpmNjV3MFg0U1hYQ0o2eEhiRExiRm0zSi1wbnZFcDhVVE9sbkctZWJ0QlY3ZFc1TlRqUEtHdWlfNkMtM0c4MjVIWjd0NFZmYUZvekxRR1czZ2I4Q1FxNzZKMU5HaHlxamVEeFhqYWJfcU13SWxvdnBkXzJyV3hEd1UxU2xIYlFkV1gyM0h5SzZmN2lzN19kZkdrR0piRkhXY3pkN0E4YVhBenhsQzEyNnE4Zk9ucTRJOTlWbk1YcXFtd0ljbTIyUkRaWmJJ?oc=5",
+     "fecha": "2026-12-29T22:36:00+00:00",
+     "fuente": "Google News México / LatAm (Internacional)",
+     "idioma": "es",
+     "tipo": "mercado",
+     "mercado": "mx"
+    },
+    {
+     "titulo": "South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire - Reuters",
+     "resumen": "South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire Reuters",
+     "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWWxBVkNDWXl3STU2UFpXUklxdUNhai1mc3loSlRGeXpNWlVxaGNlV1lDR05IR1Y2MHNJbWhpMS05Zmp5cERiNThXOTRpUTYyd296MjZqUE9nUGlOOEpHWGFzdDFzNHcwMnhPcDJqWXhTYkVzN2xmRDAwRHk0elJjWVZ3TF9HU1VJQWJ5WUx2UW00U0F1eVVaWEFJT2F1YVdNeTFtcTVWZWROZlg0ZWJnelU5Q21wQU16WmdBbHowOA?oc=5",
+     "fecha": "2026-12-29T21:48:15+00:00",
+     "fuente": "Google News EN (Reuters/AP)",
+     "idioma": "en",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Cómo Corea del Norte ha convertido el robo de criptomonedas en una estrategia de guerra - WIRED",
+     "resumen": "Cómo Corea del Norte ha convertido el robo de criptomonedas en una estrategia de guerra WIRED",
+     "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUGdoLTUxMkVmeUVlbTUyay1ncVl3WHRDS3ZxSFBXeWVEMF9xWHJmYVBkeEdWdllDaGNrYTZfM0tRZ0VVRk9ma3VSZ3VqZUlRd01vdGdlSDVEVGk4aVZHQnB1SzBlLXEyMDBBZ2tFY0pXYm5zendPTksyZy1odW1hTXhoNFpFLWlod2MzUGxVeGlCOWRkYW41NllTdU1veU96RjR2Q3Q3R0xmaXA2OU5McU9WWkl3OFBrQ0E?oc=5",
+     "fecha": "2026-12-29T15:00:00+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Quatre personnes décédées dans un avion devant emmener Jay-Jay Okocha - SO FOOT.com",
+     "resumen": "Quatre personnes décédées dans un avion devant emmener Jay-Jay Okocha SO FOOT.com Nigeria : quatre morts dans l’accident d’un Embraer ERJ-145 de XE Jet Le Journal de l’Aviation Crash d'un ERJ-145, un ancien avion de HOP!, au Nigeria : quatre membres d'équipage tués, le copilote seul survivant Air Journal Crash au Nigeria près d’Owerri : quatre membres d’équipage tués Around Prague Un accident d'av",
+     "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaUVfTE92elNKYnNsQXIzbG0zTGNjeTRScm14eVpldDk4WkNJRGZnX2lmVVJNb2xIakFjTThyUi1QVjVXQ3pERWg3OVNMNEFqeEFiSUNXSHk2eDFLRlFvZjdNU3hYa0ktUVh6Sm1DU09DNnpVSnExVS04MDgwWFZ1a1RXanhmdHZfOTB2dkpRWl9tUm9rSDJyeGhuQkJweFJLZDl2a1BTUHVHeDJfWm4xU1p0NC04Vlk3SWljV1EzRHZDSm1QU2JkUzhB?oc=5",
+     "fecha": "2026-12-29T11:59:36+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Após décadas de abuso, Coreia do Sul suspende adoções para o estrangeiro - SIC Notícias",
+     "resumen": "Após décadas de abuso, Coreia do Sul suspende adoções para o estrangeiro SIC Notícias Ver mais cabeçalhos e perspetivas no Google Notícias",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZktQZGdfZTVNZUgzQ05VYnAxMUdLTkduR0ZRT2xvZUNQcE10cDdVTXNWc1Mta0tfZ0RNUHFjZmxMcjI4aFVidWFhMndJcjdmelZxVHM4OUEyaGI5NFJRcE12TS0xQmJ2dFMyUUFSSElkUkFCbThPYS1OcWxRMDdXaWRWLV8zX3I1SDJSaVJDMEk0UEJNZHFZTTBxTkE0cThXWFRlYmZUdm9aUm1PVktxSGRjaHVNS3BxdloxMDctOVNVOHRncjRlSm5jV1JfZ09ybk1z?oc=5",
+     "fecha": "2026-12-29T09:42:00+00:00",
+     "fuente": "Google News Portugal (Internacional)",
+     "idioma": "pt",
+     "tipo": "mercado",
+     "mercado": "pt"
+    },
+    {
+     "titulo": "Three tankers hit sea mines in Strait of Hormuz; IRGC Navy challenges US claims of control - PressTV",
+     "resumen": "Three tankers hit sea mines in Strait of Hormuz; IRGC Navy challenges US claims of control PressTV Iran says 2 ‘oil smuggling’ tankers ablaze, slams Seoul over Hormuz mission Al Jazeera Oil prices dip despite Gulf tanker attacks CNBC Oil falls more than 1% as US stockpiles rise Reuters Oil Steadies With Mideast Ship Attacks and Stockpiles in Focus Bloomberg.com",
+     "enlace": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOV0QyaGNlR0QydUNQYUx2MEdjcGRJYXhZcHlUWVNLeXJpZG9UUm1xd3A4UG5QTlJCM2hQcDMzQl9mVjM0emhYZjFNeTlWTFRLdFBCQVExNVpIVS1ZZnlOM3pqRVlpdmJRRzE1aWdqTk5jMXRTQzl5aVJBbE11VDJlNXV5Q19iOFZoMkVZellnZGk0UUpsMUU4QmJBMDF4VUNBSE9ObzlaZjd0VUMtM3J3cVF3bUlEVVFxYjNrMEpOUThSWEN4NXRB?oc=5",
+     "fecha": "2026-12-29T05:57:56+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    }
+   ]
+  },
+  {
+   "id": "india-pakistan",
+   "nombre": "India – Pakistán – Cachemira",
+   "puntuacion": {
+    "traccion": 2,
+    "audiencia": 1,
+    "alcance": 0.069,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.02,
+     "uk": 0.02,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 3,
+    "total": 16,
+    "carril": "vertical reactivo",
+    "menciones": 3,
+    "fuentes": 3,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.77,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Driver rescued alive after four days buried under snow in Kashmir",
+     "resumen": "A driver in Indian-administered Drass has been rescued alive after spending four days trapped beneath avalanche debris.",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/29/driver-rescued-alive-after-four-days-buried-under-snow-in-kashmir?traffic_source=rss",
+     "fecha": "2026-12-29T21:17:55+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily - Al Jazeera",
+     "resumen": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily Al Jazeera Sheikh Hasina’s foiled homecoming tests India's gamble on Bangladesh BBC Ousted Bangladeshi PM Sheikh Hasina says she has been denied entry after two years in exile BBC Ousted prime minister Sheikh Hasina denied entry into Bangladesh The Guardian What did Sheikh Hasina achieve by a failed attempt to return to Banglades",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTGE3S2FpMXMxd0JyUm5JYTE5Si13Z3lUSl9ZNV8zQUJ0Unc2TUZ2SDJaVXNuVVZkcC1mdnRlWnAwdWhoX3BoVnd0dTN3RWJ2X2NabVlGZUtYRHVXSGJ3cEZ5VzE3U19IejQwWVZ4dTZCcW84QjJaVmtzeXlOYzJ3b3lqb1c4TGZrUDFPZVE4YUpIc0ZucDA0d1kxdzQ4NWxrU0RJcmRIaEdkT0ROVFHSAbMBQVVfeXFMT0lBSkF5ZHBJdVFaa2x2bW03eUdnUWlBY3dCNU90WWxQUnlCYVF2MEZvYzU3WFNoSThVaU92SVZRclNac3Y3RlJPeGJtYUxFWGQ4THZxWHJTclpkbldGeWNkNWZLeXY2ZF96ZjEyYmZaVjF5X1hORGFwMlIzR0lLcnZaZnFMV1otSHlHYnJPWDdQMTdIb01PeTZ2djIzUV9XLWpZTjVXOEtIb2ppMjV0Yk9NeDQ?oc=5",
+     "fecha": "2026-12-29T18:54:43+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Sheikh Hasina's failed return threatens India's Bangladesh reset - Reuters",
+     "resumen": "Sheikh Hasina's failed return threatens India's Bangladesh reset Reuters Sheikh Hasina’s foiled homecoming tests India's gamble on Bangladesh BBC What did Sheikh Hasina achieve by a failed attempt to return to Bangladesh? Al Jazeera Bangladesh: Ex-PM Sheikh Hasina's failed return poses a dilemma for India DW.com Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says Th",
+     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTWFiNHpKRW9VZ3JXSHBVY05JQ0dYRlJLaDhINXpQWmNQRGF1eHIya0JSS0xBWnlqcDFFZFVBUlFMVEllSFd1d0dwdmVyM1p3WmdsMGJDSFp5aGg4clZnWjNqMWJ2WEZOM0ZUT2JIUW9ycXBIZ0RBQkdac3RRbWRIYkxkQlFDUjdxZW4wODExZS1YRVdHcHV2VmJpZktSRS12cEJsY0prcEQxSG5jbTFF?oc=5",
+     "fecha": "2026-12-29T13:39:50+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    }
+   ]
+  },
+  {
+   "id": "sudan",
+   "nombre": "Sudán",
+   "puntuacion": {
+    "traccion": 2,
+    "audiencia": 2,
+    "alcance": 0.094,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.02,
+     "fr": 0.025,
+     "it": 0.029,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 4,
+    "seguridad_anuncios": 2,
+    "total": 15,
+    "carril": "vertical reactivo",
+    "menciones": 8,
+    "fuentes": 7,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.31,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Sudan: Statement: INGOs Alarmed by Regional Escalation & Displacement in Gedaref State",
+     "resumen": "Country: Sudan Source: Sudan INGO Forum Please refer to the attached file. 28 December 2026 – The Sudan INGO Forum is deeply alarmed by the escalation in hostilities in Gedaref State and along Sudan’s border with Ethiopia. Since mid-December, intermittent drone strikes have hit multiple locations in Gedaref State, including in Basunda locality, Taya village, and Gedaref town, resulting in several ",
+     "enlace": "https://reliefweb.int/report/sudan/statement-ingos-alarmed-regional-escalation-displacement-gedaref-state",
+     "fecha": "2026-12-30T01:41:29+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "South Sudan - Key Message Update: Famine projected in three areas of Jonglei; risk of Famine persists in neighboring areas, November 2026 - May 2027",
+     "resumen": "Country: South Sudan Source: Famine Early Warning System Network Please refer to the attached file. Key Messages The IPC Famine Review Committee (FRC) has found it plausible that Famine (IPC Phase 5) with reasonable evidence will emerge in Nyirol, Akobo West, and Uror (Jonglei) by March 2027 .1 Recent assessments during the peak of the 2026 lean season documented severe hunger and acute malnutriti",
+     "enlace": "https://reliefweb.int/report/south-sudan/south-sudan-key-message-update-famine-projected-three-areas-jonglei-risk-famine-persists-neighboring-areas-november-2026-may-2027",
+     "fecha": "2026-12-30T00:32:59+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "After the Quad: What’s Next for Peace Efforts in Sudan?",
+     "resumen": "The United Arab Emirates has exited the Quad, a group of countries that the U.S. convened to find a way to end Sudan’s civil war. In this Q&A, Crisis Group experts Alan Boswell and Yasmine Farouk analyse the decision and its implications for peacemaking initiatives.",
+     "enlace": "https://www.crisisgroup.org/qna/africa/sudan-united-arab-emirates/after-quad-whats-next-peace-efforts-sudan",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Los ataques aéreos y con drones ya suponen cuatro de cada diez episodios de violencia política en el mundo",
+     "resumen": "De Ucrania al Golfo y de Sudán a Colombia, el Índice de Conflictos de Acled retrata un año con un 16% más de violencia, en el que los ataques se dirigen cada vez más contra la red eléctrica, los aeropuertos y las refinerías",
+     "enlace": "https://elpais.com/internacional/2026-12-30/los-ataques-aereos-y-con-drones-ya-suponen-cuatro-de-cada-diez-episodios-de-violencia-politica-en-el-mundo.html",
+     "fecha": "2026-12-30T04:30:01+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Soudan: la Ligue arabe condamne à l'unanimité l'«agression» éthiopienne - RFI",
+     "resumen": "Soudan: la Ligue arabe condamne à l'unanimité l'«agression» éthiopienne RFI Le chef de l'ONU demande la \"cessation immédiate\" des \"attaques transfrontalières\" au Soudan Franceinfo Après l’offensive lancée au Soudan par des paramilitaires en Ethiopie, le risque de l’escalade régionale Le Monde.fr Guerre au Soudan : derrière le soutien éthiopien aux FSR, l'engrenage régional France 24 Pourquoi la gu",
+     "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOS3F2Q1pIUS1jQUw4aUw1WTdOcVdHTUZFZWtvRkVJT0FHSF95US1tUUxnYTV0cWc1dnVFNFUxU3ZBTTFuMlhiOUlrRE5DbEV6cHZocFlvcG1SUS1kaF9XX2JtWTJtTzlXa1BQMHNVM3lnczFqS2pIQ3U3T01LSjNNU2hseFNpT3hDLUhIZlBjZmJvTmN5bmloZlAzb3pTbTVLMmxRQUY1QmUzMGhlRmE3dXBXQTRmMFFjQkpLX0F1MA?oc=5",
+     "fecha": "2026-12-29T23:31:00+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+     "resumen": "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border.",
+     "enlace": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+     "fecha": "2026-12-29T11:22:35+00:00",
+     "fuente": "BBC World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict - BBC",
+     "resumen": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict BBC Thousands flee Sudan border fighting as Ethiopia tensions rise Al Jazeera African Union and IGAD urge halt to Sudan-Ethiopia border hostilities Sudan Tribune Ethiopian soldiers attacking Sudan’s Gedaref alongside RSF, witnesses say Middle East Eye Sudan’s Burhan vows to defeat RSF in Kordofan, Darfur and eastern",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1HV0ktak5lX3VkYnRMeTRJNlpzQl9fWkp4WWNkQzVKMVU3RkhqTW1scTcxUVEwSEpFU01aX0lsWDdEVDV2VHRLNnN6RFVQUzM1bm14cmNXbFlUYTA?oc=5",
+     "fecha": "2026-12-29T11:22:35+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Due guerre si stanno intrecciando, in Sudan ed Etiopia - Il Post",
+     "resumen": "Due guerre si stanno intrecciando, in Sudan ed Etiopia Il Post Il bavaglio all’Onu sul Sudan. Emirati ed Etiopia allargano la guerra ma contano sul veto di Russia e Cina Il Foglio Il Sudan dichiara l'Etiopia Stato aggressore: rischio escalation Euronews.com L'altra guerra che rischia di esplodere: scontri al confine tra Etiopia e Sudan Quotidiano Nazionale Sudan, riunione del Consiglio di sicurezz",
+     "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA1MTN4MXRHdzM5RkRhcXFBTS16TDVaRnFmbFJaSzdLa1VIQ284VjUzNjYyVkxkanVYNVpRRGZrZnlyeEJoSVl6dGgwbTFDSElQdHl4N3Z0dlo0Y244YjRwMDc5OHJFOV9pcUdNb2JudDJjYl9FdVE?oc=5",
+     "fecha": "2026-12-29T09:01:06+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    }
+   ]
+  },
+  {
+   "id": "artico",
+   "nombre": "Ártico – Groenlandia",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.0,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 5,
+    "total": 18,
+    "carril": "vigilar",
+    "menciones": 1,
+    "fuentes": 1,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.49,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Heavy snow and ice across Scotland forecast to cause travel disruption",
+     "resumen": "High pressure building in Canada and Greenland expected to push polar air mass south across the UK by Thursday Heavy snow and ice are expected to trigger travel disruption across much of Scotland on Wednesday as chillier and windier conditions return to the UK for the final days of 2026. A weather warning for “frequent heavy snow showers and ice” that could cause disruption across much of the Scot",
+     "enlace": "https://www.theguardian.com/uk-news/2026/dec/29/heavy-snow-ice-scotland-forecast-travel-disruption-uk-weather",
+     "fecha": "2026-12-29T20:07:37+00:00",
+     "fuente": "The Guardian World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "mar-rojo",
+   "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.055,
+    "cuotas_mercado": {
+     "es": 0.022,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.02,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 4,
+    "total": 17,
+    "carril": "vigilar",
+    "menciones": 8,
+    "fuentes": 5,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.25,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Yemen: El CICR lleva insumos médicos urgentes a Taiz, y pide que el acceso humanitario no se interrumpa",
+     "resumen": "Country: Yemen Source: International Committee of the Red Cross Taiz, Yemen (CICR) – El Comité Internacional de la Cruz Roja (CICR) entregó hoy en la ciudad de Taiz insumos médicos esenciales, como material quirúrgico, para ayudar a tres hospitales y otros nueve centros de asistencia de salud a hacer frente a la grave escasez de estos recursos. Este es el segundo cargamento médico que llega a la c",
+     "enlace": "https://reliefweb.int/report/yemen/yemen-el-cicr-lleva-insumos-medicos-urgentes-taiz-y-pide-que-el-acceso-humanitario-no-se-interrumpa",
+     "fecha": "2026-12-30T02:49:57+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Yemen: Yémen : le CICR achemine du matériel médical d’urgence à Taïz et appelle à assurer durablement l’accès humanitaire",
+     "resumen": "Country: Yemen Source: International Committee of the Red Cross Taïz, Yémen (CICR) – Le Comité international de la Croix-Rouge (CICR) a acheminé aujourd’hui à Taïz des secours médicaux essentiels comprenant du matériel chirurgical, destinés à aider trois hôpitaux et neuf autres structures de santé à faire face à de graves pénuries. C’est la deuxième livraison de matériel médical que le CICR fait p",
+     "enlace": "https://reliefweb.int/report/yemen/yemen-le-cicr-achemine-du-materiel-medical-durgence-taiz-et-appelle-assurer-durablement-lacces-humanitaire",
+     "fecha": "2026-12-30T02:48:28+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Yemen: ICRC delivers urgent medical supplies to Taiz, calls for sustained humanitarian access [EN/AR/DE/RU/ZH]",
+     "resumen": "Country: Yemen Source: International Committee of the Red Cross Please refer to the attached files. Taiz, Yemen (ICRC) – The International Committee of the Red Cross (ICRC) today delivered essential medical supplies, including surgical materials, to Taiz city to help three hospitals and nine other health-care facilities address acute shortages. This is the second ICRC medical shipment to reach Tai",
+     "enlace": "https://reliefweb.int/report/yemen/yemen-icrc-delivers-urgent-medical-supplies-taiz-calls-sustained-humanitarian-access-enarderuzh",
+     "fecha": "2026-12-30T02:43:45+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Yemen at War: The Houthis Tighten Their Siege on Taiz",
+     "resumen": "The primary front in Yemen’s conflict is now Taiz, a south-central city with a history of resisting Houthi expansion. The Houthis are using tactics that primarily hurt civilians. They should loosen their chokehold, while all sides should allow for opening humanitarian corridors to alleviate suffering.",
+     "enlace": "https://www.crisisgroup.org/cmt/middle-east-north-africa/yemen-saudi-arabia/yemen-war-houthis-tighten-their-siege-taiz",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "EE UU avisa en la ONU de que impedirá los “hutíes del Caribe” en Cuba - MUNDIARIO",
+     "resumen": "EE UU avisa en la ONU de que impedirá los “hutíes del Caribe” en Cuba MUNDIARIO",
+     "enlace": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOTVBMSWh0U2g5WjNtcHFoenJSWFV0N0toVjNLVWRrY0p2ckV6YmdwaUd1a3BkNWVOdDUtajRaZlhnYnNHR1JoaWpmbTRCZ3lKRWVmSnNHR21yaGpxUFZnSG5TR1dpT3VhZlFwT3BBSXYzenFxbHE0dDNGdlotSXBaMm1kNWZxSWlNRlBoX1Y3RHhJelVNX1cyVzc0VHMweDVpdVNONjFpQjZrdTFucWhaLVpMRGhhNlBKS3pKSXlZZUlnVll2UWpzamwxMnRLN0o0SVllWnBhSUMwRUXSAeABQVVfeXFMT24wWnc2Q3ZldS13dTNFNXlBaUVBS2ZBNEhwRXVTRzNJYTc0THZKa0J0LXI1ckpRUFhSNGRoZVhCeklhY0swLUtFUVJTbU1JWWdHbXppWFNBTDRjeGdaWUZEeTZPVFBVTUhJdF8wVW9BVXRnUVFNcWlsS29NanhDVldnS0JmY08wUkR6WktXWVVnRnE3NzhQeXRvdE02dGthUzhhaUlyZVFheFJnNXJES1B0aU9WaFNmcWNNMXktNlNfajJ1Y0QxcmY2QTF3TndRektSMTlSMHhWUkYzWXJocnE?oc=5",
+     "fecha": "2026-12-30T03:27:52+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
+     "resumen": "Saudi-led coalition says it has targeted Houthi ballistic missile and drone workshops inside Yemen.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
+     "fecha": "2026-12-30T02:30:36+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "CICR entrega suministros médicos a hospitales y centros sanitarios de la ciudad yemení de Taiz - ABC",
+     "resumen": "CICR entrega suministros médicos a hospitales y centros sanitarios de la ciudad yemení de Taiz ABC El CICR consigue llevar suministros médicos urgentes a la asediada ciudad de Taiz por segunda vez desde noviembre Europa Press La OMS apoya a los equipos médicos de emergencia de Yemen ante la reanudación de los combates The European Times El CICR ante el aumento de hostilidades en Yemen: «Miles qued",
+     "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNalU5cGR4LU5QdThfdnd2aWxMWU1MS0c5YlhISF9DU05KdkUwZklaZm9TNHhSdHNOc1ZpMTgzZmlZN0N5VTJtS1RJYXpSbDUtd1RvVmswNVJBTjFYVzJCN3F0bjBKZWJZSlhfMng0V3k0bnB2MTBwdXpvdW1yMkhNMS1kNjZjU096UkpuSUVkVXpROWdzMTkzMzVVV1FEbUlNVVF6bnNDU2tMMERrMjlSWXcxZGFsN1pNNUHSAb8BQVVfeXFMT0VZVFRpOHBaYlZ5NTRzcG1kWV9wUGlsTXpMSFZuTWUtMDJNSWF4QkVUbkZMc05rUmZHVVJvODFRM2ZPSXExbGJKLWtsa3c1TXF2dTk4amtzWFFoS04xVV9FdFZxSEdnTXRfa2VucnhHUy1pbzNvS2txYTNJRUowRERsWVZpVDdQNHlUSjZsQVJ4d2EzQWxuQXlzWUpOVHk0R1JoWUk2cHhWMkRXMzUxekI5UTJWWUhNSnFjMGl0YWM?oc=5",
+     "fecha": "2026-12-29T19:48:32+00:00",
+     "fuente": "Google News España (Internacional)",
+     "idioma": "es",
+     "tipo": "mercado",
+     "mercado": "es"
+    },
+    {
+     "titulo": "Yemen, en el kilómetro cero de guerra: el choque de la coalición saudí y los hutíes agrava la crisis humanitaria - Elplural.com",
+     "resumen": "Yemen, en el kilómetro cero de guerra: el choque de la coalición saudí y los hutíes agrava la crisis humanitaria Elplural.com",
+     "enlace": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPMTM3WXNtLU1rQ2s5VTFlQ1NQNHU0QjhvRUFIOWVMME8tSVUyQk0wekpZVnY2Wk9QN3ViTDFEMUN4enJKT1hOcE5idm1OWTVXTWVZWER6T1RZZ0pnZ0FzdjFtVlE0X0Q3UElhY2h6QlRWakpqNktmYml0Uk9HZG1vM0htekVrVnlMSGR2NlJ6MmdWNGFrQnlZRUtleTc0cWUwMHBycWs3cVYxcUt6NHBoS29TVERSZ0R4V2lEYUZZNnFac1laWE9pVGlQWHNUemQ1MnRQaVhWdmnSAd4BQVVfeXFMUG1CbjdhTlRTNmtFbWgzSlNsR0lET0x1M0l6dHhwQl9TdW14X2ZPNE1fSHZxRmxHWEtaUkVpSG5ud2xLN1ZhSUplNFVJWE9EeXdocXNYRV9MejBYSDE1MFdJOVV0cjVRM29VcFdMM2MyQXhoTVdORkozRkJDNDhRLUkwUzMycWk3LTNqZnFEazRCMG1iNUwwM0JGOWdocXY1OC1xbUhKd2cweXR5aGVFOGdIRVktbXI4TTljTmU1VVhsNUR3R09XY3RrN2w0azRhUE83M3pzTDVua25CeGpn?oc=5",
+     "fecha": "2026-12-29T19:29:40+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "guerra-comercial",
+   "nombre": "Guerra comercial – aranceles – tierras raras",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.019,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.026,
+     "de": 0.0
+    },
+    "mapa": 3,
+    "durabilidad": 4,
+    "seguridad_anuncios": 5,
+    "total": 15,
+    "carril": "vigilar",
+    "menciones": 2,
+    "fuentes": 2,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.25,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "La guerra de los chips ha entrado en una nueva y peligrosa fase - Infobae",
+     "resumen": "La guerra de los chips ha entrado en una nueva y peligrosa fase Infobae",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSGdRVGVvQnY5OXFuTllSLV9KSjBacmozMW5mV19LcGV2QjBGT2o1dUNTYUdHX3VHbTIwWGd5Z3NPR2hpQ255dUtiYl9iTndhU3hmVTk2ZEF1WUozTkQ1QmhsaVVkLWs2SVhwVXFJMUw3a0ZoaXVXUTRONFE3MFpZZXQwZWVNQ2RpZVNjWnJ0REJRSjZXR3Nac3JEVTJLblpiOEU3VnhDWU14QmNnbEHSAcgBQVVfeXFMTnoxazctR1NCcHI1WFJfekZURlB5YTRDcllhLVpvaTZsMW5YcXcxNUIzQ1cyQmZIRnhXaFpwSlowUlgzYzNab3dKLTV0MWJUZmNuNHhLaHlITlktSEM5R1ZkcjNPMUNMdno4S0gtV0JlbmdYV3ZDTS1aTjFWdXloa09pRm1tTnFvTlZ2T3FYankwNXFqOGVnQkdsb2hodF9Bdlh4SVVkUmlVdzBkbFNMMHl6UlpvMkpaWXVlRW81VkFRLW5LYm1DdVY?oc=5",
+     "fecha": "2026-12-30T04:59:00+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Inteligência Artificial: à espera da catástrofe-surpresa - Diário de Notícias",
+     "resumen": "Inteligência Artificial: à espera da catástrofe-surpresa Diário de Notícias Como evitar um apocalipse da inteligência artificial Nexo Jornal Brasil está entre os 5 países mais vulneráveis a um ‘Apocalipse de IA’, aponta simulação Estadão A catástrofe dos próximos seis meses Jornal SOL KI-Chips, Strom und Datenschutz: Warum der KI-Boom an seine Grenzen stößt – Der globale KI-Wettlauf wird zum Stres",
+     "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQZmxqd181djFxOEgtMnR6ZUIyREJEdThaLXAxcE9OQTVaYVJ6b1FsMXZ1NHlGYlk4eTNzMVhsNUNmaDE0R1k1TFF5TzZ0WG5jaGhSWmNlemxfcXhyS2ItZW1QRjZ3XzBJTWZ3VkU2Z2NJTkdpWkFQMC16cGR4RlF5UkFaUV9VUQ?oc=5",
+     "fecha": "2026-12-29T09:32:29+00:00",
+     "fuente": "Google News Portugal (Internacional)",
+     "idioma": "pt",
+     "tipo": "mercado",
+     "mercado": "pt"
+    }
+   ]
+  },
+  {
+   "id": "sahel",
+   "nombre": "Sahel (Malí, Burkina Faso, Níger)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.06,
+    "cuotas_mercado": {
+     "es": 0.022,
+     "mx": 0.0,
+     "us": 0.02,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 4,
+    "seguridad_anuncios": 2,
+    "total": 14,
+    "carril": "vigilar",
+    "menciones": 5,
+    "fuentes": 5,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.03,
+    "alertas_graficas": 10
+   },
+   "titulares": [
+    {
+     "titulo": "Niger : Mécanisme de Réponse Rapide (RRM) - Aperçu novembre 2026",
+     "resumen": "Country: Niger Sources: Action contre la Faim France, Agency for Technical Cooperation and Development, Danish Refugee Council, Government of Niger, International Rescue Committee, UN Children's Fund, UN Office for the Coordination of Humanitarian Affairs, World Food Programme Please refer to the attached Infographic. MULTISECTORIEL Le Mécanisme de Réponse Rapide (RRM) est constitué d’un réseau d’",
+     "enlace": "https://reliefweb.int/report/niger/niger-mecanisme-de-reponse-rapide-rrm-apercu-novembre-2026",
+     "fecha": "2026-12-29T23:14:51+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Europa busca retomar la cooperación con las juntas militares del Sahel ante el avance de Rusia y China en África",
+     "resumen": "Las autoridades de Malí, Níger y Burkina Faso dejan la puerta abierta a una colaboración pero exigen respeto a su soberanía, mientras Francia se opone a ese acercamiento",
+     "enlace": "https://elpais.com/internacional/2026-12-30/europa-busca-retomar-la-cooperacion-con-las-juntas-militares-del-sahel-ante-el-avance-de-rusia-y-china-en-africa.html",
+     "fecha": "2026-12-30T04:30:01+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Mahamid Arabs fleeing Niger raise tensions along Nigeria border",
+     "resumen": "Border residents weigh security concerns against family ties and livelihoods.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/30/mahamid-arabs-fleeing-niger-raise-tensions-along-nigeria-border?traffic_source=rss",
+     "fecha": "2026-12-30T00:01:08+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "34 men beheaded after being kidnapped from church in Mozambique, aid group says - CBS News",
+     "resumen": "34 men beheaded after being kidnapped from church in Mozambique, aid group says CBS News Mozambique: More than 30 Christians killed in attack on Manlia community Vatican News Christians found beheaded in Mozambique after jihadists raid pre-Christmas church service Fox News Gunmen kill at least 8 in Christmas Day attack on Mozambique market, police say AP News Why are Christians being slaughtered i",
+     "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRDR2RS1rS1VEYm9kekVGSnpyRXNBSllyeUgtXzM4d1VUWWNGY0kzOHRiQTVHby03cEpyWE1neFpFQlJQVDJUa0JhQ3dkMGNybXFBRnZPQl9rMl9hVzB2elg1amxDajBHMVdOMjNxVnYxc2lHUDBwNXdUV24wR1l2ZXpNMVFUdw?oc=5",
+     "fecha": "2026-12-29T16:12:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "El terror se adueña de Mozambique: aparecen los cuerpos de 34 cristianos decapitados por yihadistas - El Debate",
+     "resumen": "El terror se adueña de Mozambique: aparecen los cuerpos de 34 cristianos decapitados por yihadistas El Debate Nueva masacre en Mozambique deja 34 cristianos decapitados en Niassa Ayuda a la Iglesia Necesitada Mozambique, el arzobispo Saúre: la persecución contra los cristianos va en aumento Vatican News Mueren cerca de 35 personas y más de 15 son dadas por desaparecidas tras un ataque contra una i",
+     "enlace": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNU3ZreU1ScW5XaVNLWlI2dzU5NXBPaU1Ma1lSQzdtSDgxOUtLbVpaRVVtdEN2a1M5QWszTHo2SXN5Y0d1aDZvTTVnMUpTX0Q2NnFMdGlUUU50WEpxWGJMc20yQ05QNVZaRWw2RjRPaGNNYzdfZEJYZWlVUEp0ZFpoblBHc0NRRGRIV0VyRlJIeWh3X0JfMWtETlRHR20yUXNtVXhlcENScXplZGRxb0M2QnltZkwyZHo5ZmdtU2FMeWFsYkJSNmljX0Z5a3V3d9IB0wFBVV95cUxNQmtrZmRoVTI0dkw0NExNWE1jNWpVR1FnLW5RallhWlZXNks2N2Q1R3p6c3RNcFYwTUYtYUlJU0dZUEJHRmJpallxLVl4dUY0RzF2NzFROUNZaXlIWWJVM3NLUGwyMnB1eVBtelRIMXJpcmMxQXVWcnpLT3Q4X2FmZXFUdy1DTEoweXkwNWY4VHREbkhhUVR4UlgtWE96ZWhaWm9xSDdzSlM1c1VKSDBleUxxcnNDRmoxNS12Y2VkdE96MmtYdjBTRTJ4XzRYWktzSW5Z?oc=5",
+     "fecha": "2026-12-29T11:39:18+00:00",
+     "fuente": "Google News España (Internacional)",
+     "idioma": "es",
+     "tipo": "mercado",
+     "mercado": "es"
+    }
+   ]
+  },
+  {
+   "id": "rdc-ruanda",
+   "nombre": "RD Congo – Ruanda (M23)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 1,
+    "alcance": 0.031,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.025,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 3,
+    "total": 13,
+    "carril": "vigilar",
+    "menciones": 3,
+    "fuentes": 2,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.04,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "DR Congo: La MONUSCO dote le territoire de la Nyiragongo d’un espace de dialogue communautaire",
+     "resumen": "Country: Democratic Republic of the Congo Source: UN Organization Stabilization Mission in the Democratic Republic of the Congo Dans un contexte marqué par les tensions communautaires, les déplacements de populations et les conséquences des conflits dans la province du Nord-Kivu, les habitants du territoire de Nyiragongo disposent désormais d'un nouveau cadre pour se rencontrer, échanger et recher",
+     "enlace": "https://reliefweb.int/report/democratic-republic-congo/la-monusco-dote-le-territoire-de-la-nyiragongo-dun-espace-de-dialogue-communautaire",
+     "fecha": "2026-12-30T03:11:54+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "DR Congo: MONUSCO provides the Nyiragongo territory with a community dialogue space",
+     "resumen": "Country: Democratic Republic of the Congo Source: UN Organization Stabilization Mission in the Democratic Republic of the Congo Against a backdrop of community tensions, population displacement and the consequences of conflict in North Kivu Province, residents of Nyiragongo Territory now have a new space where they can meet, exchange views and jointly seek peaceful solutions to their disagreements",
+     "enlace": "https://reliefweb.int/report/democratic-republic-congo/monusco-provides-nyiragongo-territory-community-dialogue-space",
+     "fecha": "2026-12-30T03:10:27+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Congo: les opposants Jean-Marie Michel Mokoko et André Okombi Salissa libérés de prison - RFI",
+     "resumen": "Congo: les opposants Jean-Marie Michel Mokoko et André Okombi Salissa libérés de prison RFI RDC : libération de Jean-Marie Michel Mokoko et André Okombi Salissa, figures de l’opposition graciées par le président Denis Sassou Nguesso Le Monde.fr Congo-Brazzaville : deux figures de l'opposition, Mokoko et Okombi Salissa, libérées France 24 République du Congo : Denis Sassou Nguesso gracie Jean-Marie",
+     "enlace": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOY0lCR3FpZjZGUU9IcXZXeC1DRWVNbDFwYVVuR0xpUUZ5RVFWeHRaaW5KckZSdElycnRVdG5jeVl5ZllGMm51ZTlHMzlCaGpwNE51QTFDVjYyWm03clpjMkFzLVo5YzJQb1QxMEJ4UDc3NVdLVURpWkIxV25LX0dZNEFKcjRSc283U3ZjcjlXNTFfTU5nS200ZEJWQmgydXB0RU9TanBGdWFybWtNWTAwY0RiS2sybmp1Uzg0RnRlUEdHb1BYWVRZbm9qOWE0b1JzZzI3RHVTT3JFS1k5ZGJzMGNWck13bXM?oc=5",
+     "fecha": "2026-12-29T20:22:45+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    }
+   ]
+  },
+  {
+   "id": "siria",
+   "nombre": "Siria",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 1,
+    "alcance": 0.032,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.02,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 3,
+    "total": 13,
+    "carril": "vigilar",
+    "menciones": 2,
+    "fuentes": 2,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.04,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Syrian Arab Republic: Overview of humanitarian response (January - November 2026) [EN/AR]",
+     "resumen": "Country: Syrian Arab Republic Source: UN Office for the Coordination of Humanitarian Affairs Please refer to the attached Infographic.",
+     "enlace": "https://reliefweb.int/report/syrian-arab-republic/syrian-arab-republic-overview-humanitarian-response-january-november-2026-enar",
+     "fecha": "2026-12-29T19:53:06+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "‘Shut in that dark room, I lost track of time’: the women abducted and raped in revenge against Assad’s regime - The Guardian",
+     "resumen": "‘Shut in that dark room, I lost track of time’: the women abducted and raped in revenge against Assad’s regime The Guardian ‘Shut up, filthy Alawite!’: The women abducted and raped in post-Assad Syria Ynetnews EU report finds Syria's Alawites still face persecution after Assad's fall The Jerusalem Post Alawite women in Syria are the target of sectarian revenge · Near East News Yakın Doğu Haber Syr",
+     "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbzFHUnNzcG9kR0RTVGhTeUYtTlI2bkRnOFdmM2kzVzdxNmdaRGUxTnl0RC1YS2stWmRhMjF4NEhnQXRfZ0hSZlNYem1IbklKRWdic0ZkWEpxNFMtb2dNRlIxZ0tpVXRibl9BWWNCSnJkOHBnbHpMbGdKbThTVWY0dmtIaEZtcVdBYU1ZcVVraUpOT2NkOWppX1VkUS1pV3JSVjFKN2JuS2NUS0ppY0NPMzdUMDc0c0U?oc=5",
+     "fecha": "2026-12-29T20:26:00+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    }
+   ]
+  },
+  {
+   "id": "narco-latam",
+   "nombre": "Narco y crimen organizado (LatAm)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.019,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.026,
+     "de": 0.0
+    },
+    "mapa": 3,
+    "durabilidad": 4,
+    "seguridad_anuncios": 2,
+    "total": 12,
+    "carril": "vigilar",
+    "menciones": 5,
+    "fuentes": 4,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.16,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "The InSight Take | Los drones cambiaron las reglas de juego",
+     "resumen": "Grupos criminales de Colombia, México y Brasil utilizan cada vez más drones para vigilancia y narcotráfico, desafiando la seguridad regional y la capacidad de respuesta estatal.",
+     "enlace": "https://insightcrime.org/es/noticias/insight-take-los-drones-cambiaron-las-reglas-de-juego/",
+     "fecha": "2026-12-29T14:00:00+00:00",
+     "fuente": "InSight Crime",
+     "idioma": "es",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Informe desde Miami: Trump convoca al 'Escudo de las Américas' tras el ataque estadounidense a Cuba",
+     "resumen": "El presidente de Estados Unidos, Donald Trump, convocó a representantes de 14 países de América Latina y el Caribe a una reunión en Mar-a-Lago, Florida, en el marco del Escudo de las Américas, una iniciativa creada en marzo de 2026 para coordinar acciones contra el narcotráfico y el crimen organizado. El encuentro, al que asistirán mandatarios como Javier Milei, José Raúl Mulino y Luis Abinader, s",
+     "enlace": "https://www.france24.com/es/video/20261229-informe-desde-miami-trump-convoca-al-escudo-de-las-am%C3%A9ricas-tras-el-ataque-estadounidense-a-cuba",
+     "fecha": "2026-12-29T21:18:24+00:00",
+     "fuente": "France 24 Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Influencers mexicanos: ¿víctimas o cómplices de la guerra entre cárteles? - Super Channel 12",
+     "resumen": "Influencers mexicanos: ¿víctimas o cómplices de la guerra entre cárteles? Super Channel 12",
+     "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNy0zamNFbGVtT0YyTFhfYmhTVTlSMkpQbmlZbDJUNV9XbFFncF9hbm9nWDBrQ3k3S1d0WmZxd1pRTXcxTEpCckVBYm1wTGFlQTNuWW1Md0x2QnhsYVdEY2FRMlFmM3NIbzlJSXphbVlQbHNPOWI4RUZmd0VOZXlDY095WERNMVo3ZVlVeThzMXRNdUF5WVNaNjU5czc5VU14QzNrSlhyX1pZREwwNW1WUEF2NA?oc=5",
+     "fecha": "2026-12-29T20:15:00+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "De Sonora al frente de guerra: la historia de \"Checho\", el mexicano que se enlistó para combatir en Ucrania contra Rusia - Mercurio Sinaloa",
+     "resumen": "De Sonora al frente de guerra: la historia de \"Checho\", el mexicano que se enlistó para combatir en Ucrania contra Rusia Mercurio Sinaloa",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMGxfLWFpUDdvTi1fazlzLS1iRG12VHhJTlU3bkpLNWVZNzlIV1dLN0xYUnhheWw3cVpHdEc4OW9RZlp5VGYtTHlvVFhqZXFvemhGWms3LXlYVkEySWo5YzBXLVRIcUUtTFViRkJhZmJhd01BNlpGSWpnSEh6MDUtMHZJY2tmUU5EVjNUYVh2WXd0bWJjQmxOM0tWYTBmY2lsVk9UdUFLVlpEVEl0TXFlTVk3cXYxdEFqRTNyRldmVEItd2NpUHpVRk1BbFhOcDhHN29V?oc=5",
+     "fecha": "2026-12-29T19:24:14+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Descoberta \"gasolineira flutuante\" para narcolanchas ao largo de Cádis - CNN Portugal",
+     "resumen": "Descoberta \"gasolineira flutuante\" para narcolanchas ao largo de Cádis CNN Portugal",
+     "enlace": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNZEZCNlROb3Bwb0tzeXV2NVVTM0tvbVlOcGNEOVBmQ3NkcV9NNy1CeExaX1EzNUJNWGstdklfQjNRY3NNdURYZDltUXd5c3Bxbm1GZmdrdzhnNUVYSWxJWGJvaGJHRElvTFlNdGFwZDYyRWprQ2pFUS1KU3ItZC01NUpJbWNpY0hzMldSOFRhdkVWWmtZME14N0Q5UG41MGlIT3BfZFVlR0dYalhyS0xtcG5ZV2VDakpGdXEzZlp0Q0Z5WEdxY1Y4Sm1ZMkhNbktJbkRudWxFcnFyTk00eVVkWkhLNG8xUHlmcy1YQ3RXWlFabWVMQVl2MzVfMzJuQk5XUWZvaEtTRnVpNVRS?oc=5",
+     "fecha": "2026-12-29T13:27:03+00:00",
+     "fuente": "Google News Portugal (Internacional)",
+     "idioma": "pt",
+     "tipo": "mercado",
+     "mercado": "pt"
+    }
+   ]
+  },
+  {
+   "id": "armenia-azerbaiyan",
+   "nombre": "Cáucaso (Armenia – Azerbaiyán)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 1,
+    "alcance": 0.0,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 4,
+    "seguridad_anuncios": 4,
+    "total": 15,
+    "carril": "sin novedades",
+    "menciones": 0,
+    "fuentes": 0,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": null,
+    "alertas_graficas": 0
+   },
+   "titulares": []
+  },
+  {
+   "id": "camboya-tailandia",
+   "nombre": "Camboya – Tailandia",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 1,
+    "alcance": 0.0,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 3,
+    "seguridad_anuncios": 4,
+    "total": 13,
+    "carril": "sin novedades",
+    "menciones": 0,
+    "fuentes": 0,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": null,
+    "alertas_graficas": 0
+   },
+   "titulares": []
+  }
+ ]
+}
