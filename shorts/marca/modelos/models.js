@@ -574,3 +574,71 @@ export function airstair(H = 3.1) {
     pts.push(V(-0.08, H + 0.9, z)); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.05), 40, 0.025, 8), steel)); g.add(cy(0.02, 0.02, 0.9, steel, -0.08, H + 0.45, z, 8)); g.add(cy(0.02, 0.02, 0.9, steel, -pz / 2, H + 0.45, z, 8)); }
   shadows(g); return g;
 }
+
+/* ================= heavy truck, 3 axles (front + rear tandem). kind 'army' (canvas tarp over the bed) or 'fire' (lockers with
+   roll-up shutters, roof ladder, blue light bar). Front = +x. Wheels touch y = 0. userData: wheels, R, beacons (fire) */
+export function truck({ kind = 'army', color = null } = {}) {
+  const g = new THREE.Group(); const fire = kind === 'fire';
+  const paint = mat(color ?? (fire ? 0xa8161a : 0x4a5238), { roughness: fire ? 0.3 : 0.75, metalness: fire ? 0.4 : 0.1, clearcoat: fire ? 0.8 : 0 });
+  const trim = mat(0x18191b, { roughness: 0.6 }), steel = mat(0x7a7e82, { metalness: 0.8, roughness: 0.35 }), chrome = mat(0xc0c4c8, { metalness: 1, roughness: 0.18 });
+  const R = 0.5, W = 2.3, fx = 2.7, r1 = -1.15, r2 = -2.55, ar = R + 0.1;
+  // chassis rails + cross members (top at y 1.05)
+  for (const s of [-1, 1]) g.add(rb(6.9, 0.22, 0.14, 0.02, trim, -0.15, 0.94, s * 0.5));
+  for (const x of [-3.3, -1.85, 0.2, 2.0]) g.add(rb(0.12, 0.16, 1.0, 0.02, trim, x, 0.94, 0));
+  // cab: extruded side profile with the front wheel arch cut out; flat-ish front, sloped windscreen
+  // profile inset by the 0.06 bevel so the finished skin lands on x 2.0..3.5, y 0.95..2.95
+  const cab = profileShape([[2.06, 1.01], [2.06, 2.89], [3.02, 2.89], [3.37, 2.27], [3.44, 1.65], [3.44, 1.01], [fx + ar + 0.06, 1.01], { arc: [fx, R, ar + 0.06] }]);
+  g.add(extrudeX(cab, W, paint, 0.06));
+  g.add(wheelWell(fx, R, ar - 0.01, W / 2 - 0.02));
+  const dx = 0.37, dy = 0.67, ln = Math.hypot(dx, dy), nx = dy / ln, ny = dx / ln;
+  const ws = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.25, ln * 0.86), glassCar()); ws.position.set(3.05 + dx / 2 + nx * 0.012, 2.95 - dy / 2 + ny * 0.012, 0); ws.rotation.set(0, Math.PI / 2, 0); ws.rotateX(-Math.atan2(dx, dy)); g.add(ws);
+  const sideWin = profileShape([[2.2, 2.0], [2.2, 2.8], [2.98, 2.8], [3.3, 2.25], [3.3, 2.0]]);
+  for (const sd of [1, -1]) { const wm = new THREE.Mesh(new THREE.ShapeGeometry(sideWin), glassCar()); wm.position.z = sd * (W / 2 + 0.007); if (sd < 0) { wm.rotation.y = Math.PI; wm.scale.x = -1; } g.add(wm);
+    g.add(rb(0.02, 0.95, 0.02, 0.005, trim, 2.18, 1.47, sd * (W / 2 + 0.006)));                     // door seam
+    g.add(rb(0.24, 0.04, 0.04, 0.015, chrome, 2.45, 1.85, sd * (W / 2 + 0.02)));                    // handle
+    const arm = rb(0.04, 0.04, 0.3, 0.01, steel, 3.3, 2.45, sd * (W / 2 + 0.15)); g.add(arm); g.add(rb(0.06, 0.42, 0.22, 0.03, trim, 3.3, 2.4, sd * (W / 2 + 0.33)));   // mirror on its arm
+    g.add(rb(0.5, 0.05, 0.26, 0.02, steel, 2.35, 0.78, sd * (W / 2 - 0.08))); g.add(rb(0.05, 0.3, 0.05, 0.01, steel, 2.12, 0.92, sd * (W / 2 - 0.08)));   // step on a bracket
+    const tank = cy(0.24, 0.24, 1.0, steel, 0.65, 0.78, sd * 0.9, 20); tank.rotation.z = Math.PI / 2; g.add(tank);
+    for (const x of [0.3, 1.0]) g.add(rb(0.05, 0.36, 0.42, 0.01, trim, x, 0.85, sd * 0.74));              // tank straps + brackets to the rail
+  }
+  // grille, headlights, bumper, roof marker lights, exhaust stack behind the cab
+  g.add(rb(0.04, 0.6, 1.3, 0.02, trim, 3.51, 1.35, 0)); for (let i = 0; i < 6; i++) g.add(rb(0.02, 0.03, 1.24, 0.01, fire ? chrome : steel, 3.535, 1.1 + i * 0.1, 0));
+  for (const sd of [1, -1]) g.add(rb(0.05, 0.2, 0.32, 0.04, glowMat(0xf2efe6, 1.2), 3.51, 1.3, sd * 0.88));
+  g.add(rb(0.22, 0.28, W + 0.1, 0.05, fire ? chrome : trim, 3.55, 0.82, 0));
+  g.add(rb(0.16, 0.2, W, 0.04, trim, -3.75, 0.82, 0)); for (const sd of [1, -1]) { g.add(rb(0.05, 0.14, 0.3, 0.03, glowMat(0xff2018, 0.9), -3.84, 0.86, sd * 0.85)); g.add(rb(0.05, 0.1, 0.12, 0.02, glowMat(0xffa020, 0.9), -3.84, 0.86, sd * 0.6)); }
+  const ex = cy(0.07, 0.07, 1.7, steel, 1.9, 2.15, W / 2 - 0.25, 14); g.add(ex);
+  // bed / body
+  const beacons = [];
+  if (!fire) {
+    const L0 = -3.65, L1 = 1.85, Lb = L1 - L0, xc = (L0 + L1) / 2;
+    g.add(rb(Lb, 0.12, W + 0.1, 0.02, paint, xc, 1.11, 0));
+    for (const sd of [1, -1]) { g.add(rb(Lb, 0.55, 0.06, 0.02, paint, xc, 1.42, sd * (W / 2 + 0.02))); for (let i = 0; i <= 6; i++) g.add(rb(0.06, 0.6, 0.04, 0.01, paint, L0 + 0.1 + i * (Lb - 0.2) / 6, 1.42, sd * (W / 2 + 0.06))); }
+    g.add(rb(0.06, 0.55, W + 0.1, 0.02, paint, L1 - 0.03, 1.42, 0)); g.add(rb(0.06, 0.55, W + 0.1, 0.02, paint, L0 + 0.03, 1.42, 0));
+    // tarp: vertical sides then a rounded roof, from the bed rails up to y 2.95; seams over the hoops
+    const tarpM = mat(0x5a5e44, { roughness: 0.95, side: THREE.DoubleSide }), sec = (v) => { const th = v * Math.PI; const c = Math.cos(th), s = Math.sin(th); return [Math.sign(c) * Math.pow(Math.abs(c), 0.35) * (W / 2 + 0.06), 1.66 + Math.pow(s, 0.35) * 1.29]; };
+    const tg = loftGeo(24, 30, (u, v) => { const [z, y] = sec(v); const sag = Math.sin(u * Math.PI * 5) * 0.012; return V(mix(L0 + 0.02, L1 - 0.02, u), y - Math.abs(sag), z * (1 - Math.abs(sag) * 0.5)); });
+    g.add(new THREE.Mesh(tg, tarpM));
+    for (let i = 0; i <= 5; i++) { const x = mix(L0 + 0.06, L1 - 0.06, i / 5); const pts = []; for (let k = 0; k <= 20; k++) { const [z, y] = sec(k / 20); pts.push(V(x, y + 0.012, z * 1.008)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.025, 6), mat(0x4a4e38, { roughness: 0.95 }))); }
+    const back = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(Array.from({ length: 21 }, (_, k) => { const [z, y] = sec(k / 20); return new THREE.Vector2(z, y); }))), mat(0x14150f, { roughness: 1, side: THREE.DoubleSide })); back.rotation.y = -Math.PI / 2; back.position.x = L0 + 0.03; g.add(back);
+    const front = back.clone(); front.material = tarpM; front.position.x = L1 - 0.03; g.add(front);
+  } else {
+    const L0 = -3.7, L1 = 1.95, Lb = L1 - L0, xc = (L0 + L1) / 2, H1 = 2.7;
+    g.add(rb(Lb, H1 - 1.05, W, 0.06, paint, xc, (H1 + 1.05) / 2, 0));
+    const shT = canvasTex(256, 512, (c, w, h) => { c.fillStyle = '#b4b8bc'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { c.fillStyle = '#8a8e92'; c.fillRect(0, y, w, 3); } c.fillStyle = '#5a5e62'; c.fillRect(w / 2 - 30, h - 34, 60, 12); });
+    for (const sd of [1, -1]) for (let i = 0; i < 3; i++) { const x = L0 + 0.95 + i * 1.85; const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.35), mat(0xffffff, { map: shT, metalness: 0.6, roughness: 0.4 })); sh.position.set(x, 1.95, sd * (W / 2 + 0.008)); if (sd < 0) sh.rotation.y = Math.PI; g.add(sh); }
+    { const rs = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.4), mat(0xffffff, { map: shT, metalness: 0.6, roughness: 0.4 })); rs.position.set(L0 - 0.008, 1.95, 0); rs.rotation.y = -Math.PI / 2; g.add(rs); }
+    for (const sd of [1, -1]) g.add(rb(Lb, 0.12, 0.04, 0.01, mat(0xd8c84a, { roughness: 0.5 }), xc, 1.18, sd * (W / 2 + 0.012)));   // reflective stripe
+    // ladder on two saddles over the body
+    for (const x of [-2.8, 0.9]) g.add(rb(0.12, 0.2, 1.3, 0.02, steel, x, H1 + 0.1, 0));
+    for (const s of [-1, 1]) g.add(rb(5.4, 0.1, 0.06, 0.02, steel, -0.95, H1 + 0.25, s * 0.42));
+    for (let i = 0; i < 18; i++) { const rg = cy(0.025, 0.025, 0.84, steel, -3.55 + i * 0.3, H1 + 0.25, 0, 8); rg.rotation.x = Math.PI / 2; g.add(rg); }
+    // light bar on the cab roof
+    g.add(rb(0.3, 0.12, 1.5, 0.04, trim, 2.6, 3.01, 0));
+    for (const s of [-1, 1]) { const b = rb(0.26, 0.12, 0.62, 0.05, glowMat(0x2a5cff, 1.2), 2.6, 3.11, s * 0.38); g.add(b); beacons.push(b); }
+  }
+  // rear wheel set (tandem) + front wheels
+  const wheels = []; for (const x of [fx, r1, r2]) for (const sd of [1, -1]) { const w = carWheel(R, 0.34, { rim: fire ? 0xc0c4c8 : 0x4a5238, spokes: 0 }); w.position.set(x, R, sd * (W / 2 - 0.22)); if (sd < 0) w.rotation.y = Math.PI; g.add(w); wheels.push(w); }
+  for (const sd of [1, -1]) g.add(rb(2.6, 0.05, 0.5, 0.02, trim, (r1 + r2) / 2, 1.04 + 0.025 - 0.01 + (fire ? 0 : -0.07), sd * (W / 2 - 0.22)));   // mudguard over the tandem, under the bed
+  g.userData = { wheels, R, beacons, len: 7.3 };
+  return shadows(g);
+}
