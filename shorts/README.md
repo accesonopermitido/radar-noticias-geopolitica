@@ -108,7 +108,7 @@ El usuario quiere objetos al nivel de sus vídeos de referencia (SSD/chips, carg
 ## Pasos
 1. **Tema**: el «Short de hoy» del radar (`../informes/radar-AAAA-MM-DD.json` → `short_del_dia`).
 2. **Datos**: verificar cada cifra con 2 fuentes; buscar el «tratado cero» (el acuerdo, frontera o promesa del pasado que explica la noticia).
-3. **Guion**: 60–70 s, gancho en segunda persona o con cifra fuerte en los 2 primeros segundos, cierre «Sígueme para ver cómo sigue».
+3. **Guion**: 30–40 s, según «Qué funciona» (abajo): el hecho en los 3 primeros segundos y el tratado cero dentro de la noticia.
 4. **Voz**: ElevenLabs `eleven_v4`, voz Marcos `eEyWolF7iBpMA65GbtAm`, 1 toma (~500 créditos por minuto).
 5. **Tiempos**: `ffmpeg -i voz.mp3 -af silencedetect=n=-35dB:d=0.25 -f null -` → segmentos → `caps.py` (subtítulos karaoke) y tiempos de la escena.
 6. **Escena**: three.js (`npm i three@0.170.0` en la carpeta o enlace a `node_modules`), `window.renderAt(t)` determinista. Mapas: `marca/recortar-mapa.py` sobre Natural Earth 50m.
@@ -124,8 +124,18 @@ Una portada 1080×1920 por vídeo: un fotograma limpio de la escena (`NOCAPS=1 N
 
 ## Duración y portadas (desde el 30 dic, petición del usuario)
 
-- **Shorts de 35–45 s** (unas 95–110 palabras de guion). Noticia en los 3 primeros segundos, 3–4 datos clave y el tratado cero en 8–12 s al final. Si la voz pasa de 45 s, se acorta el guion (no se acelera la voz).
+- **Shorts de 30–40 s** (unas 80–100 palabras). Si la voz pasa de 42 s, se acorta el guion (no se acelera la voz). Es una prueba: se revisa con la retención.
 - **Portada más llamativa**: plantilla `shorts/marca/portada2/` (`node cover.js fondo.jpg recuadro.jpg 'ÚLTIMA HORA' 'LÍNEA 1<br><span class="k">LÍNEA 2</span>' 'TRATADO · AÑO' zoom 'posX posY' salida.jpg [brillo]`).
   - Fondo: fotograma limpio (cstill.js) con la imagen más fuerte (fuego, personas en primer plano, el protagonista), recortado con zoom 110–150 % para que el sujeto quede en el centro-abajo, sin que lo tape el título ni el recuadro.
   - Etiqueta roja «ÚLTIMA HORA», título enorme de 2 líneas (máximo 2–3 palabras por línea, la 2.ª en recuadro azul de la marca), sin exagerar ni afirmar más de lo que dice el vídeo.
   - Recuadro tipo foto en sepia con la escena del tratado cero y su año, con flecha «→ ?» para crear curiosidad.
+
+## Qué funciona (estadísticas del usuario, 23–30 dic; aprobado el 30 dic)
+
+Los mejores fueron «EE. UU. ha atacado Cuba. Y rompe una promesa de 1962» (36.000 en TikTok, 13.535 en Facebook/Instagram, 2.106 en YouTube) y la tregua de Navidad entre Rusia y Ucrania (23.829 en Facebook/Instagram). Son pocos datos: pistas, no pruebas. Reglas:
+
+1. **Hechos, no reuniones ni declaraciones**: ataques, rupturas, treguas, despliegues. Si el tema del radar es una cumbre, una firma o unas declaraciones, se coge la alternativa que sea un hecho, salvo que no haya otra.
+2. **Rapidez**: si ha pasado esa noche o esa mañana, se publica en cuanto esté listo.
+3. **Título: quién + verbo + qué** («EE. UU. ATACA CUBA»), 2–4 palabras en portada y unas 6 como mucho en YouTube.
+4. **El tratado cero va dentro de la noticia**, como consecuencia («rompe una promesa de 1962»), en una o dos frases. Si el vínculo es forzado, solo noticia. La explicación larga va en el vídeo del domingo.
+5. **Portada, títulos, textos y rótulos se verifican igual que el guion**: lo que es una acusación se escribe como acusación («supuestos misiles») y no se generaliza («el continente») si faltan países importantes.

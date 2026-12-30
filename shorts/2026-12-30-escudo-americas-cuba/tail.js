@@ -1,6 +1,6 @@
 /* ---------- beats ---------- */
 const B=CFG.B;
-const ORDER=['hook','mar','hav','fir','lid','txt','pide','per','cub','cero','oea','cuar','uru','fin'];
+const ORDER=['hook','mar','hav','fir','lid','txt','pide','per','cub','cero','oea','cuar','uru'];
 const beatOf=t=>{ let k='hook'; for(const n of ORDER) if(t>=B[n]) k=n; return k; };
 const SA=(y,D=20)=>{ const dir=cam.getWorldDirection(V(0,0,0)); const up=V(0,1,0).applyQuaternion(cam.quaternion); return cam.position.clone().add(dir.multiplyScalar(D)).add(up.multiplyScalar(y*D*Math.tan(cam.fov*Math.PI/360))); };
 const inL=[0,1,2].map(()=>{ const l=new THREE.PointLight(0xfff0dc,0,30,1.4); l.castShadow=false; scene.add(l); return l; });
@@ -100,7 +100,6 @@ window.renderAt=function(t){
   if(bt==='oea') L1('oea',29.15);
   if(bt==='cuar') L1('cuar',30.9);
   if(bt==='uru') L1('uru',33.9);
-  if(bt==='fin'){ if(t<38.12) L1('fin',36.55); else L1('fin2',38.2); }
 
   const endK=ease(lin(t,B.end+0.3,B.end+1.0)); const fade=t>=B.end? ease(lin(t,B.end,B.end+0.45)) : 0;
   document.getElementById('fade').style.opacity=fade.toFixed(3);

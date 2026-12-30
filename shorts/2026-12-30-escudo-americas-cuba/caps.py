@@ -16,8 +16,6 @@ SEG = [
  (29.04, 30.72, "En plena *crisis_de_los_misiles,"),
  (30.8, 33.52, "la *OEA respalda la *cuarentena_naval de *Kennedy."),
  (33.76, 36.4, "Votan *todos a favor menos *Uruguay."),
- (36.44, 38.08, "*64_años=sesenta_y_cuatro_años después,"),
- (38.12, 41.28, "el continente vuelve a *firmar con *Washington sobre *Cuba."),
 ]
 
 groups = []
@@ -53,8 +51,7 @@ for s, e, text in SEG:
 out = []
 for i, g in enumerate(groups):
     st = g[0]["s"]
-    nxt = groups[i + 1][0]["s"] if i + 1 < len(groups) else 41.5
+    nxt = groups[i + 1][0]["s"] if i + 1 < len(groups) else 36.6
     out.append({"s": st, "e": min(nxt, st + 2.6) if nxt - st > 2.6 else nxt, "w": g})
 json.dump(out, open('caps.json', 'w'), ensure_ascii=False)
 print(len(out), 'groups')
-for g in out[:6]: print(g['s'], ' '.join(w['d'] for w in g['w']))

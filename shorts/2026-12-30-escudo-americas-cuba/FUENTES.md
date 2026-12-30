@@ -23,3 +23,6 @@ Enlaces:
 - https://defence24.com/geopolitics/drone-and-missile-concerns-shield-of-the-americas-leaders-sign-a-joint-declaration
 - https://www.cfr.org/blog/twe-remembers-oas-endorses-quarantine-cuba-cuban-missile-crisis-day-eight
 - https://history.state.gov/historicaldocuments/frus1961-63v11/d49
+
+## Corrección (30 dic, noche)
+La primera versión publicada tenía dos errores: la portada «Misiles en Cuba: como en 1962» daba por hecho lo que la declaración llama «reported development», y la voz decía que «el continente» vuelve a firmar con Washington, cuando México y Brasil no son miembros y condenaron los ataques (GSM Global News). La versión corregida (38 s) elimina la frase final y cambia la portada a «Cuba, en alerta».

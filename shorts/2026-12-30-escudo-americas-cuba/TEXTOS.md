@@ -1,7 +1,7 @@
 # Textos: Escudo de las Américas firma sobre Cuba
 
 ## TikTok
-Trump y los países del Escudo de las Américas firman en Mar-a-Lago una declaración sobre los drones y misiles de Cuba. En 1962, la OEA ya respaldó a Kennedy contra los misiles de la isla.
+Trump y los países del Escudo de las Américas firman en Mar-a-Lago una declaración sobre los supuestos drones y misiles de Cuba. En 1962, la OEA ya respaldó a Kennedy contra los misiles de la isla.
 #cuba #trump #escudodelasamericas #geopolitica #noticias
 
 ## Instagram
@@ -18,8 +18,8 @@ El tratado cero: 23 de octubre de 1962. En plena crisis de los misiles, la OEA r
 
 ## YouTube Shorts
 Títulos (elige uno):
-1. TRUMP Y EL ESCUDO DE LAS AMÉRICAS FIRMAN SOBRE CUBA #Shorts
-2. MISILES EN CUBA: EL CONTINENTE FIRMA COMO EN 1962 #Shorts
+1. CUBA, EN ALERTA DE COMBATE #Shorts
+2. TRUMP SEÑALA A CUBA #Shorts
 
 Descripción:
 Trump y los países del Escudo de las Américas firman en Mar-a-Lago una declaración sobre los supuestos drones y misiles de Cuba. En 1962, la OEA ya respaldó la cuarentena naval de Kennedy, con la única abstención de Uruguay. ¿Estamos ante una nueva crisis de los misiles?
@@ -30,4 +30,4 @@ Fuentes: GSM Global News, Fox News, ANI, INVC, Defence24, CFR, FRUS (Departament
 #cuba #escudodelasamericas #geopolitica
 
 ## Hora recomendada
-Hoy, 20:30–21:00 (Madrid). El de Kiev va a las 13:30.
+Cuanto antes, en sustitución de la versión publicada el 30 dic a las 21:00.
