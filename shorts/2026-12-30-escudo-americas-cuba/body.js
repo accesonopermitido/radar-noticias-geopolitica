@@ -17,12 +17,8 @@ function flagTex2(kind){ return canvasTex(300,200,(g)=>{
     g.fillStyle='#e0dcd2'; g.beginPath(); for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, r=k%2?11:28; g.lineTo(58+Math.cos(a)*r,100+Math.sin(a)*r); } g.closePath(); g.fill(); }
   if(kind==='un'){ g.fillStyle='#3a7ec0'; g.fillRect(0,0,300,200); g.strokeStyle='#e0dcd2'; g.lineWidth=5; g.beginPath(); g.arc(150,100,46,0,7); g.stroke(); g.beginPath(); g.arc(150,100,24,0,7); g.stroke(); g.beginPath(); g.moveTo(104,100); g.lineTo(196,100); g.moveTo(150,54); g.lineTo(150,146); g.stroke(); } }); }
 /* flag on a pole with a truck (finial) and halyard; flag hangs from the pole, top edge at `top` */
-function poleFlag(kind,h=9,fw=3.3){ const g=new THREE.Group(); const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.11,h,12),PM(0xb0b5ba,{r:0.3,m:0.9})); pole.position.y=h/2; g.add(pole);
-  const ball=new THREE.Mesh(new THREE.SphereGeometry(0.16,14,10),PM(0xc8a850,{r:0.3,m:0.9})); ball.position.y=h+0.14; g.add(ball);
-  const base=rbox(0.7,0.3,0.7,0.06,concM); base.position.y=0.15; g.add(base);
-  const fh=fw*2/3; const geo=new THREE.PlaneGeometry(fw,fh,24,8); geo.translate(fw/2+0.1,-fh/2,0); const f=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:flagTex2(kind),side:THREE.DoubleSide,roughness:0.7})); f.position.set(0,h-0.15,0); g.add(f);
-  g.userData={f,base:geo.attributes.position.array.slice(),h,fh,fw}; return shadowAll(g); }
-function wave(pf,t,amp=1){ const a=pf.userData.f.geometry.attributes.position.array, b=pf.userData.base, fw=pf.userData.fw; for(let i=0;i<a.length;i+=3){ const x=b[i]-0.1; a[i+2]=Math.sin(x*1.9-t*4)*0.16*amp*x/fw*fw/3.3; } pf.userData.f.geometry.attributes.position.needsUpdate=true; pf.userData.f.geometry.computeVertexNormals(); }
+await FLG.loadFlags(['us','cu','pa','bo','gy','ar','sv','tt','do','py','br','uy']);
+const poleFlag=(kind,h,fw)=>FLG.outdoorFlag(kind,h,fw), wave=FLG.wave;
 function palm(i){ return MD.palm({seed:i+1,H:8.5+((i*7)%5)*0.4}); }
 function building(w,d,fl,col,seed,flH=3.2){ const g=new THREE.Group(); const H=fl*flH; const tex=windowsTex({cols:Math.max(2,Math.round(w/3)),rows:fl,lit:0.25,seed,frame:'#cfc6b6',glass:'#2e3640',light:'#e8c07a'}); tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
   const m=PM(col,{r:0.85,noise:90+seed%5,rep:2}); m.map=tex; const b=rbox(w,H,d,0.2,m); b.position.y=H/2; g.add(b); const roof=rbox(w+0.3,0.4,d+0.3,0.1,PM(0x9a9080,{r:0.85})); roof.position.y=H+0.2; g.add(roof);
@@ -226,7 +222,7 @@ const SG={};
   for(let k=0;k<=24;k++) sgG.add(rbox(0.006,0.74,0.02,0.003,PM(0xc8c2b6,{r:0.9})).translateX(-TL/2+k*TL/24).translateY(0.40).translateZ(TZ+TD/2+0.014));
   for(const x of [-TL/2+0.3,TL/2-0.3]) for(const z of [-TD/2+0.15,TD/2-0.15]) sgG.add(cyl(0.04,0.03,0.62,PM(0x3a2416,{r:0.4,cc:0.5}),x,0.31,TZ+z,10));
   // nine leaders seated behind the table, facing the room (+z); tent cards, leather folders, pens, water glasses
-  const seats=[['PANAMÁ',0x22262e,{}],['BOLIVIA',0x2a2e3a,{}],['GUYANA',0x1e222a,{skin:0x6a4a3a}],['ARGENTINA',0x1a1c22,{style:'long',hair:0x4a3020}],['ESTADOS UNIDOS',0x1a2238,{hair:0xd8c08a,skin:0xe0b898,tie:0xb01828,style:'short'}],
+  const seats=[['PANAMÁ',0x22262e,{}],['BOLIVIA',0x2a2e3a,{}],['GUYANA',0x1e222a,{skin:0x6a4a3a}],['ARGENTINA',0x1a1c22,{style:'long',hair:0x3a2618,skin:0xdcb294}],['ESTADOS UNIDOS',0x1a2238,{hair:0xc09a48,skin:0xe0b898,tie:0xb01828,style:'short'}],
     ['EL SALVADOR',0x1c1e22,{hair:0x1a1410,skin:0xb08060,style:'short'}],['TRINIDAD Y TOBAGO',0x3a3050,{female:true,skin:0x7a5440,hair:0x1a1410,style:'bun'}],['REP. DOMINICANA',0x22262e,{style:'bald'}],['PARAGUAY',0x2a2e3a,{}]];
   SG.seat=[]; SG.cards=[];
   seats.forEach(([nm,top,ho],i)=>{ const x=-4.4+i*1.1, z=TZ-TD/2-0.36; const s=MD.seated({chairOpts:{style:'conference',color:0x8a1e22,frame:0xc8a050},humanOpts:Object.assign({seed:300+i,top,hands:'table',tableY:0.78,tie:[0x7a2028,0x1a3a6a,0x5a5a62][i%3]},ho)});
@@ -247,10 +243,10 @@ const SG={};
   SG.hl1=hl(4,5); SG.hl2=hl(13,15);
   // indoor flag stands behind the table (gilt pole, eagle-less ball finial, weighted base)
   const kinds=['pa','bo','gy','ar','us','sv','tt','do','py']; SG.flags=[];
-  kinds.forEach((k,i)=>{ const f=poleFlag(k,3.4,1.35); f.position.set(-4.95+i*1.1+(i>=4?1.1:0),0,-D/2+1.3); f.userData.f.rotation.y=0.25*(i%2?1:-1); sgG.add(f); SG.flags.push(f); });
+  kinds.forEach((k,i)=>{ const f=FLG.indoorFlag(k,{h:3.05,L:1.75,seed:i}); f.position.set(-5.3+i*1.1+(i>=4?0.55:0),0,-D/2+1.0); sgG.add(f); SG.flags.push(f); });
   // lectern at the end of the room for Trump's remarks (+ two US flags), the standing speaker
   const lec=MD.lectern({wood:0x4a2c1a}); lec.position.set(8.4,0,-5.4); lec.rotation.y=-Math.PI/2-0.5; sgG.add(lec); SG.lec=lec;
-  { const fr=V(-Math.sin(0.5),0,Math.cos(0.5)), sd=V(Math.cos(0.5),0,Math.sin(0.5)); SG.front=fr; for(const dx of [-1.2,1.2]){ const f=poleFlag('us',3.4,1.35); f.position.set(8.4-fr.x*1.5+sd.x*dx,0,-5.4-fr.z*1.5+sd.z*dx); f.userData.f.rotation.y=-0.5+(dx<0?0.5:-0.5)+Math.PI*0; sgG.add(f); } }
+  { const fr=V(-Math.sin(0.5),0,Math.cos(0.5)), sd=V(Math.cos(0.5),0,Math.sin(0.5)); SG.front=fr; for(const dx of [-1.2,1.2]){ const f=FLG.indoorFlag('us',{h:2.7,L:1.55,seed:dx<0?1:2,dir:dx<0?1:-1}); f.position.set(8.4-fr.x*1.5+sd.x*dx,0,-5.4-fr.z*1.5+sd.z*dx); f.rotation.y=-0.5; sgG.add(f); } }
   const tr=MD.human({seed:304,top:0x1a2238,hair:0xd8c08a,skin:0xe0b898,tie:0xb01828,style:'short',h:1.9}); const dirL=V(Math.sin(-0.5),0,Math.cos(-0.5)); tr.position.set(8.4-dirL.x*0.62,0,-5.4-dirL.z*0.62); tr.rotation.y=-0.5; sgG.add(tr); SG.tr=tr;
   // guests and staff standing along the right wall
   for(let i=0;i<6;i++){ const p=person([0x1c1e22,0x2a2e3a,0x22262e][i%3],1.0); p.position.set(10.6,0,-1+i*1.3); p.rotation.y=-Math.PI/2+0.4; sgG.add(p); }
@@ -261,8 +257,7 @@ const SG={};
 
 /* ---------------------------------------------------------------- H) Cuban troops on alert on the Malecón (added to the Malecón set) */
 EM.troops=[]; { const olive=0x4a5236;
-  for(let i=0;i<16;i++){ const p=MD.human({outfit:'casual',top:olive,legs:0x454c30,seed:700+i,female:false,skin:[0x8a6a52,0xa07a5a,0x6a4a3a,0xc89a78][i%4],h:1.74+((i*7)%5)*0.02}); const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.118,0.112,0.07,20),PM(olive,{r:0.8})); cap.position.set(0,1.79,0); p.add(cap);
-    const r=Math.floor(i/8); p.position.set(34+(i%8)*1.5,0.02,9+r*1.6); p.rotation.y=0; embG.add(p); EM.troops.push(p); }
+  for(let i=0;i<16;i++){ const p=MD.soldier({col:olive,legs:0x454c30,seed:700+i,skin:[0x8a6a52,0xa07a5a,0x6a4a3a,0xc89a78][i%4],h:1.74+((i*7)%5)*0.02}); const r=Math.floor(i/8); p.position.set(34+(i%8)*1.5,0.02,9+r*1.6); p.rotation.y=0; embG.add(p); EM.troops.push(p); }
   const tk=MD.truck({kind:'army',color:0x4a5236}); tk.position.set(50,0,31.2); tk.rotation.y=Math.PI; embG.add(tk); EM.troops.push(tk);
   const tk2=MD.truck({kind:'army',color:0x4a5236}); tk2.position.set(28,0,31.2); tk2.rotation.y=Math.PI; embG.add(tk2); EM.troops.push(tk2); }
 
@@ -325,3 +320,44 @@ const OAS={cards:[],seats:[]}; const ONU=V(3000,0,3000); const onuG=new THREE.Gr
 
 /* ---------------------------------------------------------------- FX list */
 const FXL=[...PT.smoke,PT.fire];
+
+/* ---------------------------------------------------------------- K) Río de Janeiro, 2 de septiembre de 1947: despacho con vistas a la bahía, mesa y el tratado */
+const RIO=V(-3000,0,3000); const rioG=new THREE.Group(); rioG.position.copy(RIO); scene.add(rioG); const RI={};
+{ const W=11,D=9,H=4.6; const wood=PM(0x4a2a16,{r:0.45,noise:611,rep:3,bump:0.2,cc:0.25}), wood2=PM(0x5e381e,{r:0.4,noise:613,rep:2,bump:0.15,cc:0.4}), gold=PM(0xb8923e,{r:0.3,m:0.9}), wallM=PM(0xb8a888,{r:0.85,noise:615,rep:3,bump:0.15});
+  const add=(m,x,y,z)=>{ m.position.set(x,y,z); rioG.add(m); return m; };
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(W,D),PM(0x5a3820,{r:0.5,noise:617,rep:8,bump:0.25})); fl.rotation.x=-Math.PI/2; rioG.add(fl); const rug=rbox(6.2,0.02,4.4,0.008,PM(0x6a2a26,{r:0.95,noise:619,rep:12,bump:0.4})); add(rug,0,0.01,0);
+  const ce=new THREE.Mesh(new THREE.PlaneGeometry(W,D),PM(0xc0b49c,{r:0.9})); ce.rotation.x=Math.PI/2; add(ce,0,H,0);
+  for(const s of [-1,1]){ const sw=new THREE.Mesh(new THREE.PlaneGeometry(D,H),wallM); sw.rotation.y=-s*Math.PI/2; add(sw,s*W/2,H/2,0); add(rbox(0.06,1.1,D,0.01,wood),s*(W/2-0.03),0.55,0); }
+  // back wall with one wide balcony opening (3.6 x 3.1) towards the bay
+  const oW=3.6,oH=3.3,z0=-D/2; for(const s of [-1,1]){ const w=(W-oW)/2; const p=new THREE.Mesh(new THREE.PlaneGeometry(w,H),wallM); add(p,s*(oW/2+w/2),H/2,z0); add(rbox(w,1.1,0.06,0.01,wood),s*(oW/2+w/2),0.55,z0+0.03); add(rbox(w,0.07,0.1,0.01,gold),s*(oW/2+w/2),1.13,z0+0.05); }
+  const lin2=new THREE.Mesh(new THREE.PlaneGeometry(oW,H-oH),wallM); add(lin2,0,oH+(H-oH)/2,z0); for(const s of [-1,1]) add(rbox(0.16,oH,0.2,0.03,wood2),s*(oW/2+0.0),oH/2,z0+0.02); add(rbox(oW+0.32,0.2,0.22,0.03,wood2),0,oH+0.1,z0+0.02);
+  // french doors, open outwards; balustrade
+  for(const s of [-1,1]){ const dg=new THREE.Group(); const lw=0.86; dg.add(rbox(0.08,oH-0.1,0.05,0.01,wood2)); dg.children[0].position.set(0.04,oH/2,0); const r2=rbox(0.08,oH-0.1,0.05,0.01,wood2); r2.position.set(lw-0.04,oH/2,0); dg.add(r2); for(const y of [0.12,1.0,1.75,2.5,oH-0.1]){ const b=rbox(lw-0.16,0.06,0.045,0.01,wood2); b.position.set(lw/2,y,0); dg.add(b); }
+    const gl=new THREE.Mesh(new THREE.PlaneGeometry(lw-0.16,oH-0.3),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.12,roughness:0.05,side:THREE.DoubleSide})); gl.position.set(lw/2,oH/2,0); dg.add(gl); dg.position.set(s*(oW/2-0.1),0,z0-0.06); dg.rotation.y=s>0?1.75:Math.PI-1.75; rioG.add(dg); }
+  add(rbox(6,0.2,1.8,0.03,PM(0xb0a898,{r:0.9})),0,-0.1,z0-0.95); add(rbox(5.6,0.1,0.26,0.03,PM(0xb8b0a0,{r:0.85})),0,1.0,z0-1.65); add(rbox(5.6,0.1,0.26,0.03,PM(0xb8b0a0,{r:0.85})),0,0.07,z0-1.65);
+  const bal=new THREE.LatheGeometry([[0.05,0],[0.06,0.04],[0.035,0.1],[0.075,0.3],[0.04,0.55],[0.035,0.68],[0.06,0.78],[0.055,0.83]].map(p=>new THREE.Vector2(...p)),18); const bi=new THREE.InstancedMesh(bal,PM(0xb8b0a0,{r:0.85}),22); const M4=new THREE.Matrix4(); for(let i=0;i<22;i++){ M4.makeTranslation(-2.65+i*0.2524,0.12,z0-1.65); bi.setMatrixAt(i,M4); } rioG.add(bi);
+  // bay: water, Sugarloaf + Morro da Urca, far range
+  const wat=new THREE.Mesh(new THREE.PlaneGeometry(2400,1400),PM(0x4a6a78,{r:0.25,noise:621,rep:60,bump:0.6})); wat.rotation.x=-Math.PI/2; add(wat,0,-26,-740);
+  const hill=(r,h,x,z,sd,k=0.55)=>{ const g=new THREE.CylinderGeometry(1,1,1,64,40,true); const a=g.attributes.position; for(let i=0;i<a.count;i++){ const y=a.getY(i)+0.5, an=Math.atan2(a.getZ(i),a.getX(i)); const pr=Math.pow(Math.max(0,1-Math.pow(y,2.6)),k); const n=1+0.07*Math.sin(an*3+sd)+0.05*Math.sin(an*7+sd*2+y*5)+0.025*Math.sin(an*17+y*23+sd); a.setXYZ(i,Math.cos(an)*r*pr*n,y*h,Math.sin(an)*r*pr*n); } g.computeVertexNormals(); const m=new THREE.Mesh(g,PM(0x5a5a4c,{r:0.95,noise:623+sd,rep:4,bump:1.0})); add(m,x,-27,z); return m; };
+  hill(62,128,-46,-700,1); hill(98,62,62,-680,2,0.62); hill(150,30,-190,-660,3,0.8); for(let i=0;i<7;i++) hill(170+i%3*50,120+((i*53)%90),-640+i*215,-1180-(i%2)*90,4+i,0.75);
+  // desk: moulded top, panelled front, plinth
+  const dk=new THREE.Group(); const T=0.78; RI.T=T; dk.add(rbox(2.3,0.05,1.15,0.015,wood2)); dk.children[0].position.y=T-0.025; const lt=rbox(1.9,0.004,0.8,0.002,PM(0x2a3a2a,{r:0.6,noise:625,rep:6,bump:0.2})); lt.position.y=T+0.001; dk.add(lt); const ap=rbox(2.16,0.12,1.02,0.01,wood); ap.position.y=T-0.11; dk.add(ap);
+  for(const s of [-1,1]){ const pd=rbox(0.52,T-0.25,0.98,0.012,wood); pd.position.set(s*0.8,0.08+(T-0.25)/2,0); dk.add(pd); const pl=rbox(0.58,0.08,1.04,0.015,wood2); pl.position.set(s*0.8,0.04,0); dk.add(pl); for(let k=0;k<3;k++){ const dr=rbox(0.42,0.13,0.02,0.008,wood2); dr.position.set(s*0.8,0.18+k*0.165,0.495); dk.add(dr); const kn=new THREE.Mesh(new THREE.SphereGeometry(0.014,14,10),gold); kn.position.set(s*0.8,0.18+k*0.165,0.515); dk.add(kn); } }
+  rioG.add(shadowAll(dk));
+  // the treaty, spread open: two pages in a leather folder, silk ribbon, wax seal
+  const page=(draw)=>canvasTex(1100,1500,(g,w,h)=>{ g.fillStyle='#d3c9b2'; g.fillRect(0,0,w,h); for(let i=0;i<900;i++){ g.fillStyle=`rgba(110,85,50,${0.02+0.04*rnd(i)})`; g.fillRect(rnd(i+3)*w,rnd(i+9)*h,2+rnd(i)*5,1.5); } draw(g,w,h); });
+  const lines=(g,L,x,y,lh)=>L.forEach((s,i)=>g.fillText(s,x,y+i*lh));
+  const pL=page((g,w,h)=>{ g.fillStyle='#231d16'; g.textAlign='center'; g.font='700 62px Georgia, serif'; lines(g,['TRATADO','INTERAMERICANO DE','ASISTENCIA RECÍPROCA'],w/2,250,86); g.fillRect(w/2-120,500,240,4); g.font='400 42px Georgia, serif'; lines(g,['Río de Janeiro','2 de septiembre de 1947'],w/2,590,62); g.strokeStyle='#231d16'; g.lineWidth=4; g.beginPath(); g.arc(w/2,980,150,0,7); g.stroke(); g.lineWidth=2; g.beginPath(); g.arc(w/2,980,135,0,7); g.stroke(); for(let k=0;k<21;k++){ const a=k/21*Math.PI*2; g.beginPath(); g.arc(w/2+Math.cos(a)*108,980+Math.sin(a)*108,7,0,7); g.fill(); } g.font='700 64px Georgia, serif'; g.fillText('1947',w/2,1002); });
+  const pR=page((g,w,h)=>{ g.fillStyle='#231d16'; g.textAlign='center'; g.textAlign='left'; g.font='400 46px Georgia, serif'; lines(g,['Art. 3.1. Las Altas Partes Contratantes','convienen en que un ataque armado','por parte de cualquier Estado contra','un Estado Americano, será considerado','como un ataque contra todos los','Estados Americanos, y en','consecuencia, cada una de dichas','Partes Contratantes se compromete','a ayudar a hacer frente al ataque...'],110,320,78); RI.mw=s=>g.measureText(s).width; g.strokeStyle='#2a2a3a'; g.lineWidth=4; for(let k=0;k<4;k++){ const y=1160+(k>1?130:0), x=130+(k%2)*460; g.beginPath(); for(let j=0;j<=40;j++){ const u=j/40; g.lineTo(x+u*320,y+Math.sin(u*15+k*2)*20*(1-u*0.5)+Math.sin(u*4+k)*10); } g.stroke(); g.fillRect(x,y+34,340,2); } });
+  const fold=rbox(0.66,0.008,0.46,0.004,PM(0x4a1c18,{r:0.5,cc:0.3,noise:627,rep:5,bump:0.2})); const PG=new THREE.Group(); PG.position.set(0,T+0.003,0.16); rioG.add(PG); RI.PG=PG; fold.position.y=0.004; PG.add(fold); const pw=0.3,ph=pw*1500/1100;
+  [[pL,-1],[pR,1]].forEach(([tx,s])=>{ for(let k=0;k<3;k++){ const st=rbox(pw,0.0016,ph,0.0005,PM(0xc8bea8,{r:0.9})); st.position.set(s*(pw/2+0.006)+k*0.0012,0.0092+k*0.0018,k*0.0008); PG.add(st); } const geo=new THREE.PlaneGeometry(pw,ph,24,1); const a=geo.attributes.position; for(let i=0;i<a.count;i++){ const u=(a.getX(i)*s+pw/2)/pw; a.setZ(i,0.006*Math.pow(1-Math.min(1,Math.max(0,u)),2.0)*0+0.0035*Math.sin(Math.min(1,Math.max(0,u))*Math.PI)); } geo.computeVertexNormals(); const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tx,roughness:0.88,side:THREE.DoubleSide,color:0xcfcbc4})); m.rotation.x=-Math.PI/2; m.position.set(s*(pw/2+0.006),0.0142,0); m.receiveShadow=true; PG.add(m); });
+  // highlight bars on "un ataque armado ... contra todos los Estados Americanos"
+  RI.hl=[]; [[1,104+RI.mw('convienen en que '),116+RI.mw('convienen en que un ataque armado')],[2,102,118+RI.mw('por parte de cualquier Estado contra')],[3,102,118+RI.mw('un Estado Americano, será considerado')],[4,102,118+RI.mw('como un ataque contra todos los')],[5,102,116+RI.mw('Estados Americanos')]].forEach(([r,x0,x1])=>{ const y=320+r*78; const wM=(x1-x0)/1100*pw, m=new THREE.Mesh(new THREE.PlaneGeometry(1,58/1500*ph),new THREE.MeshBasicMaterial({color:0x9ab4d8,transparent:true,blending:THREE.MultiplyBlending,premultipliedAlpha:true,depthWrite:false})); m.rotation.x=-Math.PI/2; m.position.set(0,0.0188,-ph/2+(y-15)/1500*ph); m.userData={x0:0.006+x0/1100*pw,w:wM}; PG.add(m); RI.hl.push(m); });
+  // fountain pen on its stand, ink bottle, blotter rocker, brass lamp, desk calendar
+  const brass=gold, blk=PM(0x121214,{r:0.2,cc:1}); const pen=new THREE.Group(); const pb=new THREE.Mesh(new THREE.LatheGeometry([[0.0008,0],[0.002,0.012],[0.0045,0.022],[0.0055,0.05],[0.0062,0.09],[0.005,0.135],[0.001,0.14]].map(p=>new THREE.Vector2(...p)),18),blk); pen.add(pb); const rg=new THREE.Mesh(new THREE.CylinderGeometry(0.0064,0.0064,0.004,18),brass); rg.position.y=0.082; pen.add(rg); const nb=new THREE.Mesh(new THREE.ConeGeometry(0.0022,0.02,12),brass); nb.rotation.x=Math.PI; nb.position.y=0.008; pen.add(nb); pen.rotation.set(Math.PI/2,0,-0.5); pen.position.set(0.44,T+0.003+0.0062,0.2); rioG.add(shadowAll(pen));
+  const ink=new THREE.Group(); ink.add(rbox(0.3,0.022,0.14,0.006,PM(0x1c1c1e,{r:0.15,cc:1}))); ink.children[0].position.y=0.011; for(const s of [-1,1]){ const bt=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[0.03,0],[0.032,0.01],[0.032,0.04],[0.016,0.05],[0.016,0.058]].map(p=>new THREE.Vector2(...p)),24),new THREE.MeshPhysicalMaterial({color:0x1a2440,roughness:0.05,clearcoat:1})); bt.position.set(s*0.08,0.022,0); ink.add(bt); const lid=cyl(0.02,0.02,0.014,brass,s*0.08,0.087,0,20); ink.add(lid); } ink.position.set(0,T+0.003,-0.32); rioG.add(shadowAll(ink));
+  const lamp=new THREE.Group(); lamp.add(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[0.1,0],[0.1,0.012],[0.05,0.03],[0.014,0.05],[0.011,0.33],[0.018,0.35],[0.0,0.36]].map(p=>new THREE.Vector2(...p)),30),brass)); const shd=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.3,28,1,true,0,Math.PI),new THREE.MeshPhysicalMaterial({color:0x1c4a34,roughness:0.2,clearcoat:0.8,side:THREE.DoubleSide})); shd.rotation.z=Math.PI/2; shd.position.y=0.36; lamp.add(shd); lamp.position.set(-0.86,T+0.003,-0.28); rioG.add(shadowAll(lamp));
+  // chair behind the desk; flags of three signatories flanking the balcony
+  const ch=MD.chair({style:'classic',color:0x5a2018,frame:0x5a3a20,arms:false}); ch.position.set(0,0,-1.25); rioG.add(shadowAll(ch));
+  RI.flags=[]; [['uy',-3.35,1],['br',-2.2,1],['cu',2.2,-1],['ar',3.35,-1]].forEach(([k,x,d],i)=>{ const f=FLG.indoorFlag(k,{h:2.9,L:1.7,dir:d,seed:i}); f.position.set(x,0,z0+0.55); rioG.add(f); RI.flags.push(f); });
+}

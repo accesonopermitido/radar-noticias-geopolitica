@@ -26,3 +26,11 @@ Enlaces:
 
 ## Corrección (30 dic, noche)
 La primera versión publicada tenía dos errores: la portada «Misiles en Cuba: como en 1962» daba por hecho lo que la declaración llama «reported development», y la voz decía que «el continente» vuelve a firmar con Washington, cuando México y Brasil no son miembros y condenaron los ataques (GSM Global News). La versión corregida (38 s) elimina la frase final y cambia la portada a «Cuba, en alerta».
+
+## Versión 3 (30 dic, noche): Pacto de Río
+- Artículo 3.1 del Tratado Interamericano de Asistencia Recíproca (Río de Janeiro, 2 sep 1947): «an armed attack by any State against an American State shall be considered as an attack against all the American States». Yale, Avalon: https://avalon.law.yale.edu/20th_century/decad061.asp
+- Kennedy, 22 oct 1962: pide la reunión del Órgano de Consulta de la OEA «to invoke articles 6 and 8 of the Rio Treaty». Biblioteca Kennedy: https://microsites.jfklibrary.org/cmc/oct22/doc5.html
+- Voto de la OEA y abstención de Uruguay (sin instrucciones; al día siguiente cambió a sí): CFR https://www.cfr.org/blog/twe-remembers-oas-endorses-quarantine-cuba-cuban-missile-crisis-day-eight ; una abstención, FRUS doc. 49.
+- Texto en español del artículo 3 que se ve en el documento: comprobado palabra por palabra en https://es.wikisource.org/wiki/Tratado_Interamericano_de_Asistencia_Rec%C3%ADproca
+- El despacho de la escena es una recreación, no la sala real de la firma.
+- Se ha quitado de la voz la cita de Trump («nunca pedirá permiso») para dejar sitio al tratado.

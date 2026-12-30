@@ -1,19 +1,17 @@
-# Textos: Escudo de las Américas firma sobre Cuba
+# Textos · Escudo de las Américas y Cuba (versión 3, 49 s)
 
 ## TikTok
-Trump y los países del Escudo de las Américas firman en Mar-a-Lago una declaración sobre los supuestos drones y misiles de Cuba. En 1962, la OEA ya respaldó a Kennedy contra los misiles de la isla.
+Trump y los países del Escudo de las Américas firman una declaración sobre los supuestos drones y misiles de Cuba. El precedente: el Pacto de Río de 1947, que Kennedy invocó en 1962.
 #cuba #trump #escudodelasamericas #geopolitica #noticias
 
 ## Instagram
 Trump y el Escudo de las Américas firman una declaración sobre Cuba.
 
-Fue anoche en Mar-a-Lago, un día después de los ataques de EE. UU. sobre La Habana. Trump se sentó entre Milei y Bukele; también estaban los presidentes de Bolivia, Guyana, Panamá y República Dominicana, y la primera ministra de Trinidad y Tobago.
+Fue el martes en Mar-a-Lago, un día después de los ataques de EE. UU. sobre La Habana. El texto recoge la preocupación de Washington por el supuesto desarrollo de drones y misiles en Cuba y pide al régimen que no escale la violencia. Cuba responde que está en plena alerta de combate.
 
-El texto reconoce la preocupación de Washington por el supuesto desarrollo de drones y misiles en Cuba y pide al régimen que no escale la violencia. Trump: «Estados Unidos nunca pedirá permiso para defenderse». Cuba responde que su ejército está en plena alerta de combate.
+El tratado cero: el Pacto de Río, firmado el 2 de septiembre de 1947. Su artículo 3 dice que un ataque armado contra un Estado americano se considera un ataque contra todos. El 22 de octubre de 1962, Kennedy lo invocó por los misiles soviéticos en Cuba. Al día siguiente, la OEA respaldó su cuarentena naval: todos a favor menos Uruguay, que se abstuvo porque aún no tenía instrucciones.
 
-El tratado cero: 23 de octubre de 1962. En plena crisis de los misiles, la OEA respalda la cuarentena naval de Kennedy. Todos a favor menos Uruguay, que se abstiene porque aún no tiene instrucciones de su gobierno.
-
-¿Estamos ante una nueva crisis de los misiles?
+¿Crees que la región debe apoyar a Washington frente a Cuba? Te leo en comentarios.
 #cuba #trump #escudodelasamericas #crisisdelosmisiles #geopolitica #tratadocero
 
 ## YouTube Shorts
@@ -22,11 +20,11 @@ Títulos (elige uno):
 2. TRUMP SEÑALA A CUBA #Shorts
 
 Descripción:
-Trump y los países del Escudo de las Américas firman en Mar-a-Lago una declaración sobre los supuestos drones y misiles de Cuba. En 1962, la OEA ya respaldó la cuarentena naval de Kennedy, con la única abstención de Uruguay. ¿Estamos ante una nueva crisis de los misiles?
+Trump y los países del Escudo de las Américas firman una declaración sobre los supuestos drones y misiles de Cuba. En 1962, Kennedy ya invocó el Pacto de Río de 1947 por los misiles soviéticos en la isla. ¿Debe la región apoyar a Washington?
 
 Suscríbete a @tratadoceroYT para entender cada crisis desde el tratado que la explica.
 
-Fuentes: GSM Global News, Fox News, ANI, INVC, Defence24, CFR, FRUS (Departamento de Estado).
+Fuentes: GSM Global News, Fox News, ANI, CFR, Biblioteca Kennedy, Yale (Proyecto Avalon).
 #cuba #escudodelasamericas #geopolitica
 
 ## Hora recomendada

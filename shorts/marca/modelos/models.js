@@ -642,3 +642,22 @@ export function truck({ kind = 'army', color = null } = {}) {
   g.userData = { wheels, R, beacons, len: 7.3 };
   return shadows(g);
 }
+
+/* soldado en uniforme de campaña: human() + guerrera con faldón, cinturón con hebilla, cuello, bolsillos, botonadura, hombreras, gorra con visera y estrella, botas altas */
+export function soldier({ col = 0x4a5236, legs = null, seed = 1, skin = null, h = 1.76, star = 0xa8202a } = {}) {
+  const p = human({ outfit: 'casual', top: col, legs: legs ?? col, seed, female: false, skin, h, style: 'short' }); const S = h / 1.76; const k = new THREE.Group(); p.add(k); const hy = 0.93;
+  const dk = new THREE.Color(col).multiplyScalar(0.8).getHex(); const cm = mat(col, { roughness: 0.82, side: THREE.DoubleSide }), dm = mat(dk, { roughness: 0.85 }), lm = mat(0x2a2018, { roughness: 0.5, clearcoat: 0.3 }), br = mat(0xa88a44, { roughness: 0.35, metalness: 0.8 }), bm = mat(0x141414, { roughness: 0.4, clearcoat: 0.4 });
+  const el = (pts, m, zs = 0.66) => { const g = new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), 36); g.scale(1, 1, zs); return new THREE.Mesh(g, m); };
+  const sk = el([[0.157, 0.2], [0.178, 0.06], [0.2, -0.06], [0.206, -0.1], [0.202, -0.102]], cm, 0.7); sk.position.y = hy; k.add(sk);
+  const bl = el([[0.154, 0.178], [0.166, 0.18], [0.166, 0.224], [0.154, 0.226]], lm, 0.68); bl.position.y = hy; k.add(bl); k.add(rb(0.052, 0.046, 0.01, 0.004, br, 0, hy + 0.202, 0.166 * 0.68 + 0.003));
+  const zf = y => { const P = [[0.2, 0.15], [0.34, 0.168], [0.44, 0.185], [0.52, 0.19]]; for (let i = 0; i < P.length - 1; i++) if (y <= P[i + 1][0]) return (P[i][1] + (P[i + 1][1] - P[i][1]) * (y - P[i][0]) / (P[i + 1][0] - P[i][0])) * 0.62; return 0.117; };
+  k.add(rb(0.026, 0.3, 0.006, 0.002, dm, 0, hy + 0.375, zf(0.375) + 0.003)); k.children.at(-1).rotation.x = 0.07;
+  for (let i = 0; i < 5; i++) { const y = 0.26 + i * 0.058; const b = cy(0.0065, 0.0065, 0.004, br, 0, hy + y, zf(y) + 0.0085, 12); b.rotation.x = Math.PI / 2; k.add(b); }
+  for (const s of [-1, 1]) { const xx = 0.082, y = 0.39, z = zf(y) * Math.sqrt(1 - (xx / 0.176) ** 2); const pk = new THREE.Group(); pk.add(rb(0.08, 0.085, 0.012, 0.004, cm, 0, 0, 0)); pk.add(rb(0.084, 0.03, 0.007, 0.003, dm, 0, 0.034, 0.007)); const bt = cy(0.0055, 0.0055, 0.004, br, 0, 0.026, 0.012, 10); bt.rotation.x = Math.PI / 2; pk.add(bt); pk.position.set(s * xx, hy + y, z + 0.002); pk.rotation.y = s * 0.36; k.add(pk);
+    const cl = rb(0.062, 0.03, 0.012, 0.004, dm, s * 0.036, hy + 0.583, 0.068); cl.rotation.set(-0.5, s * 0.5, s * -0.35); k.add(cl);
+    const sh = rb(0.05, 0.01, 0.075, 0.004, dm, s * 0.165, hy + 0.556, 0); sh.rotation.z = -s * 0.42; k.add(sh); k.add(cy(0.047, 0.047, 0.03, cm, s * 0.236, hy - 0.035, 0.036, 18));
+    const bo = cy(0.062, 0.056, 0.2, bm, s * 0.095, 0.17, 0.003, 18); k.add(bo); const wl = cy(0.066, 0.066, 0.02, bm, s * 0.095, 0.27, 0.003, 18); k.add(wl); }
+  const hd = new THREE.Group(); hd.position.set(0, hy + 0.755, 0.012); k.add(hd); const cap = cy(0.122, 0.112, 0.085, cm, 0, 0.098, -0.004, 30); hd.add(cap); hd.add(cy(0.1135, 0.113, 0.022, dm, 0, 0.064, -0.004, 30)); const vz = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.118, 0.008, 28, 1, false, -1.05, 2.1), dm); vz.scale.z = 1.5; vz.position.set(0, 0.057, 0.0); vz.rotation.x = 0.16; hd.add(vz);
+  const st = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.007 : 0.017; st[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } const sm = new THREE.Mesh(new THREE.ExtrudeGeometry(st, { depth: 0.003, bevelEnabled: false }), mat(star, { roughness: 0.4 })); sm.position.set(0, 0.106, 0.1165); hd.add(sm);
+  shadows(p); return p;
+}
