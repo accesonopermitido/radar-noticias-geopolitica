@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tratado Cero · Riad · Taif 1934</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#070A10; }
+  canvas#gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+  #fade { position:absolute; inset:0; background:#070A10; opacity:0; }
+  #vig { position:absolute; left:0; right:0; top:120px; height:420px; background:linear-gradient(180deg,rgba(7,10,16,0) 0%,rgba(7,10,16,.62) 28%,rgba(7,10,16,.62) 62%,rgba(7,10,16,0) 100%); }
+  #caps { position:absolute; left:60px; right:60px; top:230px; height:170px; display:flex; align-items:center; justify-content:center; text-align:center;
+          font:800 70px/1.08 'Barlow', sans-serif; color:#fff; letter-spacing:-.005em;
+          text-shadow:0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+  #caps span { opacity:.38; }
+  #caps span.on { opacity:1; }
+  #caps span.k { position:relative; display:inline-block; padding:2px 16px 4px; margin:0 -12px; border:4px solid transparent; border-radius:3px; line-height:1.02; }
+  #caps span.k.on { margin:0 4px; color:#fff; background:rgba(9,18,34,.92); border-color:#3D8BFF; text-shadow:none; box-shadow:0 6px 22px rgba(0,0,0,.55); }
+  #caps span.k.on::before, #caps span.k.on::after { content:''; position:absolute; width:16px; height:16px; border-radius:50%; background:#3D8BFF; border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.6); }
+  #caps span.k.on::before { left:-13px; top:-13px; }
+  #caps span.k.on::after { right:-13px; bottom:-13px; }
+  #wm { position:absolute; left:0; right:0; top:1468px; text-align:center; font:700 34px/1 'Barlow Condensed', sans-serif; letter-spacing:.14em;
+        color:rgba(242,239,232,.82); text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  #end img { width:600px; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="fade"></div>
+<div id="vig"></div>
+<div id="end"><img src="logo.svg" alt="Tratado Cero, geopolítica en mapas"></div>
+<div id="caps"></div>
+<div id="wm"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { HQ, rbox, PM, glowM, noiseTex, Fire, Smoke, windowsTex } from './hq.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js'; import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+await document.fonts.load('800 70px Barlow'); await document.fonts.load('700 40px "Barlow Condensed"'); await document.fonts.load('800 40px "Barlow Condensed"');
+await document.fonts.load('600 40px "IBM Plex Mono"'); await document.fonts.load('500 40px "IBM Plex Mono"');
+const CFG = await (await fetch('timeline.json')).json();   // beat times + result text (set from the voice)
+const T = CFG.T;
+
+const HANDLE = new URLSearchParams(location.search).get('h') || '@TRATADOCERO';
+document.getElementById('wm').textContent = HANDLE;
+
+/* ================= Cuba · aviones de EE. UU. (atardecer naranja, low-poly) ================= */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>0.5-0.5*Math.cos(Math.PI*clamp(x));
+const eout=x=>Math.sin(Math.PI/2*clamp(x));
+const mix=(a,b,x)=>a+(b-a)*x;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const rnd=(i)=>{ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); };
+
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0xe9905a,80,420);
+const cam=new THREE.PerspectiveCamera(50,1080/1920,0.1,1500);
+const hq=HQ(renderer,scene,cam,{env:0.55,bloom:0.55,bloomRadius:0.5,threshold:1.25});
+const hemi=new THREE.HemisphereLight(0xffd2a8,0x3a2a4a,1.1); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffc48a,2.2); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:260}); sun.shadow.bias=-0.0006; scene.add(sun); scene.add(sun.target);
+const skyU={top:{value:new THREE.Color(0x3b3a78)},mid:{value:new THREE.Color(0xf08a4b)},bot:{value:new THREE.Color(0xffc27a)}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+  vertexShader:`varying vec3 vd; void main(){ vd=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform vec3 top,mid,bot; varying vec3 vd; void main(){ float y=vd.y; vec3 c= y>0.06? mix(mid,top,smoothstep(0.06,0.55,y)) : mix(bot,mid,smoothstep(-0.05,0.06,y)); gl_FragColor=vec4(c,1.0); }`}));
+scene.add(sky);
+const sunDisc=new THREE.Mesh(new THREE.CircleGeometry(34,40),new THREE.MeshBasicMaterial({color:new THREE.Color(0xfff0c0).multiplyScalar(2.2),fog:false,toneMapped:false})); scene.add(sunDisc);
+
+const M=(color,o={})=>new THREE.MeshStandardMaterial(Object.assign({color,roughness:0.6,metalness:0.05,flatShading:false},o));
+const shadowAll=o=>{ o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }); return o; };
+const box=(w,h,d,m,x=0,y=0,z=0)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); b.position.set(x,y,z); return b; };
+const cyl=(r1,r2,h,m,x=0,y=0,z=0,seg=10)=>{ const c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m); c.position.set(x,y,z); return c; };
+const glow=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c,toneMapped:false},o));
+const dark=M(0x1d1f26);
+
+function flagTex(kind){ const cv=document.createElement('canvas'); cv.width=190; cv.height=100; const g=cv.getContext('2d');
+  if(kind==='us'){ for(let i=0;i<13;i++){ g.fillStyle=i%2?'#fff':'#b22234'; g.fillRect(0,i*100/13,190,100/13+1); } g.fillStyle='#3c3b6e'; g.fillRect(0,0,76,54); }
+  else if(kind==='ir'){ ['#239f40','#ffffff','#da0000'].forEach((c,i)=>{ g.fillStyle=c; g.fillRect(0,i*33.4,190,34); }); g.fillStyle='#da0000'; g.beginPath(); g.arc(95,50,9,0,7); g.fill(); }
+  else if(kind==='in'){ ['#ff9933','#ffffff','#138808'].forEach((c,i)=>{ g.fillStyle=c; g.fillRect(0,i*33.4,190,34); }); g.strokeStyle='#000080'; g.lineWidth=3; g.beginPath(); g.arc(95,50,12,0,7); g.stroke(); }
+  const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t; }
+const flag=(kind,w=2,h=1.05)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:flagTex(kind),side:THREE.DoubleSide}));
+
+/* canvas label plane (billboard) */
+function label(txt,{size=120,color='#ffffff',bg='rgba(9,18,34,.92)',border='#3D8BFF',font='800 {s}px "Barlow Condensed"',sub=null,subColor='#9fe9ff',dots=true}={}){
+  // the box always wraps both lines with padding; text shrinks to fit, never the box edge
+  const w=1024, h=sub?400:256;
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false,fog:false});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w/h,1),mat); mesh.renderOrder=10;
+  mesh.draw=(t1=txt,s1=sub)=>{ g.clearRect(0,0,w,h); const maxW=w-150;
+    let ms=Math.round(size*1.3); g.font=font.replace('{s}',ms); while(g.measureText(t1).width>maxW && ms>40){ ms-=4; g.font=font.replace('{s}',ms); } const tw=g.measureText(t1).width;
+    let ss=Math.round(ms*0.4), sw=0; if(s1){ g.font='700 '+ss+'px "IBM Plex Mono"'; while(g.measureText(s1).width>maxW && ss>18){ ss-=2; g.font='700 '+ss+'px "IBM Plex Mono"'; } sw=g.measureText(s1).width; }
+    const padX=44, padY=26, gap=s1?14:0;
+    const bw=Math.max(tw,sw)+padX*2, bh=ms*0.92+(s1?gap+ss*1.1:0)+padY*2, x0=(w-bw)/2, y0=(h-bh)/2;
+    if(bg){ g.fillStyle=bg; g.fillRect(x0,y0,bw,bh); g.lineWidth=8; g.strokeStyle=border; g.strokeRect(x0,y0,bw,bh);
+      if(dots){ for(const [dx,dy] of [[x0,y0],[x0+bw,y0+bh]]){ g.beginPath(); g.arc(dx,dy,15,0,7); g.fillStyle='#fff'; g.fill(); g.beginPath(); g.arc(dx,dy,10,0,7); g.fillStyle=border; g.fill(); } } }
+    g.textAlign='center'; g.textBaseline='middle';
+    g.fillStyle=color; g.font=font.replace('{s}',ms); g.fillText(t1,w/2,y0+padY+ms*0.48);
+    if(s1){ g.font='700 '+ss+'px "IBM Plex Mono"'; g.fillStyle=subColor; g.fillText(s1,w/2,y0+padY+ms*0.92+gap+ss*0.55); }
+    tex.needsUpdate=true; };
+  mesh.draw(); (hq.overlay||scene).add(mesh); return mesh; }
+function bill(m,pos,frac,op){ const d=cam.position.distanceTo(pos); const wv=2*d*Math.tan(cam.fov*Math.PI/360)*cam.aspect;
+  m.position.copy(pos); m.quaternion.copy(cam.quaternion); m.scale.setScalar(Math.max(0.0001,frac*wv/m.geometry.parameters.width)); m.material.opacity=op; m.visible=op>0.005; }
+/* ocean: smooth, glossy, reflects the environment */
+const oceanMat=new THREE.MeshPhysicalMaterial({color:0x14506a,roughness:0.12,metalness:0.0,clearcoat:0.6,clearcoatRoughness:0.15,transmission:0,flatShading:false});
+const oceanGeo=new THREE.PlaneGeometry(900,900,180,180); oceanGeo.rotateX(-Math.PI/2);
+const OB=oceanGeo.attributes.position.array.slice();
+const ocean=new THREE.Mesh(oceanGeo,oceanMat); ocean.receiveShadow=true; scene.add(ocean);
+const wH=(x,z,t)=>Math.sin(x*0.09+t*1.3)*0.25+Math.cos(z*0.11+t*1.1)*0.22+Math.sin((x+z)*0.05+t*0.7)*0.2+Math.sin(x*0.31+z*0.27+t*2.1)*0.05;
+function waves(t){ const a=oceanGeo.attributes.position.array; for(let i=0;i<a.length;i+=3) a[i+1]=wH(OB[i],OB[i+2],t); oceanGeo.attributes.position.needsUpdate=true; oceanGeo.computeVertexNormals(); }

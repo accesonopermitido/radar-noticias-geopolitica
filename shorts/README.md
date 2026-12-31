@@ -145,8 +145,16 @@ Los mejores fueron «EE. UU. ha atacado Cuba. Y rompe una promesa de 1962» (36.
 ## Banderas y uniformes (desde el 30 dic, petición del usuario)
 
 - **Banderas**: siempre con `marca/modelos/flags.js` + `marca/modelos/flags/*.png` (diseño oficial, dominio público, paquete npm `svg-country-flags`; para otro país, copiar su PNG de 1000 px). `await loadFlags([...])` al empezar. `outdoorFlag(código, alto, ancho)` para exterior (tela que ondea, dobladillos, driza, anillas, base con tornillos) y `wave(bandera, t)` en cada fotograma. `indoorFlag(código,{h,L,dir,seed})` para salas: colgada RECTA y extendida de una varilla de latón, con la bandera entera a la vista, pliegues suaves, flecos dorados, cordón, borlas, lanza y base. **Nunca caída en diagonal ni «mirando para abajo»** (rechazado por el usuario el 30 dic): cada país se tiene que reconocer de un vistazo. Nunca láminas planas ni banderas dibujadas a mano. Se tienen que VER en el plano, y ser las de los países de la noticia y de la época.
+- **Bandera saudí** (y cualquiera con texto): la tela vista por detrás sale en espejo. Con el mástil a la izquierda usa `outdoorFlag('sa',…)` sin girar; con el mástil a la derecha, `outdoorFlag('sam',…)` con `rotation.y=Math.PI` (el PNG ya está invertido). En salas, `sa34m` (diseño de 1934) con `dir:-1`. La cámara nunca debe ver la otra cara. También hay `ye` (Yemen) y `ye27` (Reino de Yemen, 1927).
 - **Soldados**: `MD.soldier({col, legs, seed, skin, star})` (guerrera, cinturón, bolsillos, gorra y botas), no `human()` de un solo color.
 - **Subtítulos**: el resultado de ElevenLabs trae los tiempos de cada palabra; `caps.py` del Short 2026-12-30-escudo-americas-cuba los usa directamente (`words.json`).
+
+## Modelos y trucos añadidos el 31 dic (Riad)
+
+- `MD.arabMan({thobe, bisht, head:'ghutra'|'turban', check, jambiya, jacket, pose})`, `MD.ballisticMissile`, `MD.samLauncher`, `MD.twistTower`, `MD.tugBoat` (remolcador para llenar el agua del primer término) y `MD.transom(spec, material)` (cierra la popa de cualquier `hullSpec`).
+- **Línea de puntos en el horizonte**: sale cuando un suelo, calzada o acera de miles de metros es una sola pieza y pasa por detrás de la cámara. Subdivídelos en tramos de unos 20 m (`PlaneGeometry(14.5,3000,1,150)`, `BoxGeometry(9,0.18,3000,1,1,150)`).
+- **Mar o suelo vacío en primer término**: pon un objeto real que pase por ahí (remolcadores con estela, vehículo guía, conos).
+- Ciudad vista desde el aire: miles de casas bajas con `InstancedMesh` y torres solo junto a la avenida.
 
 ## Normas completas de imagen y revisión (las usa la tarea diaria)
 
