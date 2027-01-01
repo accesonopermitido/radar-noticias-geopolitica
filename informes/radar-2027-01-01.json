@@ -1,0 +1,2044 @@
+{
+ "fecha": "2027-01-01",
+ "generado": "2027-01-01T05:57:34.080462+00:00",
+ "noticias_totales": 547,
+ "fuentes_caidas": [
+  [
+   "Real Instituto Elcano",
+   "HTTPError: HTTP Error 403: Forbidden"
+  ]
+ ],
+ "avisos": [
+  "GDELT no responde hoy: la tracción se calcula sin esa señal en el resto de conflictos."
+ ],
+ "emergentes": [
+  [
+   "Turquia",
+   10
+  ],
+  [
+   "Mexico",
+   10
+  ],
+  [
+   "Francia",
+   7
+  ],
+  [
+   "Reino unido",
+   6
+  ],
+  [
+   "Hungria",
+   3
+  ],
+  [
+   "Australia",
+   2
+  ],
+  [
+   "Alemania",
+   2
+  ],
+  [
+   "Espana",
+   2
+  ]
+ ],
+ "semana": {
+  "dias": 7,
+  "desde": "2026-12-26",
+  "hasta": "2027-01-01",
+  "recomendado": {
+   "id": "cuba-eeuu",
+   "nombre": "Cuba – EE. UU.",
+   "nota": 25.21,
+   "media": 23.7,
+   "dias_con_noticias": 7,
+   "dias_video_largo": 7,
+   "tendencia": 0,
+   "carril_hoy": "VÍDEO LARGO",
+   "total_hoy": 24,
+   "menciones_semana": 883
+  },
+  "shorts": [
+   {
+    "id": "iran-golfo",
+    "nombre": "Irán – Golfo – Ormuz",
+    "nota": 22.61,
+    "media": 21,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 4,
+    "tendencia": 1.6,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 22,
+    "menciones_semana": 258
+   },
+   {
+    "id": "ucrania-rusia",
+    "nombre": "Ucrania – Rusia",
+    "nota": 24.16,
+    "media": 22.6,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 6,
+    "tendencia": 0.4,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 22,
+    "menciones_semana": 586
+   },
+   {
+    "id": "china-taiwan",
+    "nombre": "China – Taiwán – Mar de China Meridional",
+    "nota": 20.82,
+    "media": 19.9,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 1,
+    "tendencia": 1,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 20,
+    "menciones_semana": 52
+   }
+  ],
+  "ranking": [
+   {
+    "id": "cuba-eeuu",
+    "nombre": "Cuba – EE. UU.",
+    "nota": 25.21,
+    "media": 23.7,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 7,
+    "tendencia": 0,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 24,
+    "menciones_semana": 883
+   },
+   {
+    "id": "ucrania-rusia",
+    "nombre": "Ucrania – Rusia",
+    "nota": 24.16,
+    "media": 22.6,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 6,
+    "tendencia": 0.4,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 22,
+    "menciones_semana": 586
+   },
+   {
+    "id": "iran-golfo",
+    "nombre": "Irán – Golfo – Ormuz",
+    "nota": 22.61,
+    "media": 21,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 4,
+    "tendencia": 1.6,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 22,
+    "menciones_semana": 258
+   },
+   {
+    "id": "israel-gaza-libano",
+    "nombre": "Israel – Gaza – Líbano",
+    "nota": 21.38,
+    "media": 19.7,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 6,
+    "tendencia": 0.5,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 19,
+    "menciones_semana": 337
+   },
+   {
+    "id": "china-taiwan",
+    "nombre": "China – Taiwán – Mar de China Meridional",
+    "nota": 20.82,
+    "media": 19.9,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 1,
+    "tendencia": 1,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 20,
+    "menciones_semana": 52
+   },
+   {
+    "id": "venezuela-caribe",
+    "nombre": "Venezuela – Caribe – EE. UU.",
+    "nota": 18.79,
+    "media": 18.3,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 2,
+    "tendencia": 0.1,
+    "carril_hoy": "vigilar",
+    "total_hoy": 16,
+    "menciones_semana": 78
+   },
+   {
+    "id": "mar-rojo",
+    "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
+    "nota": 18.29,
+    "media": 18.3,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": 0,
+    "carril_hoy": "vigilar",
+    "total_hoy": 17,
+    "menciones_semana": 45
+   },
+   {
+    "id": "india-pakistan",
+    "nombre": "India – Pakistán – Cachemira",
+    "nota": 17.88,
+    "media": 17.1,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 1,
+    "tendencia": 0.7,
+    "carril_hoy": "VÍDEO LARGO",
+    "total_hoy": 20,
+    "menciones_semana": 52
+   },
+   {
+    "id": "artico",
+    "nombre": "Ártico – Groenlandia",
+    "nota": 16.74,
+    "media": 18.8,
+    "dias_con_noticias": 6,
+    "dias_video_largo": 0,
+    "tendencia": -1,
+    "carril_hoy": "vigilar",
+    "total_hoy": 18,
+    "menciones_semana": 7
+   },
+   {
+    "id": "guerra-comercial",
+    "nombre": "Guerra comercial – aranceles – tierras raras",
+    "nota": 16.59,
+    "media": 16.3,
+    "dias_con_noticias": 7,
+    "dias_video_largo": 0,
+    "tendencia": 0.4,
+    "carril_hoy": "vertical reactivo",
+    "total_hoy": 18,
+    "menciones_semana": 41
+   }
+  ]
+ },
+ "short_del_dia": {
+  "id": "cuba-eeuu",
+  "nombre": "Cuba – EE. UU.",
+  "nota": 27.0,
+  "total_hoy": 24,
+  "carril_hoy": "VÍDEO LARGO",
+  "subida": 0,
+  "motivos": [
+   "pico de búsquedas o de noticias en el mundo",
+   "lo cubren 18 fuentes distintas"
+  ],
+  "titulares": [
+   {
+    "titulo": "La \"Guerra de todo el pueblo\": el plan de resistencia militar con el que Cuba fía su supervivencia frente a EEUU - Libertad Digital",
+    "fuente": "Google News ES (conflictos)",
+    "enlace": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQdGYtQWV2cWNxVENnaHRMR0lDanlWdUhNbG9GMVJBeTZ4STBzb3BnWlpJYzdaMGZ3eFpTbU5FZEZsMjMwREFFQk4xdThYOHdQdHk1QnA2M2RfWTFlLXpid20xQWVkR1gzbjBKZXg3elBSUEZNc1JBNENNS1lQdVJ2THJVdkV2Y0ltTnJ1OHBPd3VTSVpuR21TZVJmU1kxSW9DZks0WWhrOE1Fcnk5aW1rUmZPbmtoeWE5NlhyRmpqR2p4Vjd3VUtzTTlJTDhqejIwaE04MUNNbGhDRUVrZHZzQmxjZUJ1UHlnSVhBM1JFRkRKZF9ERTh6dkpMVEdzQdIBiAJBVV95cUxPY1ZkbUVtX1NQWm5nMHh3Rk03UHg3QmVHczV2aGlCbTNhU1RXNWpRMzdqR0RrU0UwY2g4OG96bnJJbzY5elV5NTVENUFIQjlmX3ZSaTE4WHpJME9ONUJsYWRYYzhqTV9IYmVRaEJ6UkVjZ0pwX3BIYkZiT0NxcUt3ckw3X0ZSSEpZc3ItM0lELUVpQkppZUl3cEtXQlZZQmI2WEtOOEtTTlNBQTFPbTFKcGNkOXdNU3E0S2JKWmcwbVU3Nll0cERBUS1NU0dPaXI2WjA4MUxMRXMzSi14MTczTU5BVnpsRFJ2YUtsaHhjSVpfMVVrb1pHY3M3eVpzcGt0Rm83bU51cVQ?oc=5"
+   },
+   {
+    "titulo": "Los cubanos despiden el año con el temor de nuevos ataques de EEUU - SWI swissinfo.ch",
+    "fuente": "Google News España (Internacional)",
+    "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLWJJT2ZFRGN6T3NMLWhWelYwSVFnRlM5VF9iTzMxUURmWFFKS3IzQ3VpZFZrbElseGUzVG14UG55MTJPNmhOenp1ZDAzNkVoOHVOajJhX3h0YldvVWw4V09HWkVUbHlocVJOMk4zR2NPRWQ3YWowRnlXY1AxbEVnS3BWRUJUYXlwT2t2V3UyZFZYSC11YXpOU1dLQldsM0twRDcwbWFtdkY0OWNDYmc?oc=5"
+   },
+   {
+    "titulo": "Restricciones Aéreas por el Conflicto entre Estados Unidos y Cuba Demoran 44 Operaciones en el Aeropuerto de Cancún - Diario CAMBIO 22 - Península Libre - Diario CAMBIO22",
+    "fuente": "Google News MX (conflictos)",
+    "enlace": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPUDBlYVk2NW1GVjhWY3EwS2d3b2xPS1dvaVFqYVF2YzZSN2ZBR3NVZmx5Z0xSN3ZLdG1Rbm9nN09BR2RQOW14V29CRkhmQUhFUmpELUVOMmdrYWROYjdqNDhuZEctc0pOcFVrNnktbmRxekFFVWFZSHp4OFNHX2dmMGVfRzRBUVZwQ3dmN05Pa29MZ2ZBME5ueGluaFZmLUd0T2c4WW5Fc1pXM1gzYm9SeTJuaFVyVURTWnlSaTNmMnBYTGRoR3BZSmlodEllZTY5MXlITWNST1NpZw?oc=5"
+   }
+  ],
+  "alternativas": [
+   {
+    "id": "india-pakistan",
+    "nombre": "India – Pakistán – Cachemira",
+    "nota": 26.0,
+    "total_hoy": 20,
+    "carril_hoy": "VÍDEO LARGO",
+    "subida": 2,
+    "motivos": [
+     "la tracción sube (+2.0 frente a los días anteriores)",
+     "pico de búsquedas o de noticias en el mundo",
+     "lo cubren 9 fuentes distintas"
+    ],
+    "titulares": [
+     {
+      "titulo": "At least 60 dead after avalanche buries Kashmir village",
+      "fuente": "BBC World",
+      "enlace": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "titulo": "At least 60 dead after avalanche buries Kashmir village - BBC",
+      "fuente": "Google News Estados Unidos (Internacional)",
+      "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBNTdWZnJPejYyNi02TEtUV2h6LWR2TFdsN3g1VS1TaE9mRGhIUVdVZXdBNnFSWC1sVjcxRlpJeF9KejdwSkR4RUNUNUUxMDZaTDRyLTF6a2VLQ2s?oc=5"
+     },
+     {
+      "titulo": "Pakistan says 23 soldiers, 45 fighters killed in two provinces - Al Jazeera",
+      "fuente": "Google News Estados Unidos (Internacional)",
+      "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRlpVMlU1LWh0NDF5MVRUQXU1Yy1UWWlJZVdFRWtlT0dSQmNHSnZ1WHV3Z3pOeC10aHV3YVE1MTB5dHp5d1RZZmItZjR6aXlhbUpqVmpWTEZrSE1JczJIVHZsQVNRWTBmUEJFN0tKQmJXRUpZb01kaFozUFhLR1BFb1B4QnFfNE9nTjRXWkhzZTVjQ2tkYUs0TXZ0V054Vlk0UjdZbjdR0gGrAUFVX3lxTE5XTktrejl5ZHo2LXlPUDFHZThzYTdBR2tkT3VicUkzMTdObWNnSHpkY3Y5U2l3VkVlQnBHdkNqYldMdkVORW0xRnctR2VnZDhsRkVyUzFxemExR1h2QnFsTGNXRmF3Q1JLNG1fWjltWGJUQ2NDOTR3eWFFaEtsTkthdDlZUGVmbDBuVXhfWk5DOFpqenhxLXk2TjNXajZ3clBNWWR4amQxMGVuWQ?oc=5"
+     }
+    ]
+   },
+   {
+    "id": "israel-gaza-libano",
+    "nombre": "Israel – Gaza – Líbano",
+    "nota": 24.5,
+    "total_hoy": 19,
+    "carril_hoy": "VÍDEO LARGO",
+    "subida": 1.67,
+    "motivos": [
+     "la tracción sube (+1.7 frente a los días anteriores)",
+     "pico de búsquedas o de noticias en el mundo",
+     "lo cubren 15 fuentes distintas"
+    ],
+    "titulares": [
+     {
+      "titulo": "Gaza y Cisjordania: continúan los ataques mortales y la violencia contra los palestinos",
+      "fuente": "Noticias ONU",
+      "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542347"
+     },
+     {
+      "titulo": "Gaza families live in dire conditions as world ushers in New Year",
+      "fuente": "Al Jazeera",
+      "enlace": "https://www.aljazeera.com/video/newsfeed/2027/1/1/gaza-families-live-in-dire-conditions-as-world-ushers-in-new-year?traffic_source=rss"
+     },
+     {
+      "titulo": "Israel: Netanyahu sigue sin desalojar un departamento financiado por el estado",
+      "fuente": "France 24 Español",
+      "enlace": "https://www.france24.com/es/video/20270101-israel-netanyahu-sigue-sin-desalojar-un-departamento-financiado-por-el-estado"
+     }
+    ]
+   }
+  ]
+ },
+ "conflictos": [
+  {
+   "id": "cuba-eeuu",
+   "nombre": "Cuba – EE. UU.",
+   "puntuacion": {
+    "traccion": 5,
+    "audiencia": 5,
+    "alcance": 0.764,
+    "cuotas_mercado": {
+     "es": 1.0,
+     "mx": 1.0,
+     "us": 0.051,
+     "uk": 0.135,
+     "fr": 0.191,
+     "it": 0.206,
+     "pt": 0.038,
+     "de": 0.026
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 4,
+    "total": 24,
+    "carril": "VÍDEO LARGO",
+    "menciones": 69,
+    "fuentes": 18,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 2.98,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Most Read War on the Rocks Articles of 2026",
+     "resumen": "As we bid farewell to 2026, it’s time to pause and reflect on which stories resonated most with War on the Rocks readers this year. 2026 opened with the American seizure of Nicolás Maduro in Venezuela, soon followed by war with Iran. It closed out with a new conflict in the Caribbean, with American forces going into action against Cuba in the final days of a busy year. The earlier events dominated",
+     "enlace": "https://warontherocks.com/most-read-war-on-the-rocks-articles-of-2026/",
+     "fecha": "2026-12-31T20:15:38+00:00",
+     "fuente": "War on the Rocks",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "EN DIRECT, Nouvel An 2027 | Discours du président, vœux des candidats, célébrations… Revivez les temps forts en France et à travers le monde - Le Monde.fr",
+     "resumen": "EN DIRECT, Nouvel An 2027 | Discours du président, vœux des candidats, célébrations… Revivez les temps forts en France et à travers le monde Le Monde.fr Derniers développements : le monde accueille 2027, Cuba en alerte, marées humaines à Rio et Paris Orange Actualités EN DIRECT Nouvel An : La France bascule en 2027, Macron reconnaît n’avoir « pas tout réussi » en dix ans... 20 Minutes EN IMAGES. A",
+     "enlace": "https://news.google.com/rss/articles/CBMi5gJBVV95cUxPenAzTXRuQ2hXdjAtOTlPRzVlOUlneXdlN0dadm40dEhtUDdNX0c4Qm94NGZNZUxxbldZTnc1N2hFMktLaUF2d3I3RTU0WDdjaDBBT0lqdGVtc3NCX0pHRjhOY3VjZnR2aWxHY3VObFU4QUxmXzk4SDZIOV9WMXA1X3M5QmpxUGdia2NpNFRlbFNqUHdzR3pPMVJKbVZMaXFzbTVQX2JJUmJXY2hvUkhXRUxtZHhwM2VuVllfOFpuZVd2R3VvRWRmVDBEM0Y2TGVwcjVrQ0R0TXVfdHdtN3JfdDhveWlJbXVGZmswRmRIXzYzT0ZMb3RGMWhWZVZTRDhTRUwyaHljeHYzXzY1SWZnX0U5YTROWXhoZEZPNHkyZDN6Mll0WG03czZLQ3RnUElJQVZGcGQwbGNSaEpYYUlXV3lYQnBhdTVMRHdiRndkWklnTWd5cU8tRE1SRFRvR1FpTDYtZTd3?oc=5",
+     "fecha": "2027-01-01T05:50:34+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "La \"Guerra de todo el pueblo\": el plan de resistencia militar con el que Cuba fía su supervivencia frente a EEUU - Libertad Digital",
+     "resumen": "La \"Guerra de todo el pueblo\": el plan de resistencia militar con el que Cuba fía su supervivencia frente a EEUU Libertad Digital",
+     "enlace": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQdGYtQWV2cWNxVENnaHRMR0lDanlWdUhNbG9GMVJBeTZ4STBzb3BnWlpJYzdaMGZ3eFpTbU5FZEZsMjMwREFFQk4xdThYOHdQdHk1QnA2M2RfWTFlLXpid20xQWVkR1gzbjBKZXg3elBSUEZNc1JBNENNS1lQdVJ2THJVdkV2Y0ltTnJ1OHBPd3VTSVpuR21TZVJmU1kxSW9DZks0WWhrOE1Fcnk5aW1rUmZPbmtoeWE5NlhyRmpqR2p4Vjd3VUtzTTlJTDhqejIwaE04MUNNbGhDRUVrZHZzQmxjZUJ1UHlnSVhBM1JFRkRKZF9ERTh6dkpMVEdzQdIBiAJBVV95cUxPY1ZkbUVtX1NQWm5nMHh3Rk03UHg3QmVHczV2aGlCbTNhU1RXNWpRMzdqR0RrU0UwY2g4OG96bnJJbzY5elV5NTVENUFIQjlmX3ZSaTE4WHpJME9ONUJsYWRYYzhqTV9IYmVRaEJ6UkVjZ0pwX3BIYkZiT0NxcUt3ckw3X0ZSSEpZc3ItM0lELUVpQkppZUl3cEtXQlZZQmI2WEtOOEtTTlNBQTFPbTFKcGNkOXdNU3E0S2JKWmcwbVU3Nll0cERBUS1NU0dPaXI2WjA4MUxMRXMzSi14MTczTU5BVnpsRFJ2YUtsaHhjSVpfMVVrb1pHY3M3eVpzcGt0Rm83bU51cVQ?oc=5",
+     "fecha": "2027-01-01T04:40:07+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Los cubanos despiden el año con el temor de nuevos ataques de EEUU - SWI swissinfo.ch",
+     "resumen": "Los cubanos despiden el año con el temor de nuevos ataques de EEUU SWI swissinfo.ch Colombia queda como el único apoyo de Estados Unidos en el Consejo de Seguridad tras el ataque a Cuba EL PAÍS Así te hemos contado la última hora sobre el ataque de EEUU a Cuba el 29 de diciembre de 2026 elDiario.es Cuba reclama \"firmeza\" a la ONU frente a EE.UU. y se presenta en \"plena disposición\" de combate si c",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLWJJT2ZFRGN6T3NMLWhWelYwSVFnRlM5VF9iTzMxUURmWFFKS3IzQ3VpZFZrbElseGUzVG14UG55MTJPNmhOenp1ZDAzNkVoOHVOajJhX3h0YldvVWw4V09HWkVUbHlocVJOMk4zR2NPRWQ3YWowRnlXY1AxbEVnS3BWRUJUYXlwT2t2V3UyZFZYSC11YXpOU1dLQldsM0twRDcwbWFtdkY0OWNDYmc?oc=5",
+     "fecha": "2027-01-01T04:35:57+00:00",
+     "fuente": "Google News España (Internacional)",
+     "idioma": "es",
+     "tipo": "mercado",
+     "mercado": "es"
+    },
+    {
+     "titulo": "Restricciones Aéreas por el Conflicto entre Estados Unidos y Cuba Demoran 44 Operaciones en el Aeropuerto de Cancún - Diario CAMBIO 22 - Península Libre - Diario CAMBIO22",
+     "resumen": "Restricciones Aéreas por el Conflicto entre Estados Unidos y Cuba Demoran 44 Operaciones en el Aeropuerto de Cancún - Diario CAMBIO 22 - Península Libre Diario CAMBIO22",
+     "enlace": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPUDBlYVk2NW1GVjhWY3EwS2d3b2xPS1dvaVFqYVF2YzZSN2ZBR3NVZmx5Z0xSN3ZLdG1Rbm9nN09BR2RQOW14V29CRkhmQUhFUmpELUVOMmdrYWROYjdqNDhuZEctc0pOcFVrNnktbmRxekFFVWFZSHp4OFNHX2dmMGVfRzRBUVZwQ3dmN05Pa29MZ2ZBME5ueGluaFZmLUd0T2c4WW5Fc1pXM1gzYm9SeTJuaFVyVURTWnlSaTNmMnBYTGRoR3BZSmlodEllZTY5MXlITWNST1NpZw?oc=5",
+     "fecha": "2027-01-01T04:10:22+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Con ley de 1954, iría Trump contra simpatizantes de Cuba en Estados Unidos; sigue el minuto a minuto - UnoTV",
+     "resumen": "Con ley de 1954, iría Trump contra simpatizantes de Cuba en Estados Unidos; sigue el minuto a minuto UnoTV EEUU mantiene conversaciones extremadamente buenas con Cuba, según Donald Trump DW.com Donald Trump afirma que Marco Rubio mantiene conversaciones “extremadamente positivas” con Cuba tras su ataque Univision Habla Rubio con nieto de Raúl Castro tras ataque a Cuba Reforma Marco Rubio: ¿Por qué",
+     "enlace": "https://news.google.com/rss/articles/CBMic0FVX3lxTE10MHhsX3RqT1FXWXRKeEV3S09pQ0VOTERHTVdON0pwSGd1Z0dUTUhOMFdaN1RWblNmN0Nva2JQWGJxUUU4Zmd5d0l5ZHBMMTVXandCM0NhZ0lhcnNyQWFVeENZSlM3TUN4OVNWUmgtUVNnVDQ?oc=5",
+     "fecha": "2027-01-01T03:18:43+00:00",
+     "fuente": "Google News México / LatAm (Internacional)",
+     "idioma": "es",
+     "tipo": "mercado",
+     "mercado": "mx"
+    },
+    {
+     "titulo": "Donald Trump dit s'attendre à ce que la famille Castro quitte Cuba - Le Figaro",
+     "resumen": "Donald Trump dit s'attendre à ce que la famille Castro quitte Cuba Le Figaro « Je pense qu’ils vont partir »… Trump parie sur l’exil des Castro de Cuba 20 Minutes Toute l’info en 2 minutes : Trump évoque des discussions avec Cuba, Menconi abattu, 35 millions de piratages potentiels Yahoo Actualités Donald Trump promet de débarrasser l'hémisphère occidental de ses ennemis NHKニュース Trump n'écarte pas",
+     "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaHBLTFEyb0YtYmRpVG1acjhlRF8td24wYVdCWEg0MTZ6ekgteGJseW9VSEpnQ2JtdWtDaXpHNFFDdDA0NU02MnR5c0F1bU5DcUlLQmd0WFc4cms1Vk9yTFdwZkg5MG5jMXJ4OHFYTFdjRHhqQ2FOdm1JWWhxaXozOFRBaTZZTWJQVTAtSU5xRTZyWHlZMWdPdkNqc1RxazlqOVNNOTZ5VEZsSV9hS2E0X1UtZw?oc=5",
+     "fecha": "2027-01-01T03:02:21+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Trump, 'la famiglia Castro? Immagino che lascerà Cuba' - ANSA",
+     "resumen": "Trump, 'la famiglia Castro? Immagino che lascerà Cuba' ANSA Visualizza altri titoli e punti di vista su Google News",
+     "enlace": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOVHgtSXF3TV80LXo0eHlLRGJCa3NaS005TU81aDdIdHYxX1JpUzZqc3cwSmdiaEJ0d1BldVFLaHJWTllOdUlNTjlQUlJDLWFsaWpfd1JPc2ZVMHVabFJ5dm5CSjB2WlRzdVpIeElJekxRZmxQdXBidGkzbV9BeElNZlgweVlZMXVtb3VSWjktRWZVdFFMTnpmay1KZzZmZndQUzZyMUw1XzlldGpVSERPSUg1Mzl4M2lfczZhQkZ1S1hXb0syb3ZuVk5kNzBVQVdLeWFaSlppajFhWHdi?oc=5",
+     "fecha": "2027-01-01T02:54:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Kim Jong Un urges Cuba to ‘safeguard its sovereignty’ following US strikes",
+     "resumen": "North Korean leader backs Havana after US attack and praises advances in Pyongyang’s missile defence capabilities.",
+     "enlace": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss",
+     "fecha": "2027-01-01T02:47:11+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Usa-Cuba, l'attacco di Trump a L'Avana: le ultime notizie | Iran: «Non abbiamo fornito droni a Cuba» | Trump: «Mi aspetto che i Castro lascino Cuba» - Corriere della Sera",
+     "resumen": "Usa-Cuba, l'attacco di Trump a L'Avana: le ultime notizie | Iran: «Non abbiamo fornito droni a Cuba» | Trump: «Mi aspetto che i Castro lascino Cuba» Corriere della Sera La via del dialogo, nonostante tutto Vatican News La mente della guerra cubana. Stephen Miller si sta imponendo, all'ombra di Trump HuffPost Italia La diplomazia dei Papi per Cuba, che aprì la stagione del disgelo, è un riferimento",
+     "enlace": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPU2FrREtTa2h1VU9DYWl5MUJkU3ZCYnhqM3pYRzd2RHVtdnM4TExKRURjeTFMNG9yVEE5T3k1Vk4weW9ycjFIWW1XRl9NT0hYSFp3UWJmYVc5dE54NHFIZmhpWklEZEFOZW0wZDd1SmlIUDVtU3JkMUFCc0xpUHppV2RmZFF6dHEteGpSeXZCaWtZWW9JenRHc0pfQTlTZW9nQlA0RDNsQkExVUVDem55OU9oRnpUSDd3SHR0dnJGYmE5VDNYVGJOeTg5Qm9NNnR1eHBnYUx1U3loSEdvZFBqN0ltTkFpTUxfdVdN0gHwAUFVX3lxTFBqRVQ3NDBTeTFjWkVEaDdQWGlBTzJLUGoydFZ2OXJqdnNHSDhLRnVOU3JzY1VTbEJkUnRWSThCeGVQR0tqcVVveFZsRkdxYzJXWkpEY1hlbnNqel9CT0hURjBBTzI4Rk44dWt4cFQzeUpZUHlaT2dFVUJSOGxsajMzekwwdWhva1ZCWnBsWFdDRFdKS1RaSjY5d2E2RlN3eDItMFRaNGhtZTlwSnBoeUlPTVBicjdwdzlBSUI4UVA1ODlJWTd1UnhZVnFtQVpNaFB1a005OThhMWNmUEFZYm50eEdEX2lHSjl4NElIUTc2dQ?oc=5",
+     "fecha": "2027-01-01T02:38:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Trump triggers Cold War-era anti-communist law to target ties to Cuba",
+     "resumen": "Presidential memo says US attorney general will determine how to apply the 1954 Communist Control Act.",
+     "enlace": "https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba?traffic_source=rss",
+     "fecha": "2027-01-01T02:18:25+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Donald Trump desempolvó polémica ley de la Guerra Fría que amenaza a los aliados del régimen cubano - Revista Semana",
+     "resumen": "Donald Trump desempolvó polémica ley de la Guerra Fría que amenaza a los aliados del régimen cubano Revista Semana",
+     "enlace": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNbWNPZ1lhTHFLZE4tUU4yQUNyY05aRjVmT1hobWJoS2NDNzljSWtEcUJfT2hUODdPTkVrd3RBbFBOT0hjRGpoV3F5SEdpcTlYMVRidjloWlg3UUlBR09UWUdqOHhTTjVoYkREcVI3SVljZ0FPMGxCa1dHNXNLcVJZelNQV1NxRVY4Zk9qUU1oOWtlQWJULUpPUnJFVHJMMFduT2VDaktIR2VEUGpNemxKU3h0UE1ma2RDWC1WRzBWLTI1ZDBsRl9UdzJPM01fVHRkamNqbG9wSW9OQllmS2RZQzlfR0NIQXgtWlVCRUhDWHc0R3NkRndYcTVWXzdJd9IBgwJBVV95cUxPNjkwT2hSU2NyRFBBNU9iNXNJS3pnaHdqRE9acHhkT0pUQVRYcVp3OEdkVkJMQ0FMeG9qRVJIUU8zYm5Ud0tjR3d4VkJ6blNkS000eDFGbTFtRXAtN0JZMjYzVlN3N05NalhjMGI0NDJHa2RoUFZRTHYwN0NvZlBTa0d1ZTZiVE1CRkljSklHVGdZWU9oTklVU210d0t4d3NVMHQ0M1pwcVAwTUZsME5PNGZPZDJGTjdDTHg0b3BfUWYwNDFIMXJuZ1BJLVgwMUdPNWxBSEN6U0djZlBMTUNnVjBDZUdGODRsS3Y0Nnh6WnM2Y3ZuZjVVRlZuaENDNTdzZTlr?oc=5",
+     "fecha": "2027-01-01T02:01:32+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "ucrania-rusia",
+   "nombre": "Ucrania – Rusia",
+   "puntuacion": {
+    "traccion": 5,
+    "audiencia": 5,
+    "alcance": 0.769,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.333,
+     "uk": 0.216,
+     "fr": 0.191,
+     "it": 0.206,
+     "pt": 0.077,
+     "de": 0.263
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 2,
+    "total": 22,
+    "carril": "VÍDEO LARGO",
+    "menciones": 80,
+    "fuentes": 18,
+    "gdelt_ratio": 4.68,
+    "wikipedia_ratio": 1.06,
+    "alertas_graficas": 2
+   },
+   "titulares": [
+    {
+     "titulo": "Update 382 – IAEA Director General Statement on Situation in Ukraine",
+     "resumen": "Country: Ukraine Source: International Atomic Energy Agency The Zaporizhzhya Nuclear Power Plant (ZNPP) this week lost off-site power twice in one day, highlighting the growing vulnerability of the electricity grid the plant depends on for nuclear safety and security during the military conflict, IAEA Director General Rafael Mariano Grossi said. That vulnerability was also evident elsewhere in Ukr",
+     "enlace": "https://reliefweb.int/report/ukraine/update-382-iaea-director-general-statement-situation-ukraine",
+     "fecha": "2026-12-31T13:03:06+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Ucrania: el Alto Comisionado pide respetar la tregua de Año Nuevo",
+     "resumen": "El llamamiento llega después de que los recientes ataques rusos a gran escala contra las infraestructuras energéticas de Ucrania hayan agravado considerablemente las condiciones de vida de la población en pleno invierno. Uno de ellos dañó instalaciones eléctricas y dejó sin suministro a unos 420.000 hogares en el norte, el este y el sur del país.",
+     "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542348",
+     "fecha": "2026-12-31T12:00:00+00:00",
+     "fuente": "Noticias ONU",
+     "idioma": "es",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Ukraine Needs Assessment - Final Report (September-November 2026)",
+     "resumen": "Country: Ukraine Source: Finn Church Aid Please refer to the attached file. EXECUTIVE SUMMARY Between September and November 2026, FCA conducted a multi-sectoral Needs Assessment (NA 2026) in Chernihiv, Kharkiv, Dnipro, Sumy, Poltava and Odesa to understand the education, psychosocial and protection needs of children, their teachers and families. FCA led the assessment with technical support from ",
+     "enlace": "https://reliefweb.int/report/ukraine/ukraine-needs-assessment-final-report-september-november-2026",
+     "fecha": "2026-12-31T11:56:41+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "UNHCR Ukraine Operational Update - 11 December 2026",
+     "resumen": "Country: Ukraine Source: UN High Commissioner for Refugees Please refer to the attached file. OPERATIONAL CONTEXT & HIGHLIGHTS: • Throughout November, the Russian Federation (RF) continued large-scale missile and drone attacks across Ukraine, repeatedly targeting energy, transport and other critical infrastructure and causing significant casualties. According to the UN HRMMU, at least 337 civilian",
+     "enlace": "https://reliefweb.int/report/ukraine/unhcr-ukraine-operational-update-11-december-2026",
+     "fecha": "2026-12-31T10:03:31+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "What Europe’s Far Right Shift Means for Ukraine, the EU and Collective Security",
+     "resumen": "This week on War & Peace , guest host Fabienne Hara speaks with Rosa Balfour, director of Carnegie Europe, about what the rise of Europe’s far right could mean for support for Ukraine and EU foreign and security policy ahead of a major election year.",
+     "enlace": "https://www.crisisgroup.org/pod/europe/european-union/what-europes-far-right-shift-means-ukraine-eu-and-collective-security",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "¿De qué negociaciones me está usted hablando? Por qué la paz en Ucrania es más difícil que nunca - El Confidencial",
+     "resumen": "¿De qué negociaciones me está usted hablando? Por qué la paz en Ucrania es más difícil que nunca El Confidencial",
+     "enlace": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNMXJRR3dYWkR1c2ZNV3BQZ3AtU0g5R2tyN3FmVTRqY2RPYTliS2Z3M09UX0pEVmlDLWczZ1hVMC1rSGY3YmszeEFVRWpfZXk0ZUFyQzlzTTVrS2FkMFpNcTlSV1A1UWtmY0FpbEJyZGZDZVNEVVZKWUlNWHpoblVmWW9Dc01Udm00eFhIQ0ZFNEpaOThTYTVQYmc4RUF5MktsblB6M1VlSmw2N2FaeHgyWDJSOXM5dTFkd3ZFZnlnaHg2SHFweVNqMw?oc=5",
+     "fecha": "2027-01-01T04:00:00+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "'No lo hagan': mexicano herido en la guerra Rusia - Ucrania pide apoyo para regresar - xeu.mx",
+     "resumen": "'No lo hagan': mexicano herido en la guerra Rusia - Ucrania pide apoyo para regresar xeu.mx",
+     "enlace": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNT212ejVCbXBDaTBVYXB1V09kMktfU1VyU3F4a2IyWlEzbG03cm8zSGFWTG1SSFZGX3hxdkt1UFpZOHI3LXBZT3g5YWlBdWVQQkltaXNfanpsWFBFYW9BRHlieHlrV0doSmhVdnpfX0tTMDF3cHNtd2JGbERaYjJXUXNrejlLUjZBdlhnWU9XdG4zZTNNemh6blFlREhQU1RBVTdvTnhTNmdRSEVCYnMwZQ?oc=5",
+     "fecha": "2027-01-01T03:36:00+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Pour 2027, Zelensky tacle Trump et promet de battre la « poule russe » - 20 Minutes",
+     "resumen": "Pour 2027, Zelensky tacle Trump et promet de battre la « poule russe » 20 Minutes EN DIRECT, guerre en Ukraine : Volodymyr Zelensky appelle les Ukrainiens à rester unis et à œuvrer pour protéger leur mémoire à l’occasion du Nouvel An Le Monde.fr «Même blessée, l’Ukraine reste une lionne» : le message de résistance de Zelensky dans ses vœux du Nouvel An Le Figaro Volodymyr Zelensky affirme que l'Uk",
+     "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUDlIQzM0Q2NJU1E0Zm8xeFJxU2FlV1U4djhENWwzSXI5YmViZDA3SHdyS3MtMFhXeW54VmM5dk0zN1B4a3JublpMdndYaUpQa0VGRlltTGg4cTRFeUphWDRiTGdyZ09qbXRZanVQMjRWWGtXSHVfZFlobFppRG1xUHZEVXUwaktYOGptNE1pVnJIbEdlYjJSZ3g0Vzc5aXpWTGhjcHUzVWNKRjhMdnJ1SEFEYnl2MERzMWY3aGl2UkVTN2NkWjAxRS1B?oc=5",
+     "fecha": "2027-01-01T01:52:00+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "European leaders address war, economic challenges in New Year messages",
+     "resumen": "From Ukraine to Italy, leaders call for greater security and reflect on the financial pressures facing households.",
+     "enlace": "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages?traffic_source=rss",
+     "fecha": "2027-01-01T01:05:39+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Russia, Ukraine mark the New Year after trading accusations of breaking their truce - Reuters",
+     "resumen": "Russia, Ukraine mark the New Year after trading accusations of breaking their truce Reuters Russian Offensive Campaign Assessment, December 30, 2026 Institute for the Study of War Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce The New York Times World in Brief: Another holiday truce between Russia and Ukraine; Trump considers fresh strikes on Iran The Economist Ukraine war bri",
+     "enlace": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUHQ5YnQ0MUxpdTU2azRjMk1XcjJhT0NSN0M1S1JYQjZsdUxQUHFXT2cyQlFRNF9maGN6Zlg2TnJBVFRNRXVVU0NiR0VBQS1pRjd6ZUZhWG9xekFNRkloYXNVUGhrcnlsSllMckpLTjhhaE84MzhPRzF0U29tOHNRM0xwRFE2TC1lOU5VdnZRYUNZYjFHeFRzUW5pSXNaT0tVQ2pKRTRJVnhZNmxLa29JZndfTTl2cGNXdWl3?oc=5",
+     "fecha": "2027-01-01T00:31:08+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "México busca localizar y repatriar a connacionales afectados por la guerra en Rusia y Ucrania - Periódico Enfoque",
+     "resumen": "México busca localizar y repatriar a connacionales afectados por la guerra en Rusia y Ucrania Periódico Enfoque",
+     "enlace": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOT0h5RWYzUS1BM0ZwN0xSNlNkcmx0WmxBeDI2SGE1dXJ6dWMyR2llYWctc25lOU9rbC1fZHJ1N2hVR0tIMlg2R0ZCRDJGcC1MYzludUVrZlhNX3lrZjBpNWNZNlVDV2pyejVhS01zRmxYX2FYVE1uSWVvTE5aRkJkb3oxWFZ5VEhVY0NVUUVIaUJQY29qT01SVnZzQ2c5NFRKNjI3dVhKNkVEMlljMGJvaV9vYjdqZk84bWlmWUo1R2h3aHoxRGZMUjZzVUJjLTJFQnMzWdIB2gFBVV95cUxQY2hGTm5nNlVkaER3b0RoT21qWndVQnpLX1M0dWtOc2dLdEU1a0lXZEVnR2NSZnJrRWg3ZGQwM3cyaFpnODJiWGtMdHJDcTVGM3AyY0ZuMkp1Y3ZkeTM4LUJlWmQwdHpsYmNyRUNPNXkxa1Z1ZDJ4YkYzUG5IdW45S1JFZDI2WFFINVVjRHB3dVlVQjV5YnBXX2E3ZVpNS3l5d1BlQTM5ejF6UXNQTkM0OFFOOXRDMTljN1dGR0RSaHU1Y2dsWmF0UVhsaS1VMFI0cnZ3bXVyUF83QQ?oc=5",
+     "fecha": "2027-01-01T00:30:08+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Chinese engines are powering new wave of Russian drones, experts say - The Guardian",
+     "resumen": "Chinese engines are powering new wave of Russian drones, experts say The Guardian Russia’s New Attack Drones Run on Chinese-Made Jet Engines, Investigation Finds UNITED24 Media Russia hands Putin power to regulate internet, IT and telecoms by decree IntelliNews Telefly engines for Russian Geran-4 drones sold as snow-clearing equipment UkrMedia News Most Engines in Russian Jet-Powered Drones Are Ma",
+     "enlace": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONHkyWVFaNUpaRDQtNk54Y1ZXdFM2WXJ0OHkyc0VFTGphMTN4RGs1a3pudTMtXy1waFl3bEEzZVMwOU9xbmlvTF9hVFF2aUY5dTNsYUxqRmttTWF3TXAzbWRieXlCWldIcmlZSTAwWVRLRVNwemQ5RjFVTERTZVlVbHZFTUR2UzNtS240aFc4aw?oc=5",
+     "fecha": "2026-12-31T23:30:00+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    }
+   ]
+  },
+  {
+   "id": "iran-golfo",
+   "nombre": "Irán – Golfo – Ormuz",
+   "puntuacion": {
+    "traccion": 5,
+    "audiencia": 4,
+    "alcance": 0.534,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.077,
+     "uk": 0.108,
+     "fr": 0.043,
+     "it": 0.147,
+     "pt": 0.0,
+     "de": 0.053
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 3,
+    "total": 22,
+    "carril": "VÍDEO LARGO",
+    "menciones": 64,
+    "fuentes": 15,
+    "gdelt_ratio": 4.22,
+    "wikipedia_ratio": 1.34,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Most Read War on the Rocks Articles of 2026",
+     "resumen": "As we bid farewell to 2026, it’s time to pause and reflect on which stories resonated most with War on the Rocks readers this year. 2026 opened with the American seizure of Nicolás Maduro in Venezuela, soon followed by war with Iran. It closed out with a new conflict in the Caribbean, with American forces going into action against Cuba in the final days of a busy year. The earlier events dominated",
+     "enlace": "https://warontherocks.com/most-read-war-on-the-rocks-articles-of-2026/",
+     "fecha": "2026-12-31T20:15:38+00:00",
+     "fuente": "War on the Rocks",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "The U.S. and Iran Are at a Stalemate. Here’s a Solution.",
+     "resumen": "",
+     "enlace": "https://www.crisisgroup.org/opd/middle-east-north-africa/iran/us-and-iran-are-stalemate-heres-solution",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Iran-Krieg: Donald Trump wettert gegen Teheran und vertagt Angriff - Spiegel",
+     "resumen": "Iran-Krieg: Donald Trump wettert gegen Teheran und vertagt Angriff Spiegel Konflikt zwischen USA und Iran: Plant Trump neue Angriffe gegen Iran? taz.de Israel verbessert Abwehrsystem Iron Dome Jüdische Allgemeine Liveblog zu Nahost: Berichte: Kriegsgefahr steigt erneut – Ölpreis zieht an - Politik - SZ.de SZ.de Krisentreffen: Trump erwägt neue Angriffe auf Iran – Teheran warnt: „Wir sind bereit fü",
+     "enlace": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPamMxWllFRTk0bktZY1UzakQ2T2szY1NqX2x3WDhxaWtoblVHTnlHZGNnaGpuWTdDV2ZJc1paYXhuYW4xOXRPSm44alNaZjFCZHVHMTFPZ2R6WGtja1FxUzdpSXRsWFg3OWlJYkZ6bzQxYjlrTldCamxkb3N0QnVYalJMY0JXQ1M0bTF2V1U3U3o4MFBHa2RfLXJOckVKaUM3eE12WWV2T3h5c210d0VnYmkyRmdodnBuR3VybHkwRXVUdGhXdGd6SnY3RXMyM3Fw?oc=5",
+     "fecha": "2027-01-01T04:24:00+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "Trump raises US auto tariffs on Canada in trade war escalation - BBC",
+     "resumen": "Trump raises US auto tariffs on Canada in trade war escalation BBC World in Brief: America’s new tariffs on Canadian cars; Trump walks back threats against Iran The Economist Trump to hit Canadian cars with 35% tariff in escalation of trade war Financial Times Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war The Guardian Trump hits Canada with 35% auto tariffs. Ame",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1RmtzX1h2TnA3QTVSYkpBZDVHTk9wS0F0OHhBYWUtZ0k1Q3BfbGZ6STY4RHlyVXM5T051UEduZlVINDJBNHYxNTZhMG1BWENDWGpmbGZRVXpZNUU?oc=5",
+     "fecha": "2027-01-01T04:10:27+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Trump: 'Nuovi attacchi all'Iran? Nulla di imminente' - ANSA",
+     "resumen": "Trump: 'Nuovi attacchi all'Iran? Nulla di imminente' ANSA “Esplosioni in Iran”, ma gli Usa negano il raid. Trump: no attacco imminente ma si comportano male la Repubblica Guerra Iran-Usa e Israele, le notizie in diretta | Arabia Saudita: «Intercettato missile Houthi» Corriere della Sera I giornali statunitensi scrivono che Trump sta valutando nuovi bombardamenti sull’Iran Il Post Fonte Iran a Cnn:",
+     "enlace": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNNnhUYm1GUjA3XzZWV1RNNWdld0RWSmxtTjZqSWN5S3hGZGpZNzVXX1p0S1VpM2dlS3Q1d2lZQ1JRbG1MOTRYMVpzcGtVNVhFSS1OQmxqdnJNSDZucnhmMUJfb1pFZWI1OEVXM3NLN1k0VEIyZDUyVHJPeU1zWlQ1X2dCS2JQRGo1ZzhJSTdVZ0NVaWpiSDJpOXFQel9FSFlJZTY1czZKVGh0SExlb2YtY2dVaVFETk0zN1FoOUNsRnJGUnpweEI0OGUzR3N6Unk4bDNDQklmb3pNSUVKdTNhQXk4aGNkcnBUSk5HZkRMNNIB9AFBVV95cUxOcEtOT2w4ZTVhZ3dEWlI3VElydFFIYXRna0VoUkJ4U3VfRDVFRzR3N3lVNE1JcVppOHpiTUE1VXNDemg5ektqdmJSN2hLNmJiX0U5VkJlR1B1VkU2VWI2dG9VNDJWRzdtTnlmM2dEUExTYUlaY25IVERNMXhRWkJodnhZWkdXYk1oZ2MyR2g2RlJnSGIzQVpVR1RWaVM5Y0Z0bWtobVNnYi1BdXFuSnc0Q2pzU2VRWGw0bVRTT0NLOWJ4MHJaZVM2TzNaT1A0MG0tcW1OajJpUTNvUjdjeTZWdTVlOTV1c0FZTHVSUHFpdUY0MHdk?oc=5",
+     "fecha": "2027-01-01T03:36:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Trump says ‘nothing imminent’ planned on Iran, Tehran warns ‘ready for war’ - Al Jazeera",
+     "resumen": "Trump says ‘nothing imminent’ planned on Iran, Tehran warns ‘ready for war’ Al Jazeera Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes BBC FTSE 100 equals its best annual streak ever; oil price jumps 6% as Trump ‘weighs fresh attacks on Iran’ – as it happened The Guardian Oil and Treasury yields jump as Trump weighs new strikes on Iran Financial Times Iran says it",
+     "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPd3htcVFMQ2o4R2lDRlFhUHVjOExYd1Uzell0VEpXTFpvZV9zWTRXVTVzVDA0NXFxR2E1dVpDemFhQWNyZE5XRHdGZ2QxdjF3SFhta0NwUTg2TzZDY1kzQlFWZlN6QVF6cTVPQVc5eDdla2E0bU1SMUladXVTSVBfclM1Z3ZwOG9LYU1WTUY4UHIyM0lHLUZLSUctOVB6UFZiTzI2U1JWeGhyTzRxZ2dzOHRhSdIBuAFBVV95cUxPVWJjZXhBTF9ORXhMQlVJVHk3aHhfVGN0WE13T1ZQWVd0RE5hMDlmM2ljU20zd1Z5VlZqTmg0S1h0T3VwY0ZDYjRGZXBGT1BvLWpwT3NXNVdrblZJOF9zcEVkaWp3S24yY0JJUVZEQ1llQWdLeTFlUUtSdHZ5ZUtkT3VLWDNGSGFMOTgzS1pleWVYMi1GU0E5bTRFTG1xWDViR2h0RC1QeFlzTlczeVlRTlA3dzdUOXBh?oc=5",
+     "fecha": "2027-01-01T03:32:56+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "Recuento 2026 | La guerra contra Irán y la batalla por el estrecho de Ormuz - Aristegui Noticias",
+     "resumen": "Recuento 2026 | La guerra contra Irán y la batalla por el estrecho de Ormuz Aristegui Noticias",
+     "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOOE1RRm1EVjU2NzF1WlFOcGxlWFhBQWtWbVppbExoNC1kZTBWblJjTFVEY3JBOEhPXzFIcWtWVEh3TXVQLXpkRUM3TXl1blVHOVY2dTNNZndiMmdPSkF4NXAzVGFtOWg3amlJb09mSzAtWVJBM1FtSDhMVzhHZkZlSlRaUjBJeF9icnN5QlB4bTNON002SktYYlc3TnBQQkVmRU8yeXA2VWxpWmFIbVoxUHN0NkxoQQ?oc=5",
+     "fecha": "2027-01-01T03:06:00+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks - Reuters",
+     "resumen": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks Reuters",
+     "enlace": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+     "fecha": "2027-01-01T02:59:49+00:00",
+     "fuente": "Google News EN (Reuters/AP)",
+     "idioma": "en",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Usa-Cuba, l'attacco di Trump a L'Avana: le ultime notizie | Iran: «Non abbiamo fornito droni a Cuba» | Trump: «Mi aspetto che i Castro lascino Cuba» - Corriere della Sera",
+     "resumen": "Usa-Cuba, l'attacco di Trump a L'Avana: le ultime notizie | Iran: «Non abbiamo fornito droni a Cuba» | Trump: «Mi aspetto che i Castro lascino Cuba» Corriere della Sera La via del dialogo, nonostante tutto Vatican News La mente della guerra cubana. Stephen Miller si sta imponendo, all'ombra di Trump HuffPost Italia La diplomazia dei Papi per Cuba, che aprì la stagione del disgelo, è un riferimento",
+     "enlace": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPU2FrREtTa2h1VU9DYWl5MUJkU3ZCYnhqM3pYRzd2RHVtdnM4TExKRURjeTFMNG9yVEE5T3k1Vk4weW9ycjFIWW1XRl9NT0hYSFp3UWJmYVc5dE54NHFIZmhpWklEZEFOZW0wZDd1SmlIUDVtU3JkMUFCc0xpUHppV2RmZFF6dHEteGpSeXZCaWtZWW9JenRHc0pfQTlTZW9nQlA0RDNsQkExVUVDem55OU9oRnpUSDd3SHR0dnJGYmE5VDNYVGJOeTg5Qm9NNnR1eHBnYUx1U3loSEdvZFBqN0ltTkFpTUxfdVdN0gHwAUFVX3lxTFBqRVQ3NDBTeTFjWkVEaDdQWGlBTzJLUGoydFZ2OXJqdnNHSDhLRnVOU3JzY1VTbEJkUnRWSThCeGVQR0tqcVVveFZsRkdxYzJXWkpEY1hlbnNqel9CT0hURjBBTzI4Rk44dWt4cFQzeUpZUHlaT2dFVUJSOGxsajMzekwwdWhva1ZCWnBsWFdDRFdKS1RaSjY5d2E2RlN3eDItMFRaNGhtZTlwSnBoeUlPTVBicjdwdzlBSUI4UVA1ODlJWTd1UnhZVnFtQVpNaFB1a005OThhMWNmUEFZYm50eEdEX2lHSjl4NElIUTc2dQ?oc=5",
+     "fecha": "2027-01-01T02:38:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Irán asegura que está listo para una guerra con Estados Unidos - Quinta Fuerza",
+     "resumen": "Irán asegura que está listo para una guerra con Estados Unidos Quinta Fuerza",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9xeWNpS1pSelRXOGE0ZnNweHdNdDU1emVjTm9vOEFCQXFEa1RNMmkxODJGRElSSXFQTDFya0ZzZDU0aVc0RG0ybEpOUVloTEdIRVpkSlVqMVdxUGwzVkZJZUJRX3NRYkVjUGtPamtWQzQ?oc=5",
+     "fecha": "2027-01-01T02:16:19+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Cuban drones could reach Mar-a-Lago, Trump says - The Hill",
+     "resumen": "Cuban drones could reach Mar-a-Lago, Trump says The Hill Trump confirms he was briefed that Cuban drones could target Mar-a-Lago NBC News EXCLUSIVE: Trump was briefed on Israeli intelligence suggesting Cuba threat, sources say Reuters Trump Family Member Hawks Crackpot Excuse for Latest War Yahoo IRGC maintains limited presence in Cuba, role in drone program unclear – CNN Iran International",
+     "enlace": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYTMxdFVxdzYxM3dHZ0RISF9rXzczaTJEZUMwWUR3aTRwTWprNEptb2FaTjNfMklwZEp3S2hEZi1vM1QzTWRmeWNOd3JaQWgzQk5IY3NfalVGMWtuV3R4dGtXNnFaN2otcmNQX0tENTBRZk5kQVduV0IwaTZrNnMxZkhCT1dSRXJXXzRFLXV3OGR0UmVaN2lCYzlBRWg0eE830gGmAUFVX3lxTE5zbGVHRExZSUNINVc1OXBzSjFFR2JKMFp1YzllUkgwYTZUQTJwcWY3SFhacHRBbmMzdTZOOHViLU5qcVJVVFRkVkZCX2tQOFgwaEhfODdnOFJqM0JSdTM4ZEFrQXRUdmk1UzltVHRDNW1zUGJfWmNOck11RWJ6aXo3ak1kbmlWcXVlSDhoV3BYT2JiZFJzbTRpRDRjSVEybzQ2TkhTT1E?oc=5",
+     "fecha": "2027-01-01T01:09:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Russia, Ukraine mark the New Year after trading accusations of breaking their truce - Reuters",
+     "resumen": "Russia, Ukraine mark the New Year after trading accusations of breaking their truce Reuters Russian Offensive Campaign Assessment, December 30, 2026 Institute for the Study of War Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce The New York Times World in Brief: Another holiday truce between Russia and Ukraine; Trump considers fresh strikes on Iran The Economist Ukraine war bri",
+     "enlace": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUHQ5YnQ0MUxpdTU2azRjMk1XcjJhT0NSN0M1S1JYQjZsdUxQUHFXT2cyQlFRNF9maGN6Zlg2TnJBVFRNRXVVU0NiR0VBQS1pRjd6ZUZhWG9xekFNRkloYXNVUGhrcnlsSllMckpLTjhhaE84MzhPRzF0U29tOHNRM0xwRFE2TC1lOU5VdnZRYUNZYjFHeFRzUW5pSXNaT0tVQ2pKRTRJVnhZNmxLa29JZndfTTl2cGNXdWl3?oc=5",
+     "fecha": "2027-01-01T00:31:08+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    }
+   ]
+  },
+  {
+   "id": "india-pakistan",
+   "nombre": "India – Pakistán – Cachemira",
+   "puntuacion": {
+    "traccion": 4,
+    "audiencia": 3,
+    "alcance": 0.268,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.051,
+     "uk": 0.027,
+     "fr": 0.021,
+     "it": 0.029,
+     "pt": 0.0,
+     "de": 0.053
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 3,
+    "total": 20,
+    "carril": "VÍDEO LARGO",
+    "menciones": 12,
+    "fuentes": 9,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 2.17,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "UNHCR-IOM Pakistan Flash update # 126 on Arrest and Detention/Flow Monitoring, (15 September 2023 – 26 December 2026)",
+     "resumen": "Countries: Pakistan, Afghanistan Source: UN High Commissioner for Refugees Please refer to the attached Infographic. INTRODUCTION In response to the Ministry of Interior's (MoI) decision of 26 September 2023 to enact an “Illegal Foreigners' Repatriation Plan”, UNHCR, the UN Refugee Agency and IOM, the UN Migration Agency, have collated their data on the arrest, detention, and deportation of Proof ",
+     "enlace": "https://reliefweb.int/report/pakistan/unhcr-iom-pakistan-flash-update-126-arrest-and-detentionflow-monitoring-15-september-2023-26-december-2026",
+     "fecha": "2026-12-31T10:03:22+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "At least 60 dead after avalanche buries Kashmir village",
+     "resumen": "The recovery of bodies \"is proving difficult\" because of extreme weather conditions, a minister has said.",
+     "enlace": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+     "fecha": "2027-01-01T01:43:18+00:00",
+     "fuente": "BBC World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "At least 60 dead after avalanche buries Kashmir village - BBC",
+     "resumen": "At least 60 dead after avalanche buries Kashmir village BBC Rescuers search for survivors after avalanche buries village in Kashmir, killing at least 65 The Hill Dozens feared dead in 'massive avalanche' in Indian Kashmir after heavy snowfall ABC News - Breaking News, Latest News and Videos Deadly Avalanche Smothers Village in Kashmir, With Scores Feared Dead The New York Times Indian Kashmir aval",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBNTdWZnJPejYyNi02TEtUV2h6LWR2TFdsN3g1VS1TaE9mRGhIUVdVZXdBNnFSWC1sVjcxRlpJeF9KejdwSkR4RUNUNUUxMDZaTDRyLTF6a2VLQ2s?oc=5",
+     "fecha": "2027-01-01T01:43:18+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Pakistan says 23 soldiers, 45 fighters killed in two provinces - Al Jazeera",
+     "resumen": "Pakistan says 23 soldiers, 45 fighters killed in two provinces Al Jazeera Pakistan says 45 militants, 23 soldiers killed in two separate clashes Reuters Pakistan: Dozens killed as Baloch rebels target army post DW.com Militants target Pakistani troops in flashpoint southwest province and leave 18 soldiers dead AP News Pakistani Official Accuses Four Nations of Backing Militants thekabultribune.com",
+     "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRlpVMlU1LWh0NDF5MVRUQXU1Yy1UWWlJZVdFRWtlT0dSQmNHSnZ1WHV3Z3pOeC10aHV3YVE1MTB5dHp5d1RZZmItZjR6aXlhbUpqVmpWTEZrSE1JczJIVHZsQVNRWTBmUEJFN0tKQmJXRUpZb01kaFozUFhLR1BFb1B4QnFfNE9nTjRXWkhzZTVjQ2tkYUs0TXZ0V054Vlk0UjdZbjdR0gGrAUFVX3lxTE5XTktrejl5ZHo2LXlPUDFHZThzYTdBR2tkT3VicUkzMTdObWNnSHpkY3Y5U2l3VkVlQnBHdkNqYldMdkVORW0xRnctR2VnZDhsRkVyUzFxemExR1h2QnFsTGNXRmF3Q1JLNG1fWjltWGJUQ2NDOTR3eWFFaEtsTkthdDlZUGVmbDBuVXhfWk5DOFpqenhxLXk2TjNXajZ3clBNWWR4amQxMGVuWQ?oc=5",
+     "fecha": "2026-12-31T20:50:41+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Grenze zu Afghanistan: Pakistan meldet tödlichsten Angriff auf Militär seit Jahren - Spiegel",
+     "resumen": "Grenze zu Afghanistan: Pakistan meldet tödlichsten Angriff auf Militär seit Jahren Spiegel Pakistan: Bewaffnete Kämpfer töten 18 Soldaten in Pakistan DIE ZEIT Zunahme um 25 Prozent: Rekordhoch der Terrortoten in Pakistan n-tv.de Angriffe in Pakistan: mehre Soldaten und aufständische Kämpfer getötet - Politik - SZ.de SZ.de Pakistan meldet 45 getötete Militante und 23 gefallene Soldaten bei zwei get",
+     "enlace": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNZGtsRmQ1UkZCZGVReG5Eb0xUOENzMDNLRThpNDhuMHl0VGdYZW9kVGpqcEd3cGFqWGVmWS1veWFmUk43U1pDOG40YVd3UldWcGhjYjZnUmRWSEtIRlNwcmdKa3FtR2JQRFZJNEQwWDhXZzFjRjJFX2JIWTVTenNDX1lUWThkalBkYmZoREt2MGQwSTNXNnJ3bl9XRkoyZ21UeWRhMHplMjcwWjUxUEV6LUVsdFhNSVNyaHdnVUZtWWpqZDdOTExqUTU0R1lQeUZiSFVpdkNCSTlONndWT3c?oc=5",
+     "fecha": "2026-12-31T20:48:00+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "Pakistan says 23 soldiers, 45 fighters killed in two provinces",
+     "resumen": "Eighteen soldiers died in a drone attack on a security post in Balochistan near the Afghan border, military says.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss",
+     "fecha": "2026-12-31T20:46:16+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Gurez avalanche in Kashmir region reported days after it struck",
+     "resumen": "Rescue efforts continue in India-administered Kashmir’s Gurez valley after avalanches reportedly hit on December 27.",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-quotable-zafar-kashmir-gurez-avalanche-rescue-challenges?traffic_source=rss",
+     "fecha": "2026-12-31T20:28:53+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Dozens feared dead after avalanche ‘buries’ Kashmir village",
+     "resumen": "Rescue teams in Indian-administered Kashmir have so far recovered 28 bodies amid worst winter storm in decades At least 65 people are feared to have been killed in a massive avalanche that engulfed a village in Indian-administered Kashmir, amid some of the heaviest snowfall in the area in half a century. Many houses in the village of Gund Gul Sheikh, access ⁠to which has been cut off for a week af",
+     "enlace": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
+     "fecha": "2026-12-31T14:46:28+00:00",
+     "fuente": "The Guardian World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Skigebiet in Kaschmir: 65 Tote, mehr als 1000 Touristen in Sicherheit gebracht – Lawine verschüttet Dorf in Indien - WELT",
+     "resumen": "Skigebiet in Kaschmir: 65 Tote, mehr als 1000 Touristen in Sicherheit gebracht – Lawine verschüttet Dorf in Indien WELT Vermutlich mindestens 65 Tote nach Lawinen-Abgang in Kaschmir tagesschau.de Lawine in Kaschmir: Das verschüttete Dorf - Panorama - SZ.de SZ.de Indien: Behörden rechnen mit Dutzenden Toten bei Lawinenunglück Spiegel Lawine in Kaschmir FAZ",
+     "enlace": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOOXRUVzFwdnVzWmttWWp3N0tHWElDeGJGcVY2Tmh2UWx6RXk5WG9ydnVtT2VReWF0UW54cnBzd1NzUHdELXJwSWhfOEp1aDZoc2VoRU5rUGc5TUo2c0ZLR3YtM0RIRTRTSldhMUd4UzhiZWFJUWlDYnVtRWZDZi1XVElWZ2tmakxKQjdnVkhVbzI3RlUwTVhUZ0l3WkJ2TzBTcUhvelltckpDMmQydFFhX1NIS3NaRVVhdFotSlJaOWpVLVBIenRuR0ZlcXhhT2R3ZGU1VF9LZmhFblQ4LWhFM05Tc0dvNGpUV3ZkeDRzaHV6VUROak1YQnpXNDI4ZmV1QVdReWU1WWotcHBp?oc=5",
+     "fecha": "2026-12-31T14:27:44+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "Un village englouti, au moins 65 morts et plusieurs jours de silence… Les images de l'avalanche meurtrière dans l’Himalaya - Paris Match",
+     "resumen": "Un village englouti, au moins 65 morts et plusieurs jours de silence… Les images de l'avalanche meurtrière dans l’Himalaya Paris Match Avalanche dans le Cachemire : au moins 65 personnes sont mortes, selon le ministre des sciences indien Le Monde.fr Au moins 28 morts et soixante disparus après une avalanche au Cachemire 20 Minutes Des voitures et des rues ensevelies sous 4,5 mètres de neige : les ",
+     "enlace": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMzJ3UzNkc21IN2pMcmp5cmVZQk0zME8zaVpXZVQwcWsyQnRGRTV0WV9FcTREYWl2c054QlFRaUd0WjNzYUxjQXcxVTg4TFpBUk5ybmtGaS1yMnZHZGhFZ0g1S2NJSXJIbzFqRDlEeXJBd09va1JpeEpmOFJDQ1ZQaDl1RGE1OE1UeWVNZG1ZZ2QyX0NhUEpEOHdXNzlrc2djTlRrQjFQLThiNVBycjhGaU1FY055UkJQV1FabS1WbUhGMzcxX0JBVTJOMG9mMnRmUkNFS2ExeEtKOXBwQWJiMlZiNA?oc=5",
+     "fecha": "2026-12-31T14:19:38+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Al menos 65 muertos en una avalancha de nieve en Cachemira",
+     "resumen": "Las fuertes nevadas que afectan a la región del Himalaya, las mayores en décadas, provocan múltiples aludes y dejan aisladas a miles de personas",
+     "enlace": "https://elpais.com/internacional/2026-12-31/una-avalancha-causa-decenas-de-muertos-en-cachemira.html",
+     "fecha": "2026-12-31T10:45:05+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Valanga devastante in Kashmir: 60 morti temuti a Gurez - Il Fatto Quotidiano",
+     "resumen": "Valanga devastante in Kashmir: 60 morti temuti a Gurez Il Fatto Quotidiano Valanga su un villaggio nel Kashmir in India, 28 morti e 60 dispersi ANSA India, una valanga seppellisce un villaggio nel Kashmir. Almeno 65 i morti Vatican News India: valanga in Kashmir, bilancio sale a oltre 60 morti Tv2000 India: almeno 65 morti in valanga in Kashmir RaiNews",
+     "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRWVVeGgtdHg1Y1pGTE8yaERNa2tjUmRQbElkRVk1enFmWUlQMnE0OUlzcm92bVJrMnMzNV9uN1NXcU9jM19qckk0Rl90T3czR19qbzhqQWxHaFQxNUpXNnVhc0l3aXJqQ3lEWW56T3pVT2hyck9aVnZMOUdha1R6V01vWVA2MU4wLTJCSS16ZE1pZw?oc=5",
+     "fecha": "2026-12-31T10:23:08+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    }
+   ]
+  },
+  {
+   "id": "israel-gaza-libano",
+   "nombre": "Israel – Gaza – Líbano",
+   "puntuacion": {
+    "traccion": 5,
+    "audiencia": 4,
+    "alcance": 0.568,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.154,
+     "uk": 0.081,
+     "fr": 0.043,
+     "it": 0.059,
+     "pt": 0.0,
+     "de": 0.105
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 2,
+    "total": 19,
+    "carril": "VÍDEO LARGO",
+    "menciones": 36,
+    "fuentes": 15,
+    "gdelt_ratio": 4.08,
+    "wikipedia_ratio": 0.79,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "oPt: Reported impact snapshot | Gaza Strip (30 December 2026)",
+     "resumen": "Country: occupied Palestinian territory Source: UN Office for the Coordination of Humanitarian Affairs Please refer to the attached Infographic. Disclaimer: Figures that are yet-to-be verified by the UN are attributed to their source. Casualty numbers have been provided by the Ministry of Health (MoH) and the Israeli authorities. The fatality breakdowns currently cited are those that the MoH in Ga",
+     "enlace": "https://reliefweb.int/report/occupied-palestinian-territory/reported-impact-snapshot-gaza-strip-30-december-2026",
+     "fecha": "2026-12-31T12:42:47+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "oPt: Humanitarian Situation Report | 31 December 2026",
+     "resumen": "Country: occupied Palestinian territory Source: UN Office for the Coordination of Humanitarian Affairs Please refer to the attached file. Key Highlights UN and humanitarian partners appeal for US$4.6 billion to assist 3 million people across the Occupied Palestinian Territory in 2027. In Gaza, since mid-December, rainstorms have affected thousands of families, with approximately 7,900 households a",
+     "enlace": "https://reliefweb.int/report/occupied-palestinian-territory/opt-humanitarian-situation-report-31-december-2026",
+     "fecha": "2026-12-31T12:41:21+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Lebanon: Statement attributable to the Spokesperson for the Secretary-General – on the conclusion of UNIFIL’s mandate",
+     "resumen": "Country: Lebanon Source: Office of the UN Special Coordinator for Lebanon 31 December 2026 | Security Council Resolution 1701 Today, the United Nations Interim Force in Lebanon (UNIFIL) concludes its mandate. The Mission will now begin an orderly and safe drawdown and withdrawal, to be completed within one year, while undertaking the priority functions requested in Security Council resolutions 279",
+     "enlace": "https://reliefweb.int/report/lebanon/statement-attributable-spokesperson-secretary-general-conclusion-unifils-mandate",
+     "fecha": "2026-12-31T12:36:22+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Gaza y Cisjordania: continúan los ataques mortales y la violencia contra los palestinos",
+     "resumen": "En su último balance, la Oficina de Derechos Humanos denuncia la persistencia de los asesinatos, las expulsiones forzosas y las violaciones de los derechos fundamentales en los Territorios Palestinos Ocupados. Hasta finales de diciembre, se han producido ataques aparentemente dirigidos contra civiles que no participaban directamente en las hostilidades. Estos actos podrían constituir crímenes de g",
+     "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542347",
+     "fecha": "2026-12-31T12:00:00+00:00",
+     "fuente": "Noticias ONU",
+     "idioma": "es",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "oPt: LTC Palestine (Telecoms Area) Factsheet - December 2026 | Emergency Telecommunications Cluster (ETC)",
+     "resumen": "Country: occupied Palestinian territory Source: Emergency Telecommunications Cluster Please refer to the attached file.",
+     "enlace": "https://reliefweb.int/report/occupied-palestinian-territory/ltc-palestine-telecoms-area-factsheet-december-2026-emergency-telecommunications-cluster-etc",
+     "fecha": "2026-12-31T10:03:27+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "oPt: LTC Palestine (Telecoms Area) Situation Report - December 2026 | Emergency Telecommunications Cluster (ETC)",
+     "resumen": "Country: occupied Palestinian territory Source: Emergency Telecommunications Cluster Please refer to the attached file.",
+     "enlace": "https://reliefweb.int/report/occupied-palestinian-territory/ltc-palestine-telecoms-area-situation-report-december-2026-emergency-telecommunications-cluster-etc",
+     "fecha": "2026-12-31T10:03:15+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "oPt: LTC Palestine (Telecoms Area) Dashboard - December 2026 | Emergency Telecommunications Cluster (ETC)",
+     "resumen": "Country: occupied Palestinian territory Source: Emergency Telecommunications Cluster Please refer to the attached Map.",
+     "enlace": "https://reliefweb.int/map/occupied-palestinian-territory/ltc-palestine-telecoms-area-dashboard-december-2026-emergency-telecommunications-cluster-etc",
+     "fecha": "2026-12-31T10:03:07+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Will Israel's New Government Change Course on Palestine?",
+     "resumen": "This week on Hold Your Fire!, Richard speaks with Crisis Group experts Mairav Zonszein, Max Rodenbeck and Amjad Iraqi about what to expect from Israel’s new government, particularly on the West Bank and Gaza.",
+     "enlace": "https://www.crisisgroup.org/pod/middle-east-north-africa/israelpalestine/will-israels-new-government-change-course-palestine",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "¿Nos limitaremos a mirar en 2027?",
+     "resumen": "Esta semana se han superado los 75.000 gazatíes muertos por fuego israelí desde octubre de 2023. Son cifras que ya nadie pone en duda, ni siquiera Israel",
+     "enlace": "https://elpais.com/internacional/2027-01-01/nos-limitaremos-a-mirar-en-2027.html",
+     "fecha": "2027-01-01T04:30:01+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Iran-Krieg: Donald Trump wettert gegen Teheran und vertagt Angriff - Spiegel",
+     "resumen": "Iran-Krieg: Donald Trump wettert gegen Teheran und vertagt Angriff Spiegel Konflikt zwischen USA und Iran: Plant Trump neue Angriffe gegen Iran? taz.de Israel verbessert Abwehrsystem Iron Dome Jüdische Allgemeine Liveblog zu Nahost: Berichte: Kriegsgefahr steigt erneut – Ölpreis zieht an - Politik - SZ.de SZ.de Krisentreffen: Trump erwägt neue Angriffe auf Iran – Teheran warnt: „Wir sind bereit fü",
+     "enlace": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPamMxWllFRTk0bktZY1UzakQ2T2szY1NqX2x3WDhxaWtoblVHTnlHZGNnaGpuWTdDV2ZJc1paYXhuYW4xOXRPSm44alNaZjFCZHVHMTFPZ2R6WGtja1FxUzdpSXRsWFg3OWlJYkZ6bzQxYjlrTldCamxkb3N0QnVYalJMY0JXQ1M0bTF2V1U3U3o4MFBHa2RfLXJOckVKaUM3eE12WWV2T3h5c210d0VnYmkyRmdodnBuR3VybHkwRXVUdGhXdGd6SnY3RXMyM3Fw?oc=5",
+     "fecha": "2027-01-01T04:24:00+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "Trump: 'Nuovi attacchi all'Iran? Nulla di imminente' - ANSA",
+     "resumen": "Trump: 'Nuovi attacchi all'Iran? Nulla di imminente' ANSA “Esplosioni in Iran”, ma gli Usa negano il raid. Trump: no attacco imminente ma si comportano male la Repubblica Guerra Iran-Usa e Israele, le notizie in diretta | Arabia Saudita: «Intercettato missile Houthi» Corriere della Sera I giornali statunitensi scrivono che Trump sta valutando nuovi bombardamenti sull’Iran Il Post Fonte Iran a Cnn:",
+     "enlace": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNNnhUYm1GUjA3XzZWV1RNNWdld0RWSmxtTjZqSWN5S3hGZGpZNzVXX1p0S1VpM2dlS3Q1d2lZQ1JRbG1MOTRYMVpzcGtVNVhFSS1OQmxqdnJNSDZucnhmMUJfb1pFZWI1OEVXM3NLN1k0VEIyZDUyVHJPeU1zWlQ1X2dCS2JQRGo1ZzhJSTdVZ0NVaWpiSDJpOXFQel9FSFlJZTY1czZKVGh0SExlb2YtY2dVaVFETk0zN1FoOUNsRnJGUnpweEI0OGUzR3N6Unk4bDNDQklmb3pNSUVKdTNhQXk4aGNkcnBUSk5HZkRMNNIB9AFBVV95cUxOcEtOT2w4ZTVhZ3dEWlI3VElydFFIYXRna0VoUkJ4U3VfRDVFRzR3N3lVNE1JcVppOHpiTUE1VXNDemg5ektqdmJSN2hLNmJiX0U5VkJlR1B1VkU2VWI2dG9VNDJWRzdtTnlmM2dEUExTYUlaY25IVERNMXhRWkJodnhZWkdXYk1oZ2MyR2g2RlJnSGIzQVpVR1RWaVM5Y0Z0bWtobVNnYi1BdXFuSnc0Q2pzU2VRWGw0bVRTT0NLOWJ4MHJaZVM2TzNaT1A0MG0tcW1OajJpUTNvUjdjeTZWdTVlOTV1c0FZTHVSUHFpdUY0MHdk?oc=5",
+     "fecha": "2027-01-01T03:36:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Gaza families live in dire conditions as world ushers in New Year",
+     "resumen": "Thousands of displaced Palestinian families in Gaza continue living in extremely desperate conditions.",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2027/1/1/gaza-families-live-in-dire-conditions-as-world-ushers-in-new-year?traffic_source=rss",
+     "fecha": "2027-01-01T02:45:44+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "china-taiwan",
+   "nombre": "China – Taiwán – Mar de China Meridional",
+   "puntuacion": {
+    "traccion": 2,
+    "audiencia": 3,
+    "alcance": 0.231,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.051,
+     "uk": 0.0,
+     "fr": 0.043,
+     "it": 0.029,
+     "pt": 0.077,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 5,
+    "total": 20,
+    "carril": "vertical reactivo",
+    "menciones": 8,
+    "fuentes": 5,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 2.25,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "China’s Xi urges Taiwanese to support ‘reunification’ in New Year address",
+     "resumen": "Xi’s call comes days after Trump suggested Taiwan was part of China, raising concerns in Taipei over US policy.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address?traffic_source=rss",
+     "fecha": "2026-12-31T23:47:25+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "China’s Xi strikes a different tone in New Year address after Trump’s Taiwan remarks - The Independent",
+     "resumen": "China’s Xi strikes a different tone in New Year address after Trump’s Taiwan remarks The Independent China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern Reuters China’s Xi urges Taiwanese to support ‘reunification’ in New Year address Al Jazeera Xi’s New Year Speech Projects Image of a Resilient, Innovative China WSJ Better lives, a shared future: China's message for 2027 CGTN",
+     "enlace": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRFVSeEc0T1BfVjE4QmZCa1FKWVprTXVjS1Y5TUVwcFpXRXhkR3gwaVl5bU9QZWZTeDBYRXpiU0VaZ0dVeXpEUnhDVHZjel8zaWViWnRfeXkxTzFqUTlUeDhpc2xJcEFvSms5MC1hQmt2bUxJeHk5SjFldVJtMmNoSjU5UHRwclJZRFZnbVZn?oc=5",
+     "fecha": "2026-12-31T16:50:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Quel est l’état des lieux de la puissance militaire chinoise ? - 20 Minutes",
+     "resumen": "Quel est l’état des lieux de la puissance militaire chinoise ? 20 Minutes La Chine s'apprête à faire entrer sa marine dans une nouvelle ère magazine GEO Les nouvelles priorités stratégiques du Pentagone face à la Chine l'Opinion Vers une invasion de Taïwan en 2027 ? Pour le Pentagone, la Chine se prépare militairement à une agression Le Parisien Les États-Unis accélèrent leurs investissements dans",
+     "enlace": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOVktTEo2Y1JEYWVUZnp5QThCbGk2dXdqN0tsX0dZeU1pWEZtdjdGNGVDbElNZ252TFI3YldMZzJsU1Mzam5WTVlZOHdpU3cwR0dUaE1BSzIwa29Gd2lMYTVHdGdJUGh3Nll0TFh0UUZNdS1CYzBYZzUzZGc0Yy1iVm12c01felo3eERMb1hRWDloZHBWa1Z6VFJfTkt2em9VTngwaldRY3FKcU85ei1Kc0xHdWZqa2hCek5za3dmVmxCTjVyT1YzZmVUR3VBVFkwelBDRmdpVkU?oc=5",
+     "fecha": "2026-12-31T16:23:00+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Trump’s wars could reshape US power for years - Politico",
+     "resumen": "Trump’s wars could reshape US power for years Politico With Cuba strikes, Trump shows he wants return to spheres of influence France 24 A Donroe Doctrine Made for Xi and Putin Open Magazine Trump’s Global Power Play: From Cuba to Iran and Taiwan | TV7 Powers in Play TV7 Israel News Our Voice: Trump is Playing Tiddly Winks, Russia and China are Playing Chess Ark Valley Voice",
+     "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTDZidEp2cXJoRjJCa0NIYzVpcW5nTTc5WFJWcWt5bVljTEFHYzFBSm90dlQ0WnZJOXRlQkoyYWFJUmMzdWhTaktmS0VKSDFaYWt6aWhkcDVWSllGeWt1RzRyVjRxdTJRamxORDVROFF4SURhRHh5d1dHUHp6UWJGQVcwMXpySmxfNUNNOXpucnpsQQ?oc=5",
+     "fecha": "2026-12-31T15:00:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Xi reivindica a \"histórica\" cimeira com Trump e Putin no discurso de Ano Novo - LUSA",
+     "resumen": "Xi reivindica a \"histórica\" cimeira com Trump e Putin no discurso de Ano Novo LUSA Em mensagem de Ano Novo, Xi Jinping cita 'laços de sangue' e Taiwan ao defender 'reunificação nacional' G1 Xi diz que China atingiu principais metas econômicas de 2026 UOL Economia Xi Jinping promete plano de modernização da China para 2027 Poder360 Xi defende unificação com Taiwan em discurso na véspera de Ano-Novo",
+     "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnRCdTVhUGVQdGNJREhNMWRQS2VXcmVkNkh2bHJfSXNhWGxsWEZSQ2MyLVZYVE51NFJmVEZuLVhRUkJlcnNhaFlqdENGVTN2Yk90Vm9QTmZjNDF6aHM4Rmptb1BVWTh5dU5aN2MtMlZrbnY2RmYyZ0hpd1BNSHhGY1dBNXZNcjNQV1lOWTN0TjBoQkFTaGRhNGNIUkc4Z3VvaWthZnZPZVl3YUkzQ3RVenlua3VoTFF3SWVVWEkzbWg?oc=5",
+     "fecha": "2026-12-31T14:33:00+00:00",
+     "fuente": "Google News Portugal (Internacional)",
+     "idioma": "pt",
+     "tipo": "mercado",
+     "mercado": "pt"
+    },
+    {
+     "titulo": "Cuba, il Sudamerica molla Castro e si schiera con Trump - Il Tempo",
+     "resumen": "Cuba, il Sudamerica molla Castro e si schiera con Trump Il Tempo La «dottrina Donroe» di Trump, lo Scudo delle Americhe e la cena dei 14 dopo Cuba. Pechino avverte: «L'abuso della forza aprirà il vaso di Pandora» Corriere della Sera Lo «Scudo» dei servitori applaude l’attacco a Cuba il manifesto Trump, cena indigesta a Mar-a-Lago: invita i presidenti “amici” dell’America Latina ma in molti diserta",
+     "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPR1lXOG9Camc2M1pDTkpVbTdzUzJ5NGNqY3I4U2hndXUtQXBzNE9KZVpOZk5YUmhhTGZ4Y0kzZ3FlQXQxb1JoZDg0c3d2dUFpaDV5TTRtXzNtckF0NzNJUm94SUwwZ0NKTGpXVHZzTEVDdGlwZi1lQkpyV09OdVB5czJuQnc4TVZxVnVXZWlkNXhIaFdY?oc=5",
+     "fecha": "2026-12-31T14:21:19+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "De Sydney a Pequim, o Mundo celebra a entrada em 2027: veja as imagens - Jornal de Notícias",
+     "resumen": "De Sydney a Pequim, o Mundo celebra a entrada em 2027: veja as imagens Jornal de Notícias Ano Novo: 10 países já celebram a chegada de 2027 Poder360 Dubai comemora chegada de 2027 com show de fogos de artifício G1 Japão recebe 2027 com show de 2.027 drones; veja imagens InfoMoney Últimos acontecimentos: o mundo se despede de 2026 e recebe 2027 UOL Notícias",
+     "enlace": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdnROM2VsR3Q0amJRcTQwbEc2Mk8zSWpLczdfdzZxcjJzX2dMMEtWd0tPOURHYjloclN1VUg0YnY4TWxlQTd3T3ExN2pwTWJEZ2xvQlhDSWFMdWlTM0pOMGlXcXRwRVppRFh4SXl3alFoai0xYVUzXzd3U0xqT1E5cVpTQUhrb3B4cHpF0gF_QVVfeXFMUFZCd0pMSTRXN0NpRGtCU0ZaYnhET015cnk5R1dDNkVESzZwMW94WWlzSkRaY0d3eXlJNEFUSFRmUno4ZlJxX1d0S21tN0hfbG9ON3hwZVJaeWxCS0ZXdVVXZGo5endKRXR3R01hUGVRYTNXVUk0bzlFRGpIMWMzNA?oc=5",
+     "fecha": "2026-12-31T13:13:00+00:00",
+     "fuente": "Google News Portugal (Internacional)",
+     "idioma": "pt",
+     "tipo": "mercado",
+     "mercado": "pt"
+    },
+    {
+     "titulo": "EDITO : Donald Trump vient-il de troquer Cuba contre Taïwan ? - Rolling Stone",
+     "resumen": "EDITO : Donald Trump vient-il de troquer Cuba contre Taïwan ? Rolling Stone Les derniers jours de l’ancien monde. Espoirs et contre-pouvoirs à l’ère trumpienne Le Monde diplomatique Frappes américaines sur Cuba : Trump et Poutine, même combat Le Canard enchaîné L’Ordre Mondial Fragilisé : l’Europe à la Croisée des Chemins Il Mattino",
+     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE00cm85OUdMZW9TT0pLVjNUZTMyYWh0OHRBaW1FZzFwdmd6ejNSZzF2NlM1cS1CUmJjOWM5U2xwRXpMRnQ5Y1hlOWVCSGQxZC1GZ1J1MldQU211dGtPWnZIcG1fM0l6UnJaMnlLOG9lbVZhMzRlVTBkbtIBfkFVX3lxTE4xb1FvaUxxSkRyaTB4OXhFLXlSRm5sdXB5OHZWYlVaeHRMVlZtUXYxbTZTdzRRamdvdnJnZnV5SC1WUWx5N0JONDEtaHNHOEZHUmZDOWtacm11anBHWFljcTNWeHl4TFhzNEVYM3ZKRWQ5R3dRRDVsSk9JS0NiUQ?oc=5",
+     "fecha": "2026-12-31T08:07:24+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    }
+   ]
+  },
+  {
+   "id": "guerra-comercial",
+   "nombre": "Guerra comercial – aranceles – tierras raras",
+   "puntuacion": {
+    "traccion": 3,
+    "audiencia": 3,
+    "alcance": 0.15,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.027,
+     "fr": 0.0,
+     "it": 0.029,
+     "pt": 0.0,
+     "de": 0.053
+    },
+    "mapa": 3,
+    "durabilidad": 4,
+    "seguridad_anuncios": 5,
+    "total": 18,
+    "carril": "vertical reactivo",
+    "menciones": 12,
+    "fuentes": 9,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.13,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Trump raises US auto tariffs on Canada in trade war escalation",
+     "resumen": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+     "enlace": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+     "fecha": "2027-01-01T04:10:27+00:00",
+     "fuente": "BBC World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump raises US auto tariffs on Canada in trade war escalation - BBC",
+     "resumen": "Trump raises US auto tariffs on Canada in trade war escalation BBC World in Brief: America’s new tariffs on Canadian cars; Trump walks back threats against Iran The Economist Trump to hit Canadian cars with 35% tariff in escalation of trade war Financial Times Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war The Guardian Trump hits Canada with 35% auto tariffs. Ame",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1RmtzX1h2TnA3QTVSYkpBZDVHTk9wS0F0OHhBYWUtZ0k1Q3BfbGZ6STY4RHlyVXM5T051UEduZlVINDJBNHYxNTZhMG1BWENDWGpmbGZRVXpZNUU?oc=5",
+     "fecha": "2027-01-01T04:10:27+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    },
+    {
+     "titulo": "US raises tariff on Canadian autos, intensifying trade war - Reuters",
+     "resumen": "US raises tariff on Canadian autos, intensifying trade war Reuters",
+     "enlace": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
+     "fecha": "2027-01-01T03:02:28+00:00",
+     "fuente": "Google News EN (Reuters/AP)",
+     "idioma": "en",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump announces 15 percent tariff on copper imports to US",
+     "resumen": "White House says tariff will take effect from Friday and double to 30 percent in January 2028.",
+     "enlace": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+     "fecha": "2027-01-01T01:41:26+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "USA und Kanada: Donald Trump hebt Zölle auf kanadische Autos auf 35 Prozent an - DIE ZEIT",
+     "resumen": "USA und Kanada: Donald Trump hebt Zölle auf kanadische Autos auf 35 Prozent an DIE ZEIT Donald Trump: Handelsstreit spitzt sich zu – USA erhöhen Zölle auf kanadische Autos WELT \"Zugesicherte Zerstörung\": US-Präsident Trump erhöht Autozölle gegen Kanada n-tv.de Niedriger als zunächst angedroht: USA kündigen 35-Prozent-Zoll auf Autos aus Kanada an Tagesspiegel USA im Newsticker +++ USA kündigen 35-P",
+     "enlace": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdW5TbzlMS3Q5Q3B5ajh1OHNtaVo3TUFmVkJGQ1hQUzRJa3lNbGZaVTBWakVyMWhHa0lqWmJxNjFoVUtjcUtIOW9pTXZIREwzVFc2TmFnc3FVMVVuMUxrSUVHTFlnYnl0dlJpVC1YQjBiaVdHazJwcUJLYnNKZ3JvYjI5WFM1dlE2enpF?oc=5",
+     "fecha": "2027-01-01T00:59:00+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "US raises tariffs on Canadian autos from 25 to 35 percent",
+     "resumen": "Trump says Canada has been 'ripping us off for years' as he escalates tensions with the US's neighbour.",
+     "enlace": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
+     "fecha": "2027-01-01T00:17:15+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "EEUU eleva los aranceles a los automóviles canadienses y profundiza la guerra comercial - Yahoo",
+     "resumen": "EEUU eleva los aranceles a los automóviles canadienses y profundiza la guerra comercial Yahoo",
+     "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaldVdks1LXprVEsxRE5fajNaaHVsYlFFRWlSOUt2cHBWRVBjX3dyOEI4MFFVVkdDQS1iRVhCdXR1SVgzZDJMNEl3ODVEV3haUTY4UGZCTW42QXRrNkZwdHRLdjgwMnhsRGN3eE1WVkJrWk1qeEw3RjZsbWpwenc0UkowekZPWTk4ZDhjbWM0amJjVmRaWjhuaDhBRURhVDdMQzd6Qw?oc=5",
+     "fecha": "2027-01-01T00:00:00+00:00",
+     "fuente": "Google News ES (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "EE.UU. subirá a 35% aranceles adicionales a automóviles de Canadá",
+     "resumen": "La nueva tasa entrará en efecto una semana después de que la orden se publique en el diario oficial, mientras que Canadá afirmó que adoptará represalias.",
+     "enlace": "https://www.dw.com/es/ee-uu-subirá-a-35-aranceles-adicionales-a-automóviles-de-canadá/a-80328728?maca=spa-rss-sp-all-1122-xml-mrss",
+     "fecha": "2026-12-31T23:45:00+00:00",
+     "fuente": "DW Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump alza al 35% i dazi sulle auto canadesi. Carney: \"Misure ingiustificate\" - RaiNews",
+     "resumen": "Trump alza al 35% i dazi sulle auto canadesi. Carney: \"Misure ingiustificate\" RaiNews Il messaggio di inizio 2027 di Trump: «Sarà l'anno migliore della storia Usa». Alzati del 35% i dazi sull'import di auto dal Canada dopo lo stop ai veicoli «made in China» Corriere della Sera Trump alza al 35% i dazi su auto e componenti importati dal Canada La Stampa Trump rialza al 35% i dazi su auto e componen",
+     "enlace": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNekVNQjJVSk9RcW1SZXBiWkhsUlF5TnRtMTJOOFVWX0NuNXVsVndYOWR3VGY3eHJKbWNKdmpteG1zV0tGRnU2Mk0yelFoaTNMdndQelFNNXRMUmVrSUk3Q2Roc0M5WHd3QXQ0WS0zcVd1NFZqN0FKSVJFUXpyQU5fS3F1MGpEOElLRHFOcnZCM1R5SlE1RTFLYm1xOHY2MW5zOHpfRlc5TFBCVzM0ODd6eUd3RzJrTVFPQVI5bUhvWm1mc3pDTjRLUURzOGhOTEZKVXJpZTB1cFYwUXhIN1JnTkZkMHRyUE1RLXfSAe8BQVVfeXFMTV9mT2pPeEEzMEU2RW9sTlY0ZTYzcV9jUDFCckhSQ0J5eE1nenpUMVgxNDkzMGkyMXlhS0VHSzJPSHpWMVAzUUJtekgzb1dRU2pUZFdVWU9BVFpxZ0xaQ2M0S3pPUWQ0dlg5YzRLREpWbkt6U1M1b1ZuRnRoaWFWd1p4UTFRRkdRQ09SOWpqX3YwbUlRd2g2dzhkZERDQXUxQmktRXJWX3BGeFNkMnhsZnNoV01nRWUwQ1JQSzE0eEM4YU9jdnVSZlBpLS1Ca2lnMUpQVjZod0RCVWh2dmZzQzUzd2hfYndUXzZKWHBpb28?oc=5",
+     "fecha": "2026-12-31T23:33:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+     "resumen": "However, the White House fell short of the president’s previous threat to double tariffs on Canadian auto imports ⁠ Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, the White House said on Thursday, reigniting a simmering trade war with Canada , but stopping short of the ⁠doubling of tariffs he ⁠had previously threatened. Canadian core ​automobil",
+     "enlace": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+     "fecha": "2026-12-31T23:20:27+00:00",
+     "fuente": "The Guardian World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "CIA-Bericht widerspricht Trumps Gründen für Kuba-Angriff - tagesschau.de",
+     "resumen": "CIA-Bericht widerspricht Trumps Gründen für Kuba-Angriff tagesschau.de US-Angriff auf Kuba: Kubas Militär zeigt nach US-Angriff Präsenz in Havanna DIE ZEIT Handelsstreit: USA kündigen 35-Prozent-Zoll auf Autos aus Kanada an - Politik - SZ.de SZ.de USA-News | Angriff auf Kuba: CIA widerspricht Trump T-Online US-Angriff: Warum ein freies Kuba für Außenminister Marco Rubio so wichtig ist Spiegel",
+     "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ERndXckMyVU0wQjZHb2JCYVUzMFM4ODA2ZTNWT0lRbm11dW8ycWNhcF92UlJSR215clNEdjNILXdGVUxaa1ludERGLXNKd0tSdng1ajlRYjNoNkxLak5HdDdiOWtjUll6cEdIM2lnVW9ITjV1dWc?oc=5",
+     "fecha": "2026-12-31T13:11:14+00:00",
+     "fuente": "Google News Alemania (Internacional)",
+     "idioma": "de",
+     "tipo": "mercado",
+     "mercado": "de"
+    },
+    {
+     "titulo": "Trump signs bill banning Chinese car sales in US until at least 2042",
+     "resumen": "Lawmakers and automotive firms had sounded ​alarm over national security and job concerns Donald Trump has banned the sale of Chinese cars in the US until at least 2042, a step framed as an effort to protect the American automotive sector from cheap electric vehicles and allay national security concerns. The legislation, signed on Wednesday alongside new tariffs on copper imports, bans the manufac",
+     "enlace": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+     "fecha": "2026-12-31T10:27:05+00:00",
+     "fuente": "The Guardian World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "sudan",
+   "nombre": "Sudán",
+   "puntuacion": {
+    "traccion": 2,
+    "audiencia": 2,
+    "alcance": 0.162,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.051,
+     "uk": 0.027,
+     "fr": 0.021,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 4,
+    "seguridad_anuncios": 2,
+    "total": 15,
+    "carril": "vertical reactivo",
+    "menciones": 8,
+    "fuentes": 7,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.4,
+    "alertas_graficas": 1
+   },
+   "titulares": [
+    {
+     "titulo": "Sudan Protection Cluster Flash Alert on Gedaref",
+     "resumen": "Country: Sudan Source: Protection Cluster Please refer to the attached file.",
+     "enlace": "https://reliefweb.int/report/sudan/sudan-protection-cluster-flash-alert-gedaref",
+     "fecha": "2026-12-31T14:34:24+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "After the Quad: What’s Next for Peace Efforts in Sudan?",
+     "resumen": "The United Arab Emirates has exited the Quad, a group of countries that the U.S. convened to find a way to end Sudan’s civil war. In this Q&A, Crisis Group experts Alan Boswell and Yasmine Farouk analyse the decision and its implications for peacemaking initiatives.",
+     "enlace": "https://www.crisisgroup.org/qna/africa/sudan-united-arab-emirates/after-quad-whats-next-peace-efforts-sudan",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "UN condemns drone strike that killed Al Jazeera cameraman in Sudan",
+     "resumen": "UN spokesperson Stephane Dujarric condemned a drone strike on a hotel in Sudan that killed Al Jazeera cameraman",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan?traffic_source=rss",
+     "fecha": "2026-12-31T21:17:56+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan - Al Jazeera",
+     "resumen": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan Al Jazeera Al Jazeera journalist killed in Sudan: Remembering 25 fallen colleagues Al Jazeera Al Jazeera cameraman killed in drone strike on hotel in Sudan BBC Al Jazeera Journalist Killed in Strikes on Sudan Hotel The New York Times AP News Summary at 7:10 p.m. EST Clinton Herald",
+     "enlace": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOemVIUE8xUWJmUmNXQkJlcHlJalJFV3ptbkIyN1VQVzktT1NndF92VTZJNmhpekFPTWpFbFRmMlNOLUtKZC1kamE5QmU2OFNPQVJCSlc3bjdHTmhDMXFUWnhuNVdoa0ppanZ6aXZoZFFxcXlndkk2VWxVN2xEOEhaanNvSEt5YjI1STFzTjluVklyWEhmWGNsNGhqQXg4VXZEOTBsaXBJT2U1aWJnVGNFTA?oc=5",
+     "fecha": "2026-12-31T16:50:42+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Sudan: Ukraine helped genocidal paramilitaries capture el-Fasher, report reveals - Middle East Eye",
+     "resumen": "Sudan: Ukraine helped genocidal paramilitaries capture el-Fasher, report reveals Middle East Eye Exclusive | How Ukrainian Special Forces Ended Up Aiding Sudanese Rebels Accused of Massacre WSJ Ukrainian Special Forces Helped Sudan’s RSF in El Fasher Genocide, WSJ Says ClashReport Ukrainian troops fought alongside Sudanese rebels accused of mass killings, WSJ reports Meduza Ukraine went to Sudan t",
+     "enlace": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPM29pSjJXeENMUzM4MnQyMlBObjYzZWhpMmlWSEQ5MkdOTGlKMzREOHJFNzk3MFZhaUdQVFpXZk5Zbmt5Qm5INUJHcWJWWUxlNHFyVzVaWDF4NWp2aFNiU1NQUU9KZ3k4ODE4eUF3U203aklWRGplb0lScS1NYXZKYXFwZ1lCNDBWR0ZFLWlGV29ZSUV0aFFFbXNFYUVQTGtIVHlWS0FiRWhPQXlYT2l4NzEwdG5feE9iaG5GSQ?oc=5",
+     "fecha": "2026-12-31T13:34:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Un cámara de Al Jazeera muere en un ataque con dron en el este de Sudán",
+     "resumen": "Jartum asegura que el vehículo no tripulado fue lanzado desde territorio etíope en medio de la escalada de tensiones a lo largo de la frontera entre ambos países",
+     "enlace": "https://elpais.com/internacional/2026-12-31/un-camara-de-al-jazeera-muere-en-un-ataque-con-dron-en-el-este-de-sudan.html",
+     "fecha": "2026-12-31T12:39:40+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+     "resumen": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+     "enlace": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+     "fecha": "2026-12-31T10:52:37+00:00",
+     "fuente": "BBC World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Le Soudan et l’Ethiopie entraînés dans la spirale de la guerre - Le Monde.fr",
+     "resumen": "Le Soudan et l’Ethiopie entraînés dans la spirale de la guerre Le Monde.fr Soudan: que s'est-il passé lors de l’attaque de drones où le journaliste d’Al Jazeera Eltayib Hassan est mort tv5monde L'armée soudanaise détaille l'implication des Émirats arabes Unis et de l'Éthiopie dans le conflit RFI Soudan : attaque sur Gedaref près de la frontière éthiopienne, 3 morts, dont un caméraman d'Al Jazeera ",
+     "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYWNLS0tUdHFfQ3g4ejJPN0VJRFo0N25xYlJnMzdXbjQyZHpYeVBkTkZoMUs0WkphLXJ4M3VZSTJmZ3UzOGFhbUdNeG1XWU5zMFF2RDVtTWF1TDR2bjJfTFRheVotTEg1czVlbThucXVMTnd0ZGRZRHBCeGZHM21rRGFFbUZCV3g1WjNOdWRycldGWXpCUEN6SFJ3N2pCaHRQTHVwNzQtY253cGx5c19ScE90QVE1LXZISzRmcWtodzItTUFXaGFmb2hB?oc=5",
+     "fecha": "2026-12-31T10:06:42+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    }
+   ]
+  },
+  {
+   "id": "camboya-tailandia",
+   "nombre": "Camboya – Tailandia",
+   "puntuacion": {
+    "traccion": 2,
+    "audiencia": 1,
+    "alcance": 0.0,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 3,
+    "seguridad_anuncios": 4,
+    "total": 14,
+    "carril": "vertical reactivo",
+    "menciones": 2,
+    "fuentes": 2,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 2.71,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Thai devotees embrace symbolic rebirth inside coffins for 2027",
+     "resumen": "Devotees in Thailand gathered at Wat Takien temple to take part in a Buddhist New Year ritual, lying in coffins",
+     "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/31/thai-devotees-embrace-symbolic-rebirth-inside-coffins-for-2027?traffic_source=rss",
+     "fecha": "2026-12-31T19:53:38+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Camboya detiene a un ciudadano norcoreano acusado de robar 1.100 millones en criptomonedas",
+     "resumen": "Esta misma semana, la inteligencia surcoreana aseguró que Corea del Norte robó activos virtuales por 6.500 millones de euros en 2026",
+     "enlace": "https://elpais.com/internacional/2026-12-31/camboya-detiene-a-un-ciudadano-norcoreano-acusado-de-robar-1100-millones-en-criptomonedas.html",
+     "fecha": "2026-12-31T11:50:36+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "artico",
+   "nombre": "Ártico – Groenlandia",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.043,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.027,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 5,
+    "total": 18,
+    "carril": "vigilar",
+    "menciones": 1,
+    "fuentes": 1,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 0.98,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Trump repeats false claim that US owns Greenland - The Independent",
+     "resumen": "Trump repeats false claim that US owns Greenland The Independent ‘Mad Emperor’ Trump makes another false claim about Greenland The Independent Donald Trump thinks Greenland is American now The Economist Greenland's Leader Says He Turned Down Four Requests for Direct Talks with Trump اسلام تايمز Trump Forced Greenland Into the Arctic’s Gray Zone Wars Bloomberg.com",
+     "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOb0UtUE53dUtxT2J4SHV1UFc3UTZqVGJPRk16eVhUOWVzWXFTNUt5MWpyTDlJOEx5Wmg1dldoamU1Q1NXMVpqRWkzQlU5QTVfWlZoTnZUVjNtVnFJSVAtZTVtc1p2WGxja3VlYW5DSW85LUJscWR2Rnp3NHhuWjJTWWVNbjVMYmN3c1V2LTlmNDJ0SkFVYXl6dDhUejhjRXZCa1BCZ1ZwUVpnemliU2tmSmtDbk56UHM0dEE?oc=5",
+     "fecha": "2026-12-31T12:54:00+00:00",
+     "fuente": "Google News Reino Unido (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "uk"
+    }
+   ]
+  },
+  {
+   "id": "mar-rojo",
+   "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.077,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.026,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.029,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 5,
+    "seguridad_anuncios": 4,
+    "total": 17,
+    "carril": "vigilar",
+    "menciones": 3,
+    "fuentes": 3,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.14,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Yemen at War: The Houthis Tighten Their Siege on Taiz",
+     "resumen": "The primary front in Yemen’s conflict is now Taiz, a south-central city with a history of resisting Houthi expansion. The Houthis are using tactics that primarily hurt civilians. They should loosen their chokehold, while all sides should allow for opening humanitarian corridors to alleviate suffering.",
+     "enlace": "https://www.crisisgroup.org/cmt/middle-east-north-africa/yemen-saudi-arabia/yemen-war-houthis-tighten-their-siege-taiz",
+     "fecha": null,
+     "fuente": "Crisis Group",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Trump: 'Nuovi attacchi all'Iran? Nulla di imminente' - ANSA",
+     "resumen": "Trump: 'Nuovi attacchi all'Iran? Nulla di imminente' ANSA “Esplosioni in Iran”, ma gli Usa negano il raid. Trump: no attacco imminente ma si comportano male la Repubblica Guerra Iran-Usa e Israele, le notizie in diretta | Arabia Saudita: «Intercettato missile Houthi» Corriere della Sera I giornali statunitensi scrivono che Trump sta valutando nuovi bombardamenti sull’Iran Il Post Fonte Iran a Cnn:",
+     "enlace": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNNnhUYm1GUjA3XzZWV1RNNWdld0RWSmxtTjZqSWN5S3hGZGpZNzVXX1p0S1VpM2dlS3Q1d2lZQ1JRbG1MOTRYMVpzcGtVNVhFSS1OQmxqdnJNSDZucnhmMUJfb1pFZWI1OEVXM3NLN1k0VEIyZDUyVHJPeU1zWlQ1X2dCS2JQRGo1ZzhJSTdVZ0NVaWpiSDJpOXFQel9FSFlJZTY1czZKVGh0SExlb2YtY2dVaVFETk0zN1FoOUNsRnJGUnpweEI0OGUzR3N6Unk4bDNDQklmb3pNSUVKdTNhQXk4aGNkcnBUSk5HZkRMNNIB9AFBVV95cUxOcEtOT2w4ZTVhZ3dEWlI3VElydFFIYXRna0VoUkJ4U3VfRDVFRzR3N3lVNE1JcVppOHpiTUE1VXNDemg5ektqdmJSN2hLNmJiX0U5VkJlR1B1VkU2VWI2dG9VNDJWRzdtTnlmM2dEUExTYUlaY25IVERNMXhRWkJodnhZWkdXYk1oZ2MyR2g2RlJnSGIzQVpVR1RWaVM5Y0Z0bWtobVNnYi1BdXFuSnc0Q2pzU2VRWGw0bVRTT0NLOWJ4MHJaZVM2TzNaT1A0MG0tcW1OajJpUTNvUjdjeTZWdTVlOTV1c0FZTHVSUHFpdUY0MHdk?oc=5",
+     "fecha": "2027-01-01T03:36:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says - CNBC",
+     "resumen": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says CNBC Saudi-led coalition says Houthis have begun laying naval mines in southern Red Sea The Times of Israel Joint Forces Command of the Coalition: The Houthi Terrorist Militia Has Begun Indiscriminately Deploying Naval Mines in the Southern Red Sea صحيفة مال Red Sea maritime security concerns intensify following Saudi-",
+     "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPOVhQeXdiOFFnMng4TEFROGJIaS1UMUdRd1JaQUNpY3ZQVWtscGVaTGdCVXR2d1NSWTBqMDVlb0t0Mm5ySHF2N3VkMV9aNmpsTHZTY0FpU3IwUjRGbk40ZmlQNXFFTmNhU043c1JMM0EyRlRkamlZcGhZZHEyLXRSYjRXa07SAYoBQVVfeXFMTkFQWTBsM1p5Q2xDeVYzbFgxNmNMYTQwN2xzQUlyZHJZdU9CZ2JibWJzcE8yNFdiM2xpRmh2ZHdOLWdYV0xLUUJ1WEpQQmJubWpyU1dsR0ZnNmpQZGprNDg4UF80eTFVYjlnOGZtcFhEZkNPUkVmTjhQa0VWMFh2bTB1eEpRNWlhWlB3?oc=5",
+     "fecha": "2026-12-31T16:18:46+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    }
+   ]
+  },
+  {
+   "id": "corea",
+   "nombre": "Península de Corea",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.126,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.026,
+     "uk": 0.0,
+     "fr": 0.064,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 5,
+    "seguridad_anuncios": 4,
+    "total": 16,
+    "carril": "vigilar",
+    "menciones": 7,
+    "fuentes": 5,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.28,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "New Year's Eve celebrations ring in 2027 around the world. See the photos. - CBS News",
+     "resumen": "New Year's Eve celebrations ring in 2027 around the world. See the photos. CBS News New Year’s 2027: Celebrations Around the World The New York Times From Australia To Kenya To South Korea, Crowds Ring The New Year With Fireworks And Hopes For Peace HuffPost World rings in 2027 after a year of new wars, political upheaval and AI threats NBC News World welcomes 2027 with fireworks and hopes for pea",
+     "enlace": "https://news.google.com/rss/articles/CBMif0FVX3lxTE95aXV5TFlwR2NjbTJTbUhGenRJQWl0QTJvX0hMS0JYcVJobU0zQktWcTVSRDlheUN2cllKbU9mSEppM0ViWnRtVnpKVzI1MlhQOHpwNUZydTYtWXF5ZkZEMmdJdTI4ZWZrSi14YmlOeENBM2JzRjNUWDZKREowQm8?oc=5",
+     "fecha": "2027-01-01T04:55:50+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Kim Jong Un urges Cuba to ‘safeguard its sovereignty’ following US strikes",
+     "resumen": "North Korean leader backs Havana after US attack and praises advances in Pyongyang’s missile defence capabilities.",
+     "enlace": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss",
+     "fecha": "2027-01-01T02:47:11+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Inteligencia israelí y llamado a la resistencia: en vísperas del aniversario de la Revolución, Cuba sigue revuelta",
+     "resumen": "El presidente estadounidense Donald Trump confirmó en una entrevista con ‘NBC News’ que recibió datos de inteligencia de Israel sobre un supuesto plan para atacar su finca de Mar-a-Lago desde La Habana. Mientras tanto, el líder norcoreano Kim Jong-Un ha animado a Cuba defender su soberanía, y el mandatario Miguel Díaz-Canel abre una puerta a la resolución a través del diálogo.",
+     "enlace": "https://www.france24.com/es/am%C3%A9rica-latina/20261231-inteligencia-israel%C3%AD-y-llamado-a-la-resistencia-en-v%C3%ADsperas-del-aniversario-de-la-revoluci%C3%B3n-cuba-sigue-revuelta",
+     "fecha": "2026-12-31T23:58:39+00:00",
+     "fuente": "France 24 Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Le Japon estime que 80 drones de combat collaboratif peuvent remplacer 30 avions de chasse - Zone Militaire",
+     "resumen": "Le Japon estime que 80 drones de combat collaboratif peuvent remplacer 30 avions de chasse Zone Militaire Comment le Japon bâtit un \"archipel de missiles\" pour renforcer sa dissuasion militaire à proximité de la Chine, la Russie et la Corée du Nord BFM Le Japon adopte un budget record pour 2027, tiré par les dépenses militaires lecourrier.vn Le Japon prévoit 80 drones ailiers plutôt que 30 chasseu",
+     "enlace": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa0dKOVBOUDBtbDdvQktNekEtUTdjX2FSbEpIbVBXclg4aHB4S2Q3S201YTNSWk9FcFlBNEF4UHlqUWxScGJkcHlabV9uSk5kVU9vSVVWUWRVNXp1UWNKOGVHcUZ3RWw2T25FcDJMaHdTNXpybGNUNzRMeEVkUHpsdGl3VkxrekVXRnVyUktXa2NuanVJcUgxbVd3ajh4d0ZhNlJ0VHh1RVZ0dkZqc1JPYVZUSEI3dzlvS2dJWkxzenVvUFdF?oc=5",
+     "fecha": "2026-12-31T16:47:31+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Vos anciens parcours Strava peuvent révéler votre adresse : comment les masquer d'un seul coup - Selectra",
+     "resumen": "Vos anciens parcours Strava peuvent révéler votre adresse : comment les masquer d'un seul coup Selectra « StravaLeaks » : les déplacements privés de Vladimir Poutine localisables grâce aux données sportives de ses gardes du corps Le Monde.fr Vladimir Poutine trahi par les sorties sportives d'un de ses gardes du corps La Libre.be Un garde du corps de Vladimir Poutine publie ses courses sur Strava, ",
+     "enlace": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVGR0bkhuSUtmc0thUmJKWm5OVmd3bWYyXzUzaTZCLVNHdTNYa09Kbjl4VzRNRThkQzJGWXJFQjFwUlUyZTFZN3hZYW9KcWk1SWFvcFBtS2g4VDRPZWh2YXY4UjdQSEk4MmNjM1E3ZmRjSnlFMU10UHExT1JoYUh5ZWI1VGVacHpTQnozR01yNm5WVURmRUE?oc=5",
+     "fecha": "2026-12-31T15:41:01+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Quels sont les derniers pays communistes dans le monde? - magazine GEO",
+     "resumen": "Quels sont les derniers pays communistes dans le monde? magazine GEO Stéphane Azihari : «Les fantômes vivants du communisme» Le Figaro Cuba, Chine, Corée du Nord… Que reste-t-il vraiment du communisme ? 20 Minutes Cuba : sous le régime communiste, près de quatre-vingts ans sans élection pluraliste Libération Cuba libre ou la fin emblématique du communisme tropical Ici Beyrouth",
+     "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZHRuOUhzX1UyajZJSjFidU1wRGdLUHVEX0dUdEVJOGZzX1EwbFZYa01abjYzOFFFb3F2OFNKVEN5ZllFTjRUMjl6NENPRW5qLVNtbWpCNmxXZHU3UUJCVlFFcDlwUVc4LWdkYjhtTFFyc2Y0OHh1dEtjUjVYQTlmWndoakdQSUNCeDN3NVpucS1iRFVHTy1Dcw?oc=5",
+     "fecha": "2026-12-31T12:18:00+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    },
+    {
+     "titulo": "Camboya detiene a un ciudadano norcoreano acusado de robar 1.100 millones en criptomonedas",
+     "resumen": "Esta misma semana, la inteligencia surcoreana aseguró que Corea del Norte robó activos virtuales por 6.500 millones de euros en 2026",
+     "enlace": "https://elpais.com/internacional/2026-12-31/camboya-detiene-a-un-ciudadano-norcoreano-acusado-de-robar-1100-millones-en-criptomonedas.html",
+     "fecha": "2026-12-31T11:50:36+00:00",
+     "fuente": "El País Internacional",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "venezuela-caribe",
+   "nombre": "Venezuela – Caribe – EE. UU.",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 3,
+    "alcance": 0.095,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.088,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 4,
+    "total": 16,
+    "carril": "vigilar",
+    "menciones": 5,
+    "fuentes": 3,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.15,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Most Read War on the Rocks Articles of 2026",
+     "resumen": "As we bid farewell to 2026, it’s time to pause and reflect on which stories resonated most with War on the Rocks readers this year. 2026 opened with the American seizure of Nicolás Maduro in Venezuela, soon followed by war with Iran. It closed out with a new conflict in the Caribbean, with American forces going into action against Cuba in the final days of a busy year. The earlier events dominated",
+     "enlace": "https://warontherocks.com/most-read-war-on-the-rocks-articles-of-2026/",
+     "fecha": "2026-12-31T20:15:38+00:00",
+     "fuente": "War on the Rocks",
+     "idioma": "en",
+     "tipo": "think_tank",
+     "mercado": null
+    },
+    {
+     "titulo": "Cuba: CIA esclude rischio droni per gli Usa, Tajani invoca \"transizione democratica come in Venezuela\" - Il Fatto Quotidiano",
+     "resumen": "Cuba: CIA esclude rischio droni per gli Usa, Tajani invoca \"transizione democratica come in Venezuela\" Il Fatto Quotidiano L’esercito di Cuba è rimasto ai tempi dell’Unione Sovietica Il Post Media, veicoli militari armati e soldati all'Avana dopo il raid Usa ANSA I castristi sognano i vietcong: imboscate e kalashnikov contro la superpotenza yankee la Repubblica Cuba, il solo piano rimasto è l’uso ",
+     "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUWlIWFBWS0RvRnBiVGlwMXVrOXoyazdsLXpPQUMybnpCdDhWSmZtb001MmJVVGZnLTlGdWxJSUIyUlBYWUFpWlNZYnJ4cHFPdUlBTjFTYlozdEx0Smc3TDF3d2pBcnVYQ2dPVS1WVkE5UTJQMlJoY2dyanpkNTQ4OGN3VVZkUl9IVTBtZUo4UFNpOW0zWlVMd010SjlFTUE?oc=5",
+     "fecha": "2026-12-31T19:05:33+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Nautica di lusso, i flussi dei superyacht dalla Costa Smeralda ai Caraibi per Capodanno – I dati - La Nuova Sardegna",
+     "resumen": "Nautica di lusso, i flussi dei superyacht dalla Costa Smeralda ai Caraibi per Capodanno – I dati La Nuova Sardegna La festa dei miliardari che blinda l'isola di Saint Barth: 150 superyacht per il Capodanno da 500 miliardi di dollari Il Messaggero Quanto costa festeggiare il Capodanno più esclusivo del mondo, da Dubai a St. Barth Panorama Nautica, la Gallura intercetta i grandi yacht in viaggio ver",
+     "enlace": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQR2RjdXdYOW80dXQtOG4yVWsyQ0d2Smd1Q1ZManphZklCSTdjbkxXYmdqZGdITWdRampUR3R5OHpzQVdTSWk2SDdMM21Ia0t4dFdpNFJlc3IzXy1pb3lFbmVydm82NzFNODZPbVRNUFVDSEFCdm5GV2Q4VGdrcldYUHpFUjgwUTRUcGtqTUNPWG9vS0g4aTNfdkdzRE80RFl6X3ZJcnRMOWxTOXNfUUt2cnQ4U3hTU2F0aVE3ZnJfNkxhYjZNLXpzMm84bm1SMlo4a0hHUFhSS1lSZzZqNE1ybWx4ZjNvSDdlclc1N29iZzVyTThrZWE5b21FMzU5VmpfWjdVS29MRElFV0k?oc=5",
+     "fecha": "2026-12-31T13:41:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Un anno di foto: i 12 scatti che raccontano il 2026 - La Stampa",
+     "resumen": "Un anno di foto: i 12 scatti che raccontano il 2026 La Stampa Le nostre storie dell'anno, da tutto il mondo Il Foglio Che anno è stato, con le fotografie Il Post Otto e Cinquanta - Il 2026 raccontato dagli ospiti, dal blitz in Venezuela alla sfida di Le Pen Radio Radicale Il 2026 in 20 notizie che hanno cambiato il mondo: dall’Ucraina a Cuba, dalla cattura di Maduro alla bocciatura di Trump Il Fat",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWTgyblFfV3dKblBfSUpCdHM1NWFpOVdFVHlKUUtvNzl5aGNwWlJTTmE1anJVclVsanlFZzlNcmhlUy1KZVZ4V0JOeTZIVzFGU0g4WEVVZEVaaFhxMGZXQ2dPTExZc3Ezak91Q3dsUXFOWHY1OF8zMTlET2RRZExLcmtNQThLaWpxY0dJTFdUU2FLQk54b1hJcHU5dldocGlVRWZPYVp5aFBJZmZRSnc?oc=5",
+     "fecha": "2026-12-31T11:28:00+00:00",
+     "fuente": "Google News Italia (Internacional)",
+     "idioma": "it",
+     "tipo": "mercado",
+     "mercado": "it"
+    },
+    {
+     "titulo": "Trump cannot replicate Venezuela strategy in Cuba, says Florida Republican",
+     "resumen": "Cuban American congressman Mario Díaz-Balart says country has no Delcy Rodríguez equivalent but predicts government will fall before Trump leaves office A senior Republican congressman from south Florida has cast doubt on whether Donald Trump could replicate his Venezuela strategy in Cuba, saying he does not believe there is a figure within the Cuban government equivalent to interim president Delc",
+     "enlace": "https://www.theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump",
+     "fecha": "2026-12-31T11:00:49+00:00",
+     "fuente": "The Guardian World",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "narco-latam",
+   "nombre": "Narco y crimen organizado (LatAm)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 3,
+    "alcance": 0.092,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.051,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 2,
+    "total": 14,
+    "carril": "vigilar",
+    "menciones": 8,
+    "fuentes": 3,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.08,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Haiti: Violence and displacement in Carrefour and Port-au-Prince communes - Situation report No. 2 (as of 30 December 2026)",
+     "resumen": "Country: Haiti Source: UN Office for the Coordination of Humanitarian Affairs Please refer to the attached file. ore than 39,000 people (10,855 households) had been displaced as of 23 December, according to the International Organization for Migration (IOM). Humanitarian access to Carrefour remains severely restricted. The US$60.1 million Emergency Response Plan targets 184,000 affected people. In",
+     "enlace": "https://reliefweb.int/report/haiti/haiti-violence-and-displacement-carrefour-and-port-au-prince-communes-situation-report-no-2-30-december-2026",
+     "fecha": "2026-12-31T17:44:14+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Haiti: Haïti : Violences et déplacements dans les communes de Carrefour et de Port-au-Prince – Rapport de situation n° 2 (au 30 décembre 2026)",
+     "resumen": "Country: Haiti Source: UN Office for the Coordination of Humanitarian Affairs Please refer to the attached file. Plus de 39 000 personnes déplacées (10 855 ménages) au 23 décembre selon l'Organisation International des Migrations (OIM). L’accès humanitaire à Carrefour demeure fortement restreint. Le plan de réponse d’urgence de $60,1M cible 184 000 personnes affectées. En appui, les Fonds humanita",
+     "enlace": "https://reliefweb.int/report/haiti/haiti-violences-et-deplacements-dans-les-communes-de-carrefour-et-de-port-au-prince-rapport-de-situation-ndeg-2-au-30-decembre-2026",
+     "fecha": "2026-12-31T13:44:57+00:00",
+     "fuente": "ReliefWeb",
+     "idioma": "en",
+     "tipo": "oficial",
+     "mercado": null
+    },
+    {
+     "titulo": "Conductor resulta herido tras agresión durante conflicto vial en la colonia Nuevo México, Zapopan - TV Azteca Jalisco",
+     "resumen": "Conductor resulta herido tras agresión durante conflicto vial en la colonia Nuevo México, Zapopan TV Azteca Jalisco",
+     "enlace": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNQmVtRHVINDlwcGx2dndwZW16WmJZWERBdEJXTlBTSVRDdEY4UTA3X3lyWUg3eWNfZVQ4V25zaF92cTl2R1A4U0JIM2xianRTdzNMcTZIbG9ZOXNxVl9GRHUzcVJsV0MyeDJKZkhOT3R4WWJVc2syT3pHaWpjTno1V3dYT0t0dkMzWDFzMUQzVlB1emtCRk5wNmJUR2ltcTVJc2EyZll2SS1UZy1WcVNwTHBfQ3I1Mmo4ajRxNFJOdGlITkNfQzM4dWl5ZUY1WkoxZHR6d3RWUVZHblMxZG4zUjV2cm8?oc=5",
+     "fecha": "2027-01-01T04:58:40+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "El Salvador sumó 3.056 detenciones en 2026 bajo la llamada \"guerra contra las pandillas\" - Yahoo",
+     "resumen": "El Salvador sumó 3.056 detenciones en 2026 bajo la llamada \"guerra contra las pandillas\" Yahoo",
+     "enlace": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTVd5aVBYQVRlVlhTc1lLTExrTHVvV2lrZ3BtRU1XWjM1bXpGM2xMd3RGbGpURzRaMVIydlhpWVE3VDZBeDM3WTNvc2hqYTk2REUtaUZMNjdhNTVuZ0pIRTNwMFZTLUVDamJaZHM0UTR6SFJFZmVpS1h6bUJrMnJXcUxSdXB4S2I1WGE4Yg?oc=5",
+     "fecha": "2027-01-01T00:39:00+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Desapariciones, ataques armados y asesinatos marcaron la guerra entre Los Chapitos y La Mayiza en Sinaloa durante 2026 - Infobae",
+     "resumen": "Desapariciones, ataques armados y asesinatos marcaron la guerra entre Los Chapitos y La Mayiza en Sinaloa durante 2026 Infobae",
+     "enlace": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQU0VJcWg1YThNWlFhZGdzSkNuMXFhSmZtWTJ1V1IyX29SZ2padC1MNVRod2o4N0VPTzlZYnVGSUFFeXVvUHJ2MVlPWThObGh3NUVWSHhaQzFUektwZWRtMGNjWi1CV2dVd3NIQ0ZXOUxwRDZDdzZIa2VnZzBUVS1lSjlHY19lVTZoUWIyU2lGUjRNNk82ajZwcmFDQ0txSUhJYjR0X2RTX1JWYVFCTlh4U3ctYXNWR0lWeklpSzAyYTBlTnBUdy1mNXVMQzhyWmMzU0haUldJVng5eEtFOXFILWpaYkpqTFYtaWNTblJtUGNUQdIBjAJBVV95cUxPSWJLR1c2VEd4bFotMGxESG5rTmdtTzZpc2dfR21WTS1XclR3ZldyNFV4RVdiandvaUJWNDAtVnROZ2ZEcnZsaF81Ynh3Q3FoUDZPSHo3NkxhWEJHTzEwRkJzRzZhR0x5OTVDWkpTUklFc2VvTnpsTkZRNm5hU3lzQVVoREY2c0FlVVV4Y2tGbE5kN1BjN3ZBQ0FYVkZ0M0l5Zi04WXozOEV1ckJDTEZjTGxucm52NXlRbERXVW9YRHY4WkVpRXlLS0xCY2NJM0VSQ0NUZEZtUkplb0hmeDZRM3FocWZQbkF4U3h0MEtaYVRBWmtaWDQ1NGNPMk1mbFExeWpPMEk3bWdsMTdu?oc=5",
+     "fecha": "2026-12-31T21:44:00+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    },
+    {
+     "titulo": "Russian woman, 23, wanted over supermarket freezer hacks - The Times",
+     "resumen": "Russian woman, 23, wanted over supermarket freezer hacks The Times Urgent hunt for Russian hacker behind 'NoName057(16)' group that targeted UK local councils The Mirror Urgent hunt for Russian ‘hacker’, 23, behind notorious European cyber gang The Sun Germany's BKA Hunts Five Suspected Members of Pro-Russian Hacker Group NoName057(16) upday News Glamorous Russian hacker, 23, wanted for supermarke",
+     "enlace": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUlNRbUlMUU4wTDlUVXdobVcza3hvcWx0VHNvczBLVk5LRlp0SGstX1loUGNLWExvbnpLWFFpVVJVLWNKdmVtNldsaTFqdnRTME91Z19GRlpqbVROYjFuUk9XYUxDb0ZfNlpTa0lTYllYT2pWb1VrQm0yZHViYUFIZnQyNDJOZXM5UzVvaDZKM2tKT2VHQUNWYW15S3NEdG05a0JyYUVqaUZvZ0Nf?oc=5",
+     "fecha": "2026-12-31T18:00:00+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "Military plane crashes into building in Ecuador, killing at least 2 airmen - CBS News",
+     "resumen": "Military plane crashes into building in Ecuador, killing at least 2 airmen CBS News Dramatic video shows military plane slamming into buildings near Ecuador airport Fox News Massive fireball as military plane goes off runway and slams into buildings in Ecuador Daily Mail King Air crash kills two in Ecuador airport’s second accident in 83 days AeroTime Cuenca Airport Reopens After Military Aircraft",
+     "enlace": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9wc29YWG4yUEpRcVpDTWpDdkhLNDgzUlpHNWV6OW5jd2k2UGV5MXktMV9yUzZBekRsbmVGWnJsbUNuYXJfU2JUajdYQ1R2Yzl0VTZHSWR5RmJ6Y0JyRkZlQ253SDVZU3lITzB5VHFPeGl2ZTk3SEc0V2VlLXNsUnM?oc=5",
+     "fecha": "2026-12-31T14:55:24+00:00",
+     "fuente": "Google News Estados Unidos (Internacional)",
+     "idioma": "en",
+     "tipo": "mercado",
+     "mercado": "us"
+    },
+    {
+     "titulo": "El temor de EU: drones baratos transformaron la guerra en Ucrania, Medio Oriente... y entre cárteles mexicanos - La Crónica de Hoy",
+     "resumen": "El temor de EU: drones baratos transformaron la guerra en Ucrania, Medio Oriente... y entre cárteles mexicanos La Crónica de Hoy",
+     "enlace": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNbVBDcHVpWkhzU0pTcFFaT2NtZE9hTG43S0VhVXluUm1heUdLV0hIUVB6T1E3Q1VYdUtwNEJ5OWdkbVFwQk9jbDVEOGRXcnV1NVBHcm5NX0ppSkZxdUpuMUdsTmF4T1JWeVFYRjZsZFk5WUtjYXpvQ0lfMGtkU1BRMDNaQTZ4TVRtWTdqbjlGdGNadldhUzhSRkxZTkNzNVNvYUQ2c1pLNlZyMVlvb213eUZVTnRmaFNDN0lSR2pzQ1FZR0xZNFA4MlFPanF3SlJ2eWY0ZU9zRlY0d19BQ2hMT01TUVg3eWZm?oc=5",
+     "fecha": "2026-12-31T13:47:17+00:00",
+     "fuente": "Google News MX (conflictos)",
+     "idioma": "es",
+     "tipo": "agregador",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "sahel",
+   "nombre": "Sahel (Malí, Burkina Faso, Níger)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 2,
+    "alcance": 0.027,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.021,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 3,
+    "total": 14,
+    "carril": "vigilar",
+    "menciones": 2,
+    "fuentes": 2,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 1.25,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "Evacuada la catedral de Estrasburgo por una falsa alarma yihadista",
+     "resumen": "Sendos detenidos por gritar \"Alá es grande\" en la catedral estrasburguesa y en otra iglesia de la ciudad francesa que alberga una de las sedes del Parlamento Europeo.",
+     "enlace": "https://www.dw.com/es/evacuada-la-catedral-de-estrasburgo-por-una-falsa-alarma-yihadista/a-80327486?maca=spa-rss-sp-all-1122-xml-mrss",
+     "fecha": "2026-12-31T16:58:00+00:00",
+     "fuente": "DW Español",
+     "idioma": "es",
+     "tipo": "prensa",
+     "mercado": null
+    },
+    {
+     "titulo": "Algérie – Niger : nouveau message de Tebboune à Tiani - TSA - Tout Sur l'Algérie",
+     "resumen": "Algérie – Niger : nouveau message de Tebboune à Tiani TSA - Tout Sur l'Algérie Tchad-Niger : une relation de voisinage marquée par le soupçon, sur fond de crise sécuritaire France 24 Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad RFI Adjal chez Tiani L'Expression La région reste très convoitée et sujette à de fortes rivalités géopolitiques ",
+     "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWWhub0ZHNDRfOWN5d0Q5X01ZWWtYWHNCMHNwSzI0VEJzRWxMOWUwYTFSdlRUSUpXZWRXNHVIak9aUm4zZ0hIcGlaY1o5NnBHLWdZc0Z1d2p6VFlSLUVZeXpZckdFa3daVlJFSElkM3R5RU9kanNUcEZJRkg4djl5b1hJSHM?oc=5",
+     "fecha": "2026-12-31T13:15:46+00:00",
+     "fuente": "Google News Francia (Internacional)",
+     "idioma": "fr",
+     "tipo": "mercado",
+     "mercado": "fr"
+    }
+   ]
+  },
+  {
+   "id": "rdc-ruanda",
+   "nombre": "RD Congo – Ruanda (M23)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 1,
+    "alcance": 0.0,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 3,
+    "total": 13,
+    "carril": "vigilar",
+    "menciones": 1,
+    "fuentes": 1,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": 0.91,
+    "alertas_graficas": 0
+   },
+   "titulares": [
+    {
+     "titulo": "DR Congo, rebel alliance announce ‘humanitarian pause’ in fighting",
+     "resumen": "Cessation of hostilities could allow much-needed humanitarian access to areas devastated by the Ebola virus.",
+     "enlace": "https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting?traffic_source=rss",
+     "fecha": "2026-12-31T23:45:46+00:00",
+     "fuente": "Al Jazeera",
+     "idioma": "en",
+     "tipo": "prensa",
+     "mercado": null
+    }
+   ]
+  },
+  {
+   "id": "armenia-azerbaiyan",
+   "nombre": "Cáucaso (Armenia – Azerbaiyán)",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 1,
+    "alcance": 0.0,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 5,
+    "durabilidad": 4,
+    "seguridad_anuncios": 4,
+    "total": 15,
+    "carril": "sin novedades",
+    "menciones": 0,
+    "fuentes": 0,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": null,
+    "alertas_graficas": 0
+   },
+   "titulares": []
+  },
+  {
+   "id": "siria",
+   "nombre": "Siria",
+   "puntuacion": {
+    "traccion": 1,
+    "audiencia": 1,
+    "alcance": 0.0,
+    "cuotas_mercado": {
+     "es": 0.0,
+     "mx": 0.0,
+     "us": 0.0,
+     "uk": 0.0,
+     "fr": 0.0,
+     "it": 0.0,
+     "pt": 0.0,
+     "de": 0.0
+    },
+    "mapa": 4,
+    "durabilidad": 4,
+    "seguridad_anuncios": 3,
+    "total": 13,
+    "carril": "sin novedades",
+    "menciones": 0,
+    "fuentes": 0,
+    "gdelt_ratio": null,
+    "wikipedia_ratio": null,
+    "alertas_graficas": 0
+   },
+   "titulares": []
+  }
+ ]
+}
