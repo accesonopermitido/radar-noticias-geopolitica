@@ -1,0 +1,10 @@
+const canvasTex=(w,h,draw)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; };
+const texPlane=(tex,w,h,emi=false,o={})=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),emi?new THREE.MeshBasicMaterial(Object.assign({map:tex,toneMapped:true},o)):new THREE.MeshStandardMaterial(Object.assign({map:tex,roughness:0.85},o)));
+const darkM=PM(0x1c1e22,{r:0.45,m:0.2}), steelM=PM(0x8a9096,{r:0.35,m:0.85}), concM=PM(0xb0a894,{r:0.9,noise:301,rep:6,bump:0.5}), glassD=new THREE.MeshPhysicalMaterial({color:0x1a2430,roughness:0.12,clearcoat:0.6,envMapIntensity:0.6});
+const link=(a,b,r,m)=>{ const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,a.distanceTo(b),10),m); c.position.copy(a).add(b).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize()); return c; };
+await FLG.loadFlags(['us','us48','ir','ir33','un','il']); const wave=FLG.wave;
+const inL=[0,1,2].map(()=>{ const l=new THREE.PointLight(0xfff0dc,0,30,1.6); scene.add(l); return l; });
+const key=new THREE.SpotLight(0xffe8cc,0,0,0.8,0.6,1.4); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.bias=-0.0004; key.shadow.normalBias=0.004; scene.add(key,key.target);
+const glowSpriteT=canvasTex(128,128,(g,w,h)=>{ const r=g.createRadialGradient(64,64,0,64,64,64); r.addColorStop(0,'rgba(255,240,210,1)'); r.addColorStop(0.25,'rgba(255,170,90,0.75)'); r.addColorStop(0.6,'rgba(200,80,30,0.22)'); r.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=r; g.fillRect(0,0,w,h); });
+const glowSprite=(c=0xffffff)=>new THREE.Sprite(new THREE.SpriteMaterial({map:glowSpriteT,color:c,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,toneMapped:false,fog:false}));
+function puffT(){ return puffT.t||(puffT.t=canvasTex(128,128,(g)=>{ for(let i=0;i<26;i++){ const a=rnd(i)*7,r=rnd(i+9)*34,x=64+Math.cos(a)*r,y=64+Math.sin(a)*r,R=16+rnd(i+3)*18; const q=g.createRadialGradient(x,y,0,x,y,R); q.addColorStop(0,'rgba(255,255,255,.22)'); q.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=q; g.fillRect(0,0,128,128); } })); }
