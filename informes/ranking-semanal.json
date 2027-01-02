@@ -1,153 +1,153 @@
 {
  "dias": 7,
- "desde": "2026-12-26",
- "hasta": "2027-01-01",
+ "desde": "2026-12-27",
+ "hasta": "2027-01-02",
  "recomendado": {
   "id": "cuba-eeuu",
   "nombre": "Cuba – EE. UU.",
-  "nota": 25.21,
-  "media": 23.7,
+  "nota": 24.11,
+  "media": 23.6,
   "dias_con_noticias": 7,
-  "dias_video_largo": 7,
-  "tendencia": 0,
-  "carril_hoy": "VÍDEO LARGO",
-  "total_hoy": 24,
-  "menciones_semana": 883
+  "dias_video_largo": 6,
+  "tendencia": -1,
+  "carril_hoy": "vertical reactivo",
+  "total_hoy": 22,
+  "menciones_semana": 866
  },
  "shorts": [
   {
    "id": "iran-golfo",
    "nombre": "Irán – Golfo – Ormuz",
-   "nota": 22.61,
-   "media": 21,
+   "nota": 22.96,
+   "media": 21.1,
    "dias_con_noticias": 7,
-   "dias_video_largo": 4,
-   "tendencia": 1.6,
+   "dias_video_largo": 5,
+   "tendencia": 1.2,
    "carril_hoy": "VÍDEO LARGO",
    "total_hoy": 22,
-   "menciones_semana": 258
+   "menciones_semana": 399
   },
   {
-   "id": "ucrania-rusia",
-   "nombre": "Ucrania – Rusia",
-   "nota": 24.16,
-   "media": 22.6,
+   "id": "israel-gaza-libano",
+   "nombre": "Israel – Gaza – Líbano",
+   "nota": 21.52,
+   "media": 19.9,
    "dias_con_noticias": 7,
    "dias_video_largo": 6,
-   "tendencia": 0.4,
+   "tendencia": 0.5,
    "carril_hoy": "VÍDEO LARGO",
-   "total_hoy": 22,
-   "menciones_semana": 586
+   "total_hoy": 20,
+   "menciones_semana": 402
   },
   {
    "id": "china-taiwan",
    "nombre": "China – Taiwán – Mar de China Meridional",
-   "nota": 20.82,
-   "media": 19.9,
+   "nota": 20.28,
+   "media": 20.1,
    "dias_con_noticias": 7,
    "dias_video_largo": 1,
-   "tendencia": 1,
+   "tendencia": -0.1,
    "carril_hoy": "vertical reactivo",
    "total_hoy": 20,
-   "menciones_semana": 52
+   "menciones_semana": 55
   }
  ],
  "ranking": [
   {
    "id": "cuba-eeuu",
    "nombre": "Cuba – EE. UU.",
-   "nota": 25.21,
-   "media": 23.7,
-   "dias_con_noticias": 7,
-   "dias_video_largo": 7,
-   "tendencia": 0,
-   "carril_hoy": "VÍDEO LARGO",
-   "total_hoy": 24,
-   "menciones_semana": 883
-  },
-  {
-   "id": "ucrania-rusia",
-   "nombre": "Ucrania – Rusia",
-   "nota": 24.16,
-   "media": 22.6,
+   "nota": 24.11,
+   "media": 23.6,
    "dias_con_noticias": 7,
    "dias_video_largo": 6,
-   "tendencia": 0.4,
-   "carril_hoy": "VÍDEO LARGO",
+   "tendencia": -1,
+   "carril_hoy": "vertical reactivo",
    "total_hoy": 22,
-   "menciones_semana": 586
+   "menciones_semana": 866
   },
   {
    "id": "iran-golfo",
    "nombre": "Irán – Golfo – Ormuz",
-   "nota": 22.61,
-   "media": 21,
+   "nota": 22.96,
+   "media": 21.1,
    "dias_con_noticias": 7,
-   "dias_video_largo": 4,
-   "tendencia": 1.6,
+   "dias_video_largo": 5,
+   "tendencia": 1.2,
    "carril_hoy": "VÍDEO LARGO",
    "total_hoy": 22,
-   "menciones_semana": 258
+   "menciones_semana": 399
+  },
+  {
+   "id": "ucrania-rusia",
+   "nombre": "Ucrania – Rusia",
+   "nota": 22.76,
+   "media": 22.1,
+   "dias_con_noticias": 7,
+   "dias_video_largo": 5,
+   "tendencia": -0.6,
+   "carril_hoy": "vertical reactivo",
+   "total_hoy": 20,
+   "menciones_semana": 525
   },
   {
    "id": "israel-gaza-libano",
    "nombre": "Israel – Gaza – Líbano",
-   "nota": 21.38,
-   "media": 19.7,
+   "nota": 21.52,
+   "media": 19.9,
    "dias_con_noticias": 7,
    "dias_video_largo": 6,
    "tendencia": 0.5,
    "carril_hoy": "VÍDEO LARGO",
-   "total_hoy": 19,
-   "menciones_semana": 337
+   "total_hoy": 20,
+   "menciones_semana": 402
   },
   {
    "id": "china-taiwan",
    "nombre": "China – Taiwán – Mar de China Meridional",
-   "nota": 20.82,
-   "media": 19.9,
+   "nota": 20.28,
+   "media": 20.1,
    "dias_con_noticias": 7,
    "dias_video_largo": 1,
-   "tendencia": 1,
+   "tendencia": -0.1,
    "carril_hoy": "vertical reactivo",
    "total_hoy": 20,
-   "menciones_semana": 52
-  },
-  {
-   "id": "venezuela-caribe",
-   "nombre": "Venezuela – Caribe – EE. UU.",
-   "nota": 18.79,
-   "media": 18.3,
-   "dias_con_noticias": 7,
-   "dias_video_largo": 2,
-   "tendencia": 0.1,
-   "carril_hoy": "vigilar",
-   "total_hoy": 16,
-   "menciones_semana": 78
-  },
-  {
-   "id": "mar-rojo",
-   "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
-   "nota": 18.29,
-   "media": 18.3,
-   "dias_con_noticias": 7,
-   "dias_video_largo": 0,
-   "tendencia": 0,
-   "carril_hoy": "vigilar",
-   "total_hoy": 17,
-   "menciones_semana": 45
+   "menciones_semana": 55
   },
   {
    "id": "india-pakistan",
    "nombre": "India – Pakistán – Cachemira",
-   "nota": 17.88,
-   "media": 17.1,
+   "nota": 18.54,
+   "media": 17.6,
    "dias_con_noticias": 7,
    "dias_video_largo": 1,
-   "tendencia": 0.7,
-   "carril_hoy": "VÍDEO LARGO",
-   "total_hoy": 20,
-   "menciones_semana": 52
+   "tendencia": 1.7,
+   "carril_hoy": "vertical reactivo",
+   "total_hoy": 19,
+   "menciones_semana": 55
+  },
+  {
+   "id": "venezuela-caribe",
+   "nombre": "Venezuela – Caribe – EE. UU.",
+   "nota": 18.39,
+   "media": 18.7,
+   "dias_con_noticias": 7,
+   "dias_video_largo": 2,
+   "tendencia": -1.5,
+   "carril_hoy": "vertical reactivo",
+   "total_hoy": 18,
+   "menciones_semana": 82
+  },
+  {
+   "id": "mar-rojo",
+   "nombre": "Mar Rojo – Bab el-Mandeb – Suez",
+   "nota": 17.39,
+   "media": 18.1,
+   "dias_con_noticias": 7,
+   "dias_video_largo": 0,
+   "tendencia": -1.2,
+   "carril_hoy": "vigilar",
+   "total_hoy": 17,
+   "menciones_semana": 42
   },
   {
    "id": "artico",
@@ -164,14 +164,14 @@
   {
    "id": "guerra-comercial",
    "nombre": "Guerra comercial – aranceles – tierras raras",
-   "nota": 16.59,
-   "media": 16.3,
+   "nota": 16.6,
+   "media": 16,
    "dias_con_noticias": 7,
    "dias_video_largo": 0,
-   "tendencia": 0.4,
-   "carril_hoy": "vertical reactivo",
-   "total_hoy": 18,
-   "menciones_semana": 41
+   "tendencia": 0.8,
+   "carril_hoy": "vigilar",
+   "total_hoy": 16,
+   "menciones_semana": 38
   }
  ]
 }
