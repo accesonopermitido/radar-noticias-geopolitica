@@ -15,6 +15,7 @@ Solo usa la biblioteca estándar de Python 3.9+.
 from __future__ import annotations
 
 import argparse
+from zoneinfo import ZoneInfo
 import datetime as dt
 import email.utils
 import gzip
@@ -79,7 +80,7 @@ def parse_fecha(texto: str | None) -> dt.datetime | None:
         except ValueError:
             return None
     if f.tzinfo is None:
-        f = f.replace(tzinfo=dt.timezone.utc)
+        return None
     return f
 
 
@@ -308,75 +309,125 @@ def ranking_semanal(salida: Path, fecha: str, filas: list[dict], dias: int = 7) 
             "recomendado": recomendado, "shorts": shorts, "ranking": ranking[:10]}
 
 
-def titulares_clave(fila: dict, claves: list[str], n: int = 3) -> list[dict]:
-    """Los titulares que mejor cuentan la noticia: primero los que nombran el conflicto en el
-    propio titular (no solo en el resumen) y, dentro de esos, los de prensa antes que informes."""
-    def orden(x):
-        en_titulo = any(patron(k).search(normalizar(x["titulo"])) for k in claves) if claves else False
-        informe = x["fuente"].lower().startswith(("reliefweb", "onu", "un news", "crisis group"))
-        return (not en_titulo, informe)
-    return sorted(fila["titulares"], key=orden)[:n]
+# ---------------------------------------------------------------- Radar 2.0
+# El ranking semanal y los 18 dossiers conservan sus escalas históricas.
+# La unidad de selección del Short pasa a ser el acontecimiento, sobre 100.
+def identidad(x):
+    titulo = normalizar(x["titulo"])
+    medio = x["fuente"]
+    if medio.lower().startswith("google news") and " - " in titulo:
+        titulo, medio = titulo.rsplit(" - ", 1)
+    origen = normalizar(medio)
+    for alias in ("bbc", "reuters", "associated press", "al jazeera", "el pais",
+                  "guardian", "france 24", "europa press", "afp", "dw "):
+        if alias in origen:
+            origen = alias.strip()
+            break
+    if origen.startswith("google news"):
+        origen = "agregador"
+    return " ".join(re.findall(r"[a-z0-9]+", titulo)), origen
 
 
-# ---------------------------------------------------------------- short del día
-def short_del_dia(salida: Path, fecha: str, filas: list[dict], claves: dict[str, list[str]] | None = None) -> dict:
-    """Elige SIEMPRE un tema para el Short de hoy (mínimo 1 Short al día), más 2 alternativas.
+_ACCIONES = [
+    ("tregua", r"tregua|alto el fuego|ceasefire|cease fire|armisticio|truce|cessez le feu"),
+    ("ruptura", r"ruptura|rompe[n]?|rompio|severs?|cuts ties"),
+    ("cierre", r"cierra[n]?|cierre|bloqueo|blockade|closes?|closure|closed"),
+    ("ataque", r"ataque[s]?|ataca[n]?|bombard\w*|misil\w*|missiles?|airstrikes?|strikes?|attacks?|attacked|invasion|invades?"),
+    ("mandato", r"mandato|mandate|retirada|withdraw\w*|finul|unifil"),
+    ("acuerdo", r"firma[n]?|firmo|acuerdo|acuerdos|tratado|treaty|signs?|signed|deal|agreement|sanctions?|sanciones|decreto|ley|law"),
+    ("despliegue", r"desplieg\w*|deploy\w*|tropas|troops"),
+    ("restricción", r"restric\w*|arancel\w*|tariffs?|bans?|prohibe|suspende|suspends?"),
+]
+_DUDAS = re.compile(r"\b(niega\w*|no|denies|not|desmiente\w*|afirma\w*|dice[n]?|habria|podria[n]?|firmara|cerrara|if|may|could|will|would|rumou?rs?|claims?|warns?|amenaza\w*|advierte\w*|segun|says?|plans?|announce\w*|anuncia\w*|reportedly|alleged\w*)\b")
 
-    Premia lo que es noticia HOY: puntuación de hoy, tracción que sube frente a los 3 días
-    anteriores y picos de GDELT/Wikipedia. Penaliza repetir el Short de ayer o anteayer para
-    que el canal no hable de lo mismo todos los días, salvo que el tema se dispare.
-    """
-    hoy = dt.date.fromisoformat(fecha)
-    previos: dict[int, dict] = {}
-    for f in salida.glob("radar-*.json"):
-        try:
-            d = dt.date.fromisoformat(f.stem[len("radar-"):])
-            k = (hoy - d).days
-            if 0 < k <= 3:
-                previos[k] = json.loads(f.read_text(encoding="utf-8"))
-        except (ValueError, json.JSONDecodeError):
+
+def seleccion_v2(noticias, filas, ahora, ventana=24):
+    grupos = {}
+    asignacion = {}
+    for fila in filas:
+        for x in fila["titulares"]:
+            asignacion.setdefault(id(x), fila)
+    for x in noticias:
+        marca = x["fecha"]
+        if not marca or not (dt.timedelta(0) <= ahora - marca <= dt.timedelta(hours=ventana)):
             continue
-    trac_prev: dict[str, list[int]] = {}
-    for datos in previos.values():
-        for c in datos.get("conflictos", []):
-            p = c["puntuacion"]
-            trac_prev.setdefault(c["id"], []).append(p["traccion"] if p["menciones"] else 1)
-    elegidos_antes = {k: (datos.get("short_del_dia") or {}).get("id") for k, datos in previos.items()}
+        if not re.match(r"^https?://[^\s]+$", x["enlace"], re.I):
+            continue
+        texto, medio = identidad(x)
+        if not texto or re.search(r"\b(football|soccer|futbol|tenis|nba)\b", texto):
+            continue
+        fila = asignacion.get(id(x))
+        tema = fila["nombre"] if fila else "Emergente"
+        for nombre, exp in [("Líbano", r"liban\w*|lebanon|unifil|finul|beirut"),
+                            ("Gaza", "gaza"), ("Ormuz", "ormuz|hormuz")]:
+            if re.search(r"\b(" + exp + r")\b", texto):
+                tema = nombre
+                break
+        accion = next((nom for nom, exp in _ACCIONES if re.search(r"\b(" + exp + r")\b", texto)), "contexto")
+        if tema == "Emergente" and not re.search(r"\b(guerra|militar\w*|military|frontera\w*|diplom\w*|nuclear|otan|nato|embajad\w*|army|war|presiden\w*|ejercito|golpe de estado|missile\w*|tropas|troops|sanciones|sanctions|minister\w*)\b", texto):
+            continue
+        palabras = {w for w in texto.split() if len(w)>3 and w not in
+                    {"from","with","that","after","para","entre","ante","como","says","sobre","contra","tras","este","esta","desde"}}
+        duda = bool(_DUDAS.search(texto) or "?" in x["titulo"])
+        registro = {"titulo": x["titulo"], "fuente": x["fuente"], "enlace": x["enlace"],
+                    "origen": medio, "fecha": marca.isoformat(), "atribuir": duda}
+        lista = grupos.setdefault((tema, accion), [])
+        for g in lista:
+            comunes = len(g["palabras"] & palabras)
+            if texto in g["textos"] or (comunes >= 3 and comunes >= .58 * max(len(palabras), len(g["palabras"]))
+                    and abs((marca-g["hora"]).total_seconds()) < 28800):
+                break
+        else:
+            g = dict(palabras=palabras, textos=set(), medios=set(), refs=[], hora=marca, fila=fila)
+            lista.append(g)
+        if texto in g["textos"] or medio in g["medios"] or any(a["enlace"] == registro["enlace"] for a in g["refs"]):
+            continue
+        g["textos"].add(texto)
+        g["medios"].add(medio)
+        g["refs"].append(registro)
+        g["hora"] = max(g["hora"], marca)
 
     candidatos = []
-    for f in filas:
-        p = f["puntuacion"]
-        if p["menciones"] == 0 or p["fuentes"] < 2:
+    for (tema, accion), lista in grupos.items():
+        for g in lista:
+            fila = g["fila"] or {}
+            p = fila.get("puntuacion", {})
+            refs = g["refs"]
+            horas = (ahora-g["hora"]).total_seconds()/3600
+            grave = accion in {"tregua","cierre","ruptura","ataque"}
+            directas = [a for a in refs if not a["atribuir"] and a["origen"] != "agregador"
+                        and (ahora-dt.datetime.fromisoformat(a["fecha"])).total_seconds() <= 10800]
+            p1 = grave and tema != "Emergente" and horas <= 2 and len(directas) >= 2
+            puntos = {"actualidad": round(25*max(0,1-horas/24)), "titulares_distintos": min(25,10*len(refs)),
+                      "accion": 20 if accion != "contexto" else 0, "tema": 10 if tema != "Emergente" else 0,
+                      "urgencia": 10 if grave else 0, "formulacion_directa": 10 if any(not a["atribuir"] for a in refs) else 0}
+            nota = sum(puntos.values())
+            nivel = 1 if p1 else 2 if nota>=70 else 3 if nota>=48 else 4 if nota>=28 else 5
+            if all(a["atribuir"] for a in refs):
+                nivel = max(nivel,3)
+            candidatos.append(dict(id=fila.get("id","emergente"), nombre=tema, hecho=refs[0]["titulo"],
+                tipo=accion, prioridad="P"+str(nivel), nota=nota, desglose=puntos, total_hoy=p.get("total",0),
+                carril_hoy=p.get("carril","vigilar"), subida=0, titulares=refs[:4],
+                motivos=[accion, f"{horas:.1f} h desde publicación", f"orígenes estimados: {len(refs)}",
+                         "Verificar hechos y fuentes antes de publicar"]))
+    candidatos.sort(key=lambda c:(c["prioridad"],-c["nota"],-c["total_hoy"]))
+    # Una sola plaza por tema y tipo de hecho. Las demás versiones siguen
+    # consultables en candidatos, incluso si tienen cifras incompatibles.
+    top = []
+    claves = set()
+    for c in candidatos:
+        if c["prioridad"] not in ("P1", "P2", "P3"):
             continue
-        antes = trac_prev.get(f["id"])
-        subida = p["traccion"] - (statistics.mean(antes) if antes else p["traccion"])
-        pico = sum(1 for r in (p["gdelt_ratio"], p["wikipedia_ratio"]) if r is not None and r >= 1.5)
-        nota = p["total"] + 1.5 * max(-1.0, min(2.0, subida)) + 1.0 * pico + min(2.0, p["fuentes"] / 4)
-        motivos = []
-        if subida >= 1:
-            motivos.append(f"la tracción sube (+{subida:.1f} frente a los días anteriores)")
-        if pico:
-            motivos.append("pico de búsquedas o de noticias en el mundo")
-        if p["fuentes"] >= 5:
-            motivos.append(f"lo cubren {p['fuentes']} fuentes distintas")
-        repetido = None
-        if elegidos_antes.get(1) == f["id"]:
-            repetido = "ayer"
-        elif elegidos_antes.get(2) == f["id"]:
-            repetido = "anteayer"
-        if repetido and subida < 2:
-            nota -= 5 if repetido == "ayer" else 3
-            motivos.append(f"penalizado: fue el Short de {repetido}")
-        candidatos.append({"id": f["id"], "nombre": f["nombre"], "nota": round(nota, 2),
-                           "total_hoy": p["total"], "carril_hoy": p["carril"], "subida": round(subida, 2),
-                           "motivos": motivos or ["es el tema con más peso hoy"],
-                           "titulares": [{"titulo": x["titulo"], "fuente": x["fuente"], "enlace": x["enlace"]}
-                                         for x in titulares_clave(f, (claves or {}).get(f["id"], []))]})
-    candidatos.sort(key=lambda c: (c["nota"], c["total_hoy"]), reverse=True)
-    if not candidatos:
-        return {"id": None, "nombre": None, "alternativas": []}
-    return {**candidatos[0], "alternativas": candidatos[1:3]}
-
+        clave = (c["nombre"], c["tipo"])
+        if clave in claves and c["prioridad"] != "P1":
+            continue
+        claves.add(clave)
+        top.append(c)
+        if len(top) == 8:
+            break
+    short = {**(top[0] if top else {"id":None,"nombre":None,"titulares":[]}),
+             "alternativas":top[1:3], "reservas":top[3:8]}
+    return short, candidatos
 
 # ---------------------------------------------------------------- informe
 def informe_html(fecha: str, filas: list[dict], emergentes: list, caidos: list, n_total: int,
@@ -411,15 +462,17 @@ def informe_html(fecha: str, filas: list[dict], emergentes: list, caidos: list, 
     if short and short.get("id"):
         tit = "".join(f'<li><a href="{e(x["enlace"])}" target="_blank" rel="noopener">{e(x["titulo"])}</a>'
                       f' <span class="src">{e(x["fuente"])}</span></li>' for x in short["titulares"])
-        alts = "".join(f"<li>{e(a['nombre'])} <span class='src'>({'; '.join(e(m) for m in a['motivos'])})</span></li>"
+        alts = "".join(f"<li>{e(a['nombre'])} · {a['prioridad']} · {a['nota']}/100 · <a href=\"{e(a['titulares'][0]['enlace'])}\">{e(a['hecho'])}</a> <span class='src'>({'; '.join(e(m) for m in a['motivos'])})</span></li>"
                        for a in short["alternativas"]) or "<li>Sin alternativas claras.</li>"
+        reservas = "".join(f'<li><a href="{e(a["titulares"][0]["enlace"])}">{e(a["hecho"])}</a> · {a["prioridad"]} · {a["nota"]}/100</li>' for a in short["reservas"])
         bloque_short = f"""
 <section class="rec short">
-  <h2>Short de hoy</h2>
+  <h2>Radar 2.0 · Short de hoy · {short["prioridad"]} · {short["nota"]}/100</h2>
   <p class="big">{e(short["nombre"])}</p>
-  <p class="src">Por qué: {"; ".join(e(m) for m in short["motivos"])} · hoy {short["total_hoy"]}/25</p>
+  <p class="src">Por qué: {"; ".join(e(m) for m in short["motivos"])} · dossier {short["total_hoy"]}/25</p>
   <h3>La noticia</h3><ul>{tit}</ul>
   <h3>Si no te convence, alternativas</h3><ul>{alts}</ul>
+  <h3>Reservas</h3><ul>{reservas}</ul>
 </section>"""
 
     bloque_semana = ""
@@ -548,8 +601,8 @@ def main() -> None:
     vistos, noticias = set(), []
     for _, items, _ in resultados:
         for x in items:
-            clave = normalizar(x["titulo"])[:90]
-            if clave in vistos or (x["fecha"] and x["fecha"] < limite):
+            clave = identidad(x)[0]
+            if not clave or clave in vistos or not x["fecha"] or not limite <= x["fecha"] <= ahora or not re.match(r"^https?://[^\s]+$", x["enlace"], re.I):
                 continue
             vistos.add(clave)
             noticias.append(x)
@@ -559,10 +612,12 @@ def main() -> None:
     noticias = [x for x in noticias if not coincide(x, excluir)]
 
     # Por mercado se cuenta cada sección completa (sin quitar duplicados entre países)
+    if not noticias:
+        raise SystemExit("Sin entradas vigentes. Se conserva el último informe.")
     por_mercado: dict[str, list[dict]] = {}
     for f, items, err in resultados:
         if f.get("mercado") and not err:
-            por_mercado[f["mercado"]] = [x for x in items if not (x["fecha"] and x["fecha"] < limite)
+            por_mercado[f["mercado"]] = [x for x in items if x["fecha"] and limite <= x["fecha"] <= ahora
                                          and not coincide(x, excluir)]
     por_mercado = {m: v for m, v in por_mercado.items() if v}
 
@@ -610,11 +665,31 @@ def main() -> None:
                 cont[variantes[0].strip().capitalize()] += 1
     emergentes = [(p, c) for p, c in cont.most_common(8) if c >= 2]
 
-    fecha = ahora.astimezone().strftime("%Y-%m-%d")
+    fecha = ahora.astimezone(ZoneInfo("Europe/Madrid")).strftime("%Y-%m-%d")
     salida = Path(args.salida)
     salida.mkdir(parents=True, exist_ok=True)
     semana = ranking_semanal(salida, fecha, filas)
-    short = short_del_dia(salida, fecha, filas, {c["id"]: c["claves"] for c in cfg["conflictos"]})
+    short, candidatos = seleccion_v2(noticias, filas, ahora, cfg["ventana_horas"])
+    tracciones = {}
+    for delta in (1, 2, 3):
+        dia = dt.date.fromisoformat(fecha) - dt.timedelta(days=delta)
+        try:
+            previo = json.loads((salida / f"radar-{dia}.json").read_text(encoding="utf-8"))
+            for f in previo["conflictos"]:
+                tracciones.setdefault(f["id"], []).append(f["puntuacion"]["traccion"])
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    actuales = {f["id"]: f["puntuacion"]["traccion"] for f in filas}
+    for c in candidatos:
+        previa = tracciones.get(c["id"])
+        if previa and c["id"] in actuales:
+            c["subida"] = round(actuales[c["id"]] - statistics.mean(previa), 2)
+    if short.get("id"):
+        short["subida"] = candidatos[0]["subida"]
+    if not short["id"]:
+        AVISOS.append("Sin candidato suficiente. Revisar fuentes directas.")
+    if any(f["puntuacion"]["menciones"] and f["puntuacion"]["gdelt_ratio"] is None for f in filas):
+        AVISOS.append("Cobertura GDELT incompleta. La selección de hechos se calcula por separado.")
     (salida / f"radar-{fecha}.html").write_text(
         informe_html(fecha, filas, emergentes, caidos, len(noticias), len(todas) - len(caidos), AVISOS,
                      semana, cfg.get("mercados", []), short, dt.date.fromisoformat(fecha), cfg["ventana_horas"]),
@@ -624,7 +699,8 @@ def main() -> None:
 
     def ser(x):
         return {**x, "fecha": x["fecha"].isoformat() if x["fecha"] else None}
-    datos = {"fecha": fecha, "generado": ahora.isoformat(), "noticias_totales": len(noticias),
+    datos = {"version_radar":"2.0", "escala_short":100, "candidatos":candidatos[:24],
+             "corte":ahora.isoformat(),"fecha": fecha, "generado": dt.datetime.now(dt.timezone.utc).isoformat(), "noticias_totales": len(noticias),
              "fuentes_caidas": caidos, "avisos": AVISOS, "emergentes": emergentes, "semana": semana, "short_del_dia": short,
              "conflictos": [{**f, "titulares": [ser(x) for x in f["titulares"][:12]]} for f in filas]}
     (salida / f"radar-{fecha}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1),
